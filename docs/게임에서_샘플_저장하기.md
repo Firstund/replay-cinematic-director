@@ -13,6 +13,9 @@
 
 ---
 
+> ✅ 2026-11-29 현재 **Follow 샘플(플레이어 `sune5`)은 이미 받았습니다** (`samples/real/sample_follow.json`). 아직 필요한 것은 **Orbit 샘플, Manual Path 샘플, 그리고 실제 글링(몹)을 대상으로 한 Follow 샘플**입니다.
+> 받은 Follow 샘플의 `trackedEntity` 는 `python scripts/entities.py register 글링 <파일 또는 RMC1코드>` 로 등록해 두면 `--entity 글링` 으로 쓸 수 있습니다. (플레이어 UUID 는 리플레이가 달라도 유지될 가능성이 높고, 몹은 리플레이마다 다시 등록해야 합니다.)
+
 ## 0. 단축키 (모드 기본값)
 - `F7` : Cinematics Editor (메인 메뉴)
 - `F8` : Review & Place (미리보기/배치)

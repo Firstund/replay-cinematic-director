@@ -5,9 +5,11 @@
 
 > ⚠️ **현재 상태: 게임 안에서의 실제 동작은 아직 확인되지 않았습니다.**
 > JSON 구조는 모드 jar 를 역컴파일하고, 진짜 모드 코드(`ShotCodec`)로 생성 결과를 읽혀 보는 방식으로 확인했습니다 (168개 케이스, 거짓 통과 0).
-> 하지만 **게임 화면에서 불러오기/미리보기/배치가 되는지는 직접 확인한 사람이 없습니다.** 아래 [Phase 3 체크리스트](#phase-3-게임-안-수동-확인-체크리스트-아직-안-함)로 확인해 주세요.
+> 그리고 **게임에서 실제로 저장한 Follow 샷 1개**(`samples/real/sample_follow.json`)와 우리 도구의 구조·기본값·키 순서를 대조해 일치함을 확인했습니다 ([`verified_schema.md` §13](replay-cinematic-director/references/verified_schema.md)).
+> 하지만 **우리가 *생성한* 샷이 게임 화면에서 불러오기/미리보기/배치가 되는지는 아직 확인한 사람이 없습니다.** 아래 [Phase 3 체크리스트](#phase-3-게임-안-수동-확인-체크리스트-아직-안-함)로 확인해 주세요.
 
 - 표준 라이브러리만 쓰는 Python 3 CLI (설치할 패키지 없음, Windows/한글 경로 지원)
+- 몹/플레이어는 **이름으로 등록**해 두고 `--entity 글링` 으로 사용 (게임에서 저장한 Follow 샷/Copy Code 에서 UUID 를 그대로 가져옴)
 - 원본을 **절대 덮어쓰지 않음** (모든 결과는 `output/` 의 새 파일), `.mcpr` 는 건드리지 않음
 - 좌표/몹 UUID 를 **절대 추측하지 않음** (모르면 빈칸 템플릿을 만들고 물어봄)
 - 모드팩 폴더에는 직접 쓰지 않음 (복사는 dry-run → 백업 → `--apply` 순서)
@@ -19,9 +21,11 @@ README.md
 replay-cinematic-director/     ← Codex 에 설치하는 스킬 폴더 (이것만 복사하면 됨)
   SKILL.md                     Codex 가 읽는 지침
   agents/openai.yaml           Codex 표시 이름/기본 프롬프트
-  scripts/                     inspect_shots / generate_shot / validate_shot / backup_shots / install_shots
+  scripts/                     inspect_shots / generate_shot / validate_shot / entities / backup_shots / install_shots
   references/                  verified_schema.md(검증된 구조), camera_guide.md, examples.md, in_game_sample_guide_ko.md
-  samples/                     모드 자신의 인코더로 만든 샘플 3종 (GUI 저장본 아님)
+  samples/real/                게임에서 실제로 저장한 Follow 샷 + 예제 엔티티 등록부(글링=sune5)
+  samples/                     모드 자신의 인코더로 만든 합성 샘플 3종 (GUI 저장본 아님)
+  user_data/                   (실행 시 생김, git 제외) 내 엔티티 등록부 entities.json
   tests/                       unittest (Windows/Linux)
 tools/oracle/                  진짜 jar 로 검증 결과를 대조하는 개발용 도구 (jar 는 포함 안 함)
 docs/                          게임에서 샘플 저장하는 법(한국어), 검증된 스키마 사본
@@ -60,8 +64,8 @@ python scripts\generate_shot.py orbit --center 100.5 64 -200.5 --radius 6 --heig
 REM 던전 입구 5초 확대
 python scripts\generate_shot.py preset slow_push_in --center 20 70 -40 --duration-sec 5 --name "던전 입구 확대"
 
-REM 글링 추적 8초 (게임에서 글링을 가리키고 저장한 sample_follow.json 필요)
-python scripts\generate_shot.py preset character_follow --base sample_follow.json --duration-sec 8 --name "글링 추적"
+REM 글링 추적 8초 (등록부 사용 — 아래 "촬영 대상 등록" 참고)
+python scripts\generate_shot.py preset character_follow --entity 글링 --duration-sec 8 --name "글링 추적"
 
 REM 검증 / 분석
 python scripts\validate_shot.py output\generated_shots
@@ -70,12 +74,32 @@ python scripts\inspect_shots.py output\generated_shots
 
 더 많은 예제(측면 8초 + 오빗 6초, 12:30 장면의 샷 3개, 수동 경로, 일괄 생성, 공유 코드): [`references/examples.md`](replay-cinematic-director/references/examples.md)
 
+### 촬영 대상(몹/플레이어) 등록 — "글링 따라가"
+Follow 샷에는 대상의 **UUID** 가 필요하고 이 값은 추측할 수 없어서, 게임에서 저장한 Follow 샷에서 꺼내 이름을 붙여 둡니다.
+
+```
+REM 1) 게임: 대상을 십자선에 맞추고 F7 → New Shot → Follow → (Shot Library → Copy Code 또는 Save Current)
+REM 2) 등록 (파일 / RMC1 코드 / JSON 문자열 모두 가능, 모든 trackedEntity 필드를 그대로 보관, 한글 이름 가능)
+python scripts\entities.py register 글링 "RMC1:eNq..."
+python scripts\entities.py register 글링 samples\real\sample_follow.json
+REM 코드가 너무 길면: python scripts\entities.py register 글링 -   (붙여넣고 Ctrl+Z, Enter)
+python scripts\entities.py list
+python scripts\entities.py show 글링
+
+REM 3) 사용 — 프리셋(character_follow, battle_side)도 똑같이 --entity
+python scripts\generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code
+```
+- 같은 이름이 이미 있으면 **덮어쓰지 않습니다** (`--replace` 를 주면 바꾸되 이전 값은 등록부 안 `history` 에 남고, 수정 전 등록부는 `user_data\backups\` 에 복사). 등록부가 깨져 있으면 아무것도 쓰지 않고 멈춥니다.
+- 등록부 위치: `user_data\entities.json` (환경변수 `RMC_ENTITY_REGISTRY` 또는 `--registry` 로 변경). `samples/real/entities.example.json` 에 예제로 `글링`(= 실제 샘플의 플레이어 `sune5`)이 들어 있어 바로 `--entity 글링` 을 쓸 수 있습니다 (내 등록부에 같은 이름이 있으면 내 것이 우선).
+- ⚠️ **플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높습니다** (계정 UUID, 이 도구로 직접 검증은 못 함). **몹은 보통 리플레이(스폰)마다 UUID 가 새로 생기므로 그 리플레이에서 Follow 샷을 새로 저장해 다시 등록**해야 합니다.
+- 생성한 샷에는 `projectKey` 를 넣지 않아 게임이 `entityId` 를 버리고 UUID 로 엔티티를 다시 찾습니다. 그 엔티티가 불러온 장면에 로드되어 있어야 합니다.
+
 ### 지원하는 샷
 
 | 종류 | 만들 수 있는 것 | 필요한 입력 |
 |---|---|---|
 | Orbit | 중심 좌표 주변 회전 (반지름/높이 시작-끝, 회전수, CW/CCW, 중심 바라보기) | 중심 XYZ |
-| Follow | 몹/플레이어 추적 (앞/뒤/좌/우/위, 거리, 고도각, 부드러움, 포커스) | 대상 UUID (게임에서 저장한 샘플 `--base`) |
+| Follow | 몹/플레이어 추적 (앞/뒤/좌/우/위, 거리, 고도각, 부드러움, 최대 회전 속도, 포커스) | 등록한 대상 `--entity 이름` (또는 `--base` 샘플, `--entity-uuid`) |
 | Manual Path | 포인트(2~100)를 잇는 곡선 + 포인트별 대기/속도, 대상 바라보기 | 포인트 XYZ |
 
 프리셋 8종: `character_intro_orbit`, `character_follow`, `dungeon_entrance_establishing`, `boss_reveal_wide`, `battle_side`, `slow_push_in`, `pull_back`, `low_angle_hero`
@@ -84,7 +108,7 @@ python scripts\inspect_shots.py output\generated_shots
 - **샷 시작 시각("12분 30초부터")은 JSON 에 저장되지 않습니다.** 게임에서 리플레이 시간을 맞추고 `F8 → Place Path`. (구간을 샷 길이에 압축/확장하려면 `--fit-span-sec`)
 - Follow 는 앞/뒤/좌/우/위 5방향만 있고 "오른쪽 뒤 45도" 같은 대각선/임의 오프셋은 없습니다.
 - 움직이는 대상을 중심으로 한 Orbit 은 없습니다 (중심은 고정 좌표).
-- 몹 UUID 는 스폰마다 달라서 **게임에서 그 몹으로 저장한 Follow 샘플**이 있어야 추적 샷을 만들 수 있습니다.
+- 몹 UUID 는 스폰마다 달라서 **게임에서 그 몹으로 저장한 Follow 샷(Copy Code)** 을 `entities.py register` 로 등록해야 추적 샷을 만들 수 있습니다.
 
 ## 3. 게임에 안전하게 가져가기
 
@@ -121,25 +145,26 @@ python scripts\install_shots.py --rollback output\backups\install-manifest-<시�
 - 샷 시작 시각이 JSON 에 없음 / 몹 재연결은 UUID 기준
 - `RMC1:` 공유 코드 = `"RMC1:" + base64url(zlib(JSON))` (진짜 코드와 양방향 호환 확인)
 - 생성기가 만든 모든 샷은 진짜 `ShotCodec.fromJson` 이 수락하고 다시 저장해도 같음
-- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
+- **게임에서 실제로 저장한 Follow 샷과의 대조 (§13)**: 필드 집합·키 순서·없는 키(`manualPath`/`timing`/`look`)·`targets: []`·float→double 표기·플레이어 대상(`BODY_YAW`)이 코드 해석과 일치. 진짜 `ShotCodec` 으로 다시 저장해도 동일. 이 대조로 `maxTurnDegreesPerSecond` 기본값(게임은 120 저장)·엔티티 키 순서·`--base` 낡은 키 문제를 찾아 고침
+- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 101개). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
 
 ### ❓ 미검증 (사용자 확인 필요)
 1. 게임 GUI 에서 생성 파일 불러오기 / 경로 미리보기 / Place Path 결과
-2. GUI 로 저장한 실제 샘플과의 대조 (지금 샘플은 모드 인코더로 만든 것)
+2. **Orbit / Manual Path** 의 GUI 저장본과의 대조 (Follow 는 실제 저장본으로 확인 완료. Orbit/Manual 샘플은 아직 모드 인코더로 만든 것)
 3. `LEFT`/`RIGHT` 가 화면상 어느 쪽인지, Orbit `clockwise` 가 지도 기준 시계방향과 같은지
 4. yaw 가 ±180° 를 넘을 때 ReplayMod 보간이 어떻게 보이는지
-5. Dungeon Heroes 의 커스텀 몹(글링 등)이 Follow 대상으로 잡히는지
+5. Dungeon Heroes 의 커스텀 몹(글링 등)이 Follow 대상으로 잡히는지 (플레이어 `sune5` 는 잡혀서 저장된 것이 확인됨)
 6. 1.1.4 외 다른 버전의 스키마
 7. 실제 Windows 에서의 실행 (테스트는 Linux / Python 3.13 에서만 돌렸음)
 8. `.mcpr` 안의 `timelines.json` 구조 (일부러 읽지 않음)
 
 ### Phase 3: 게임 안 수동 확인 체크리스트 (아직 안 함)
-- [ ] 샘플 3종 저장: [`게임에서_샘플_저장하기.md`](docs/게임에서_샘플_저장하기.md) (Orbit / Follow / Manual)
-- [ ] 샘플을 `inspect_shots.py` / `validate_shot.py` 로 돌려 에러 없는지 → 미검증 2번 대조
+- [x] ~~Follow 샘플~~ 받음 (`samples/real/sample_follow.json`, 플레이어 sune5). 남은 샘플: Orbit, Manual, 실제 글링 몹 Follow — [`게임에서_샘플_저장하기.md`](docs/게임에서_샘플_저장하기.md)
+- [ ] 받은 Orbit/Manual 샘플을 `inspect_shots.py` / `validate_shot.py` 로 돌려 에러 없는지 → 미검증 2번 대조
 - [ ] 생성한 Orbit 샷: Paste Code(또는 shots 폴더 복사 후 Load) → 불러와지는가
 - [ ] `F7` 미리보기 경로가 대상 주변 원으로 보이는가, 방향(CW/CCW)이 의도와 같은가
 - [ ] `F8 → Place Path` 가 실패 없이 키프레임을 만드는가 (실패 메시지가 있으면 그대로 기록)
-- [ ] 생성한 Follow 샷: 글링이 로드된 장면에서 Load → 추적 대상으로 잡히는가, `RIGHT`/`LEFT` 가 의도한 쪽인가
+- [ ] 생성한 Follow 샷(예: `--entity 글링 --view RIGHT`): 대상이 로드된 장면에서 Load/Paste Code → 추적 대상으로 잡히는가, `RIGHT`/`LEFT` 가 의도한 쪽인가
 - [ ] 생성한 Manual Path 샷: 포인트 위치/방향이 맞고 카메라가 지형에 박히지 않는가
 - [ ] 한 샷 렌더(또는 미리 재생) 해서 속도/멀미/흔들림 확인
 - [ ] 문제 시 `Ctrl+Z`, 필요하면 `install_shots.py --rollback`

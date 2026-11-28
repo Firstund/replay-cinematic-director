@@ -25,18 +25,29 @@ python scripts/generate_shot.py preset low_angle_hero --center 80 66 -120 --name
 ```
 
 ## 4. 글링을 따라가는 카메라 / 오른쪽 측면에서 따라가는 카메라
-게임에서 글링을 십자선에 맞춰 Follow 샷을 저장한 `sample_follow.json` 이 있어야 합니다 (`in_game_sample_guide_ko.md`).
+게임에서 글링을 십자선에 맞춰 Follow 샷을 저장한 `sample_follow.json` (또는 4-1 의 등록부)이 있어야 합니다 (`in_game_sample_guide_ko.md`).
 ```
-python scripts/generate_shot.py preset character_follow --base sample_follow.json --duration-sec 8 --name "글링 추적"
-python scripts/generate_shot.py preset battle_side --base sample_follow.json --view RIGHT --duration-sec 8 --name "글링 측면"
+python scripts/generate_shot.py preset character_follow --entity 글링 --duration-sec 8 --name "글링 추적"
+python scripts/generate_shot.py preset battle_side --entity 글링 --view RIGHT --duration-sec 8 --name "글링 측면"
 ```
-(`sample_follow.json` 없이 UUID 를 직접 아는 경우: `--entity-uuid <UUID> --entity-name Zergling`)
+(UUID 를 직접 아는 경우: `--entity-uuid <UUID> --entity-name Zergling`)
+
+## 4-1. 대상 등록부로 "글링 따라가" (권장)
+```
+python scripts/entities.py register 글링 sample_follow.json          # 또는 "RMC1:..." 코드, 또는 - (표준입력)
+python scripts/entities.py list
+python scripts/generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code
+python scripts/generate_shot.py preset battle_side --entity 글링 --duration-sec 8
+```
+- 같은 이름이 있으면 덮어쓰지 않습니다 (`--replace` 로 바꾸면 이전 값은 history 에 남음).
+- 플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높지만, 몹은 보통 리플레이마다 다시 등록해야 합니다.
+- 실제 샘플로 만든 예제 등록부(`samples/real/entities.example.json`)에 `글링`(= 플레이어 sune5)이 들어 있어 바로 `--entity 글링` 을 쓸 수 있습니다.
 
 ## 5. 12분 30초 ~ 13분 장면 (30초) 에 쓸 세 가지 샷
 ```
 # (a) 글링 추적 8초  (b) 오른쪽 측면 8초  (c) 전투 전체 와이드 10초 (전투 중앙 좌표)
-python scripts/generate_shot.py preset character_follow --base sample_follow.json --duration-sec 8 --replay-start 12:30 --name "A 추적"
-python scripts/generate_shot.py preset battle_side      --base sample_follow.json --duration-sec 8 --replay-start 12:30 --name "B 측면"
+python scripts/generate_shot.py preset character_follow --entity 글링 --duration-sec 8 --replay-start 12:30 --name "A 추적"
+python scripts/generate_shot.py preset battle_side      --entity 글링 --duration-sec 8 --replay-start 12:30 --name "B 측면"
 python scripts/generate_shot.py preset boss_reveal_wide --center 80 66 -120 --duration-sec 10 --replay-start 12:30 --name "C 와이드"
 ```
 - 시작 시간(12:30)은 JSON 에 저장되지 않습니다. 게임에서 리플레이 시간을 12:30 에 맞추고 샷마다 F8 → Place Path.
@@ -44,7 +55,7 @@ python scripts/generate_shot.py preset boss_reveal_wide --center 80 66 -120 --du
 
 ## 6. 측면 8초 + 오빗 6초 (대치 장면)
 ```
-python scripts/generate_shot.py preset battle_side --base sample_follow.json --duration-sec 8 --name "대치 측면"
+python scripts/generate_shot.py preset battle_side --entity 글링 --duration-sec 8 --name "대치 측면"
 python scripts/generate_shot.py preset character_intro_orbit --center 100.5 65 -200.5 --radius 8 --revolutions 0.5 --duration-sec 6 --name "대치 오빗"
 ```
 

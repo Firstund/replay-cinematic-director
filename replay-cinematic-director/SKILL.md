@@ -21,7 +21,7 @@ ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.
 
 ## 작업 흐름
 1. **요청 해석** — 아래 변환표로 종류(orbit/follow/path)와 값을 정한다. 프리셋 추천: `python scripts/generate_shot.py list-presets --suggest "<요청 문장>"`.
-2. **필수 입력 확인** — orbit/path 는 좌표, follow 는 대상 엔티티(`--base 실제샘플.json` 또는 `--entity-uuid`). 없으면 사용자에게 묻거나 템플릿을 만든다. 모호한 요청("오른쪽 뒤 45도")은 지원 범위로 바꿔서 사용자에게 선택지를 준다.
+2. **필수 입력 확인** — orbit/path 는 좌표, follow 는 대상 엔티티(아래 "대상(엔티티) 등록부" 흐름). 없으면 사용자에게 묻거나 템플릿을 만든다. 모호한 요청("오른쪽 뒤 45도")은 지원 범위로 바꿔서 사용자에게 선택지를 준다.
 3. **분석(선택)** — 샘플/기존 샷: `python scripts/inspect_shots.py <파일|폴더>` (읽기 전용, 한국어 요약 + 불확실 항목).
 4. **생성** — `python scripts/generate_shot.py <preset|orbit|follow|path|from-spec> ...` → 내부에서 검증까지 하고, 검증 실패 시 샷을 저장하지 않는다.
 5. **검증** — `python scripts/validate_shot.py <파일...> [--strict]` (0=통과, 1=오류, 2=사용법). 게임 쪽 규칙과 같은 검사 + 연출 경고.
@@ -34,8 +34,19 @@ ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.
 | `scripts/inspect_shots.py` | 샷 파일/폴더/RMC1 코드를 읽어 요약. `--decode CODE`, `--encode FILE`, `--json` |
 | `scripts/generate_shot.py` | `list-presets`, `preset NAME`, `orbit`, `follow`, `path`, `template`, `from-spec`(일괄) |
 | `scripts/validate_shot.py` | 검증 + 리포트(`output/validation_reports`) |
+| `scripts/entities.py` | 촬영 대상 등록부: `register 이름 <파일\|RMC1코드\|JSON>`, `list`, `show 이름` |
 | `scripts/backup_shots.py` | 샷 폴더 백업(`output/backups/shots-<시각>/`), `--detect`, `--list`, `--restore` |
 | `scripts/install_shots.py` | 안전 복사: dry-run 기본, `--apply`, `--create-dir`, `--rollback` |
+
+## 대상(엔티티) 등록부 — "글링 따라가" 처리 흐름
+Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없다. 게임에서 저장한 Follow 샷에서만 얻는다.
+1. 사용자가 "글링 따라가 / 글링 옆에서 따라가" 처럼 이름으로 요청하면 먼저 `python scripts/entities.py list` 로 등록 여부를 본다 (`show 글링` 으로 상세).
+2. **등록돼 있으면** `--entity 글링` 으로 생성: `python scripts/generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code`, 프리셋도 같음 (`preset character_follow --entity 글링`, `battle_side`).
+3. **등록돼 있지 않으면 만들어내지 말고** 사용자에게 이렇게 부탁한다: "게임에서 그 대상(글링)을 십자선에 맞추고 F7 → New Shot → Follow 로 샷을 만든 뒤 Shot Library → **Copy Code** 를 눌러 나온 `RMC1:` 코드를 여기에 붙여넣어 주세요 (또는 Save Current 로 저장한 JSON 파일)." 받으면 `python scripts/entities.py register 글링 "RMC1:..."` (코드는 따옴표로 감싼다. 길면 `register 글링 -` 로 표준입력) 후 2번으로.
+4. 같은 이름이 이미 있으면 덮어쓰지 않는다(종료코드 1). 대상이 바뀐 게 맞을 때만 사용자 확인 후 `--replace` (이전 값은 history 에 남음).
+5. 안내: **플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높다**(검증은 못 함). **몹은 보통 리플레이(스폰)마다 UUID 가 달라서 그 리플레이에서 다시 등록**해야 한다. 샷은 `projectKey` 없이 생성되어 게임이 UUID 로 엔티티를 다시 찾으며, 그 엔티티가 불러온 장면에 로드돼 있어야 한다.
+- 등록부 위치: `user_data/entities.json` (환경변수 `RMC_ENTITY_REGISTRY` 또는 `--registry` 로 변경). 읽기 전용 예제 `samples/real/entities.example.json` 에 `글링`(= 실제 샘플의 플레이어 sune5)이 들어 있다.
+- 공유 코드(`RMC1:`)를 사용자에게 줄 때는 `generate_shot.py ... --share-code` 출력의 코드를 그대로 전달 (게임 F7 → Shot Library → Paste Code).
 
 ## 한국어 요청 → 파라미터 (자세한 표는 `references/camera_guide.md`)
 - "N초 동안 반 바퀴/한 바퀴" → `orbit --revolutions 0.5|1 --duration-sec N` (중심 좌표 필요)
@@ -62,3 +73,4 @@ ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.
 - `references/camera_guide.md` — 연출 기본값, 요청 변환표, 좌표 얻는 법
 - `references/examples.md` — 명령어 예제
 - `references/in_game_sample_guide_ko.md` — 게임에서 샘플 샷 3종 저장하는 한국어 안내
+- `samples/real/sample_follow.json` — 게임에서 실제로 저장한 Follow 샷 (스키마 대조 기준, verified_schema §13)

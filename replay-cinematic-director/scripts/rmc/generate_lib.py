@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from . import builders as B
+from . import entities as E
 from . import presets as P
 from . import schema
 from .shotio import (ShotIOError, encode_share_code, ensure_output, load_shot_file, report_to_text, slugify,
@@ -16,12 +17,12 @@ KINDS = ("orbit", "follow", "path")
 # 종류별 '사용자가 꼭 줘야 하는 입력' (템플릿에 null 로 표시)
 KIND_NEEDS: Dict[str, Dict[str, Any]] = {
     "orbit": {"center": [None, None, None], "radius": None, "height": None, "revolutions": None, "duration_sec": None},
-    "follow": {"entity_uuid": None, "entity_name": None, "distance": None, "duration_sec": None},
+    "follow": {"entity": None, "entity_uuid": None, "entity_name": None, "distance": None, "duration_sec": None},
     "path": {"points": [None, None], "duration_sec": None},
 }
 KIND_OPTIONAL = {
     "orbit": {"radius_end": None, "height_end": None, "clockwise": False, "start_angle": 0, "easing": "SINE_IN_OUT", "face_center": True, "keyframes": None},
-    "follow": {"entity_height": 1.0, "view": "BACK", "elevation": 10, "smoothing_ms": 500, "focal_point": "BODY", "distance_end": None, "keyframes": None},
+    "follow": {"entity_height": 1.0, "view": "BACK", "elevation": 0, "smoothing_ms": 500, "focal_point": "BODY", "distance_end": None, "keyframes": None},
     "path": {"look_at": None, "easing": "SINE_IN_OUT", "orientation": "CAPTURED", "keyframes": None},
 }
 COMMON_OPTIONAL = {"name": None, "fit_span_sec": None, "time_of_day": None, "weather": None}
@@ -56,6 +57,7 @@ def make_template(kind_or_preset: str, output_root: Path, known: Optional[Dict[s
         if "center" in pr.needs:
             params["center"] = [None, None, None]
         if "entity" in pr.needs:
+            params["entity"] = None
             params["entity_uuid"] = None
             params["entity_name"] = None
         params.update(pr.defaults)
@@ -77,14 +79,35 @@ def make_template(kind_or_preset: str, output_root: Path, known: Optional[Dict[s
     return write_new_file(tdir, f"{kind_or_preset}.template", ".json", to_json_text(spec))
 
 
+def resolve_entity_param(kind_or_preset: str, params: Dict[str, Any]) -> Dict[str, Any]:
+    """params['entity'](등록 이름)를 등록부에서 찾아 params['_entity'] 에 trackedEntity 로 채웁니다. 없으면 만들어내지 않고 MissingInput."""
+    name = params.get("entity")
+    if name is None or name == "":
+        return params
+    is_follow = kind_or_preset == "follow" or (kind_or_preset in P.PRESETS and P.PRESETS[kind_or_preset].kind == "follow")
+    if not is_follow:
+        raise B.BadInput("--entity 는 follow 계열 샷(follow, character_follow, battle_side)에서만 쓸 수 있습니다.")
+    out = dict(params)
+    try:
+        out["_entity"] = E.resolve(str(name), Path(params["entity_registry"]) if params.get("entity_registry") else None)
+    except E.EntityNotRegistered as e:
+        raise B.MissingInput(["entity"], f"{e} → 게임에서 그 대상을 Follow 샷으로 저장(또는 Copy Code)한 뒤 "
+                                         f"`python entities.py register {name} <파일|RMC1코드>` 로 등록하세요. UUID 는 추측하지 않습니다.")
+    except ShotIOError as e:
+        raise B.BadInput(str(e))
+    return out
+
+
 def build_shot(kind_or_preset: str, params: Dict[str, Any], base: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    params = resolve_entity_param(kind_or_preset, params)
+    linked = not (params.get("entity_uuid") or params.get("_entity"))
     if kind_or_preset in P.PRESETS:
         shot = P.build_preset(kind_or_preset, params, base)
-        keep_link = P.PRESETS[kind_or_preset].kind == "follow" and not params.get("entity_uuid")
+        keep_link = P.PRESETS[kind_or_preset].kind == "follow" and linked
     elif kind_or_preset == "orbit":
         shot, keep_link = B.build_orbit(params), False
     elif kind_or_preset == "follow":
-        shot, keep_link = B.build_follow(params, base), not params.get("entity_uuid")
+        shot, keep_link = B.build_follow(params, base), linked
     elif kind_or_preset == "path":
         shot, keep_link = B.build_manual(params), False
     else:

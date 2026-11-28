@@ -1,0 +1,21 @@
+{
+  "format": "replay-cinematic-director.entities",
+  "version": 1,
+  "entities": {
+    "글링": {
+      "trackedEntity": {
+        "uuid": "68f1d16f-498b-493a-9611-fb4e04d223b2",
+        "name": "sune5",
+        "entityId": 157,
+        "eyeHeight": 1.6200000047683716,
+        "height": 1.7999999523162842,
+        "width": 0.6000000238418579,
+        "heading": "BODY_YAW"
+      },
+      "registeredAt": "2026-11-29T05:08:46+09:00",
+      "sourceShotName": "sample_follow",
+      "projectKey": "106a99d47b6fd4cb7e1e72756ab1a20261f78cf5c7309adac5dd1aa58e263e9f",
+      "note": "예제: 실제 게임에서 저장한 Follow 샷(samples/real/sample_follow.json)의 대상 = 플레이어 sune5. 플레이어 UUID 는 리플레이가 달라도 유지될 가능성이 높음(미검증). 몹은 리플레이마다 다시 등록 필요."
+    }
+  }
+}

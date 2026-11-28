@@ -207,13 +207,49 @@ GUI 에서 저장한 실제 샘플로 한 번 더 대조하는 방법은 `in_gam
 | timing | (없으면 REALTIME) | mode, spanMillis |
 | look | (없으면 RECORDED) | time, ticks, weather |
 
-## 13. 아직 확인되지 않은 것 (⚠️ unverified)
+## 13. 게임이 실제로 저장한 파일로 확인됨 (confirmed by in-game save) ✅
 
-1. GUI 에서 이 파일들이 **목록에 보이고, Load 되고, 미리보기/배치가 되는지** (README 의 Phase 3 체크리스트).
-2. 게임이 **GUI 로 저장한** 실제 JSON 과 우리 샘플의 키 순서/값 일치 (코드상 같아야 하지만 직접 비교는 안 함).
+2026-11-29, 사용자가 RMC 1.1.4 에서 **GUI 로 저장한** Follow 샷을 제공했습니다 (`samples/real/sample_follow.json`, 797 바이트, 대상 = 사용자 플레이어 `sune5`).
+이 파일을 코드 해석(§2~§7), 우리 생성기, 우리 검증기, 진짜 `ShotCodec` 과 대조한 결과:
+
+| 항목 | 결과 |
+|---|---|
+| 우리 검증기 | 통과 (오류 0, 경고 0) |
+| 진짜 `ShotCodec.fromJson` | 수락 (`Oracle check`) |
+| `ShotCodec` 으로 다시 저장 | **원본과 JSON 값 동일** (게임이 쓴 파일 = `toJson` 결과) |
+| 우리 `to_json_text` 로 다시 쓰기 | 바이트 동일 (2칸 들여쓰기, 한글/실수 표기 동일; 게임 파일은 끝 줄바꿈 없음, 우리는 LF 하나 추가) |
+| 루트 키 순서 | `format, version, name, projectKey, pathMode, orientation, targets, follow, trackedEntity` = §2 의 `toJson` 순서 ✅ |
+| 없는 키 | `manualPath`, `orbit`, `timing`, `look` 없음 = 코드대로 (Follow 샷은 `pathMode=MANUAL` 이지만 경로가 없으면 `manualPath` 를 쓰지 않고, REALTIME/RECORDED 이면 `timing`/`look` 을 쓰지 않음) ✅ |
+| `targets` | 빈 배열 `[]` 로 항상 존재 ✅ |
+| `follow` 키 순서 | `enabled, distance, view, durationMillis, keyframes, roll, startElevationDegrees, endElevationDegrees, focalPoint, smoothingMillis, maxTurnDegreesPerSecond` ✅ (`endDistance`/`endRoll` 은 변화가 있을 때만) |
+| `trackedEntity` 키 순서 | `uuid, name, entityId, eyeHeight, height, width, heading` — **`eyeHeight` 가 `height` 앞** ✅ (`physics` 는 있을 때만 맨 뒤) |
+| 실수 값 | float 필드가 double 로 넓혀져 저장됨: `eyeHeight 1.6200000047683716`, `height 1.7999999523162842`, `width 0.6000000238418579` (플레이어 크기 1.62/1.8/0.6 의 float 표현) ✅ |
+| 플레이어 대상 | `heading: BODY_YAW`, `physics` 없음, `entityId: 157` (그 리플레이에서의 번호) ✅ |
+| `projectKey` | 64자리 소문자 hex 로 실제 존재 ✅ |
+| Follow 의 기본값 | 새 Follow 샷 기본값 = 거리 8, `BACK`, 9000ms, keyframes 37, roll 0, 고도 0/0, `BODY`, smoothing 500 ✅ (`EntityFollowSettings.DEFAULT`) |
+
+### 이 대조로 발견해서 고친 불일치 (생성기)
+1. **`maxTurnDegreesPerSecond`**: 게임은 새 Follow 샷에 설정 기본값 120 을 넣어 저장합니다 (`ClientConfig.DEFAULT_FOLLOW_MAX_TURN = 120.0`, 실제 파일에서 확인). 우리 생성기는 이 키를 빼서 "제한 없음(0)" 으로 읽히게 만들고 있었습니다 → 기본 120 을 쓰도록 수정. `--base` 가 Follow 샷이면 그 사용자의 값을 따르고(키가 없으면 0), `--max-turn 0` 은 키를 쓰지 않습니다 (`writeFollow`: `hasTurnLimit()` 일 때만 저장).
+2. **`trackedEntity` 키 순서**: 직접 입력한 UUID 경로에서 `height` 가 `eyeHeight` 앞에 오던 것을 게임 순서로 수정 (기능 차이는 없고 모양만).
+3. **`--base` 가 낡은 선택 키를 끌고 오던 문제**: base 에 `endDistance`/`endRoll`/`maxTurnDegreesPerSecond` 가 있고 새 샷에는 없으면 base 값이 남아 새 `distance` 와 섞이던 것을 제거.
+4. **일반 `follow` 의 기본 고도각**: 우리 기본 10° → 게임 기본 0° 로 맞춤 (프리셋은 각자 값을 명시하므로 영향 없음).
+
+### 일치 확인된 것 (수정 불필요)
+루트/섹션 필드 집합과 순서, `targets: []`, 선택 섹션 생략 규칙, 엔티티 필드와 float→double 표기, projectKey 형식, 우리 공유 코드 인코더와 Java 인코더 출력의 **바이트 동일**(생성한 RMC1 코드로 확인).
+우리 생성기를 `--base samples/real/sample_follow.json` + 게임 기본값(거리 8, BACK, 9초, 37 키프레임, 고도 0)으로 돌리면 이 실제 파일과 **완전히 같은 dict (키 순서 포함)** 가 나옵니다 (회귀 테스트 `tests/test_real_save_and_entities.py`).
+
+### 여전히 우리와 게임이 다를 수 있는 것
+- 키프레임 개수 자동값: 우리는 초당 6개(예: 6초 → 36)이고, 게임의 기본은 9초 → 37 입니다. 게임에서 이 필드는 사용자가 따로 입력하는 값이라 정답이 없어 그대로 둡니다 (§12 범위 2~600 만 지키면 됨).
+- 생성 샷에는 `projectKey` 를 넣지 않습니다 (다른 리플레이에서도 쓰도록). 게임은 이 경우 `entityId` 를 버리고 UUID 로 다시 찾습니다 (`adoptForCurrentReplay`, §6). 등록부에서 가져온 엔티티의 `entityId` 는 그래서 의미가 없습니다.
+
+## 14. 아직 확인되지 않은 것 (⚠️ unverified)
+
+1. GUI 에서 **우리가 생성한** 파일이 목록에 보이고, Load 되고, 미리보기/배치가 되는지 (README 의 Phase 3 체크리스트). *(실제 GUI 저장본이 우리 코드 해석과 일치한다는 것은 §13 으로 확인됨)*
+2. ~~GUI 저장본과 키 순서/값 일치~~ → Follow 는 §13 으로 확인됨. **Orbit / Manual Path 의 GUI 저장본은 아직 없음.**
 3. `follow.view` 의 LEFT/RIGHT 가 엔티티 기준 좌/우 어느 쪽인지 (§5).
 4. `orbit.clockwise` 의 지도상 방향 (§4).
 5. 수동 경로에서 yaw 가 180° 이상 벌어질 때 ReplayMod 보간이 어느 쪽으로 도는지 (도구는 가까운 쪽으로 정규화함).
-6. `Dungeon Heroes` 모드팩의 커스텀 몹(글링)이 `canTrack` 조건을 통과하는지, UUID 로 찾히는지.
+6. `Dungeon Heroes` 모드팩의 커스텀 몹(글링)이 `canTrack` 조건을 통과하는지, UUID 로 찾히는지. *(플레이어 sune5 는 Follow 대상으로 잡혀 저장됨이 확인됨)*
 7. 모드 1.1.4 외 버전(1.1.2 등)의 스키마 (모든 빌드가 같은 샷 코드를 쓴다고 문서에 적혀 있으나 이 도구는 1.1.4 만 검증).
 8. Windows 에서 스크립트 실행 (이 개발은 Linux/Python 3.13 에서 테스트; Windows 경로·한글 처리는 코드로 대응하고 단위 테스트했지만 실제 Windows 실행은 아직).
+9. 플레이어 UUID 가 리플레이가 달라도 같은지 (마인크래프트 계정 UUID 이므로 그럴 가능성이 높지만 이 도구에서 직접 확인하지 못함), 몹 UUID 가 리플레이마다 달라지는지(보통 그렇다고 가정).

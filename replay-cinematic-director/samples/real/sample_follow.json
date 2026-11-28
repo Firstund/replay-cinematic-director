@@ -1,0 +1,31 @@
+{
+  "format": "replaymodcinematics.shot",
+  "version": 1,
+  "name": "sample_follow",
+  "projectKey": "106a99d47b6fd4cb7e1e72756ab1a20261f78cf5c7309adac5dd1aa58e263e9f",
+  "pathMode": "MANUAL",
+  "orientation": "TRACK_ENTITY",
+  "targets": [],
+  "follow": {
+    "enabled": true,
+    "distance": 8.0,
+    "view": "BACK",
+    "durationMillis": 9000,
+    "keyframes": 37,
+    "roll": 0.0,
+    "startElevationDegrees": 0.0,
+    "endElevationDegrees": 0.0,
+    "focalPoint": "BODY",
+    "smoothingMillis": 500,
+    "maxTurnDegreesPerSecond": 120.0
+  },
+  "trackedEntity": {
+    "uuid": "68f1d16f-498b-493a-9611-fb4e04d223b2",
+    "name": "sune5",
+    "entityId": 157,
+    "eyeHeight": 1.6200000047683716,
+    "height": 1.7999999523162842,
+    "width": 0.6000000238418579,
+    "heading": "BODY_YAW"
+  }
+}

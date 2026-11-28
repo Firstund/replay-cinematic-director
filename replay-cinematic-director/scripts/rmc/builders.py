@@ -101,6 +101,8 @@ def get_bool(v: Any, name: str, default: bool) -> bool:
 
 
 # ------------------------------------------------------------------ 공통 껍데기
+DEFAULT_MAX_TURN = 120.0  # ClientConfig.DEFAULT_FOLLOW_MAX_TURN. 게임이 새 Follow 샷에 넣는 값(실제 저장본 sample_follow 에서 확인, 사용자 설정으로 바뀔 수 있음)
+
 DEFAULT_FOLLOW = {  # EntityFollowSettings.DEFAULT 를 게임이 저장하는 모양 그대로 (확인: ShotCodec.writeFollow)
     "enabled": False, "distance": 8.0, "view": "BACK", "durationMillis": 9000, "keyframes": 37,
     "roll": 0.0, "startElevationDegrees": 0.0, "endElevationDegrees": 0.0,
@@ -215,10 +217,24 @@ def _targets(params: Dict[str, Any]) -> List[Dict[str, float]]:
 
 
 # ------------------------------------------------------------------ Follow
+ENTITY_KEY_ORDER = ("uuid", "name", "entityId", "eyeHeight", "height", "width", "heading", "physics")
+
+
+def order_entity(ent: Dict[str, Any]) -> Dict[str, Any]:
+    """게임(ShotCodec.writeEntity)이 저장하는 키 순서로 정리. 모르는 키는 뒤에 그대로 둡니다."""
+    out = {k: ent[k] for k in ENTITY_KEY_ORDER if k in ent}
+    for k, v in ent.items():
+        if k not in out:
+            out[k] = v
+    return out
+
+
 def entity_from_params(params: Dict[str, Any], base: Optional[Dict[str, Any]]) -> Dict[str, Any]:
-    """trackedEntity 객체. --base 샷에서 가져오거나(권장), uuid/name 을 직접 받습니다."""
+    """trackedEntity 객체. 우선순위: 등록부(--entity, params['_entity']) > uuid/name 직접 > --base 샷."""
     ent: Optional[Dict[str, Any]] = None
-    if base and isinstance(base.get("trackedEntity"), dict) and not params.get("entity_uuid"):
+    if isinstance(params.get("_entity"), dict):
+        ent = copy.deepcopy(params["_entity"])
+    elif base and isinstance(base.get("trackedEntity"), dict) and not params.get("entity_uuid"):
         ent = copy.deepcopy(base["trackedEntity"])
     elif params.get("entity_uuid"):
         try:
@@ -238,10 +254,11 @@ def entity_from_params(params: Dict[str, Any], base: Optional[Dict[str, Any]]) -
         ent["heading"] = str(params.get("heading", "MOB_YAW")).upper()
     else:
         raise MissingInput(["entity_uuid", "entity_name"],
-                           "촬영 대상 엔티티가 필요합니다. 게임에서 대상을 골라 Follow 샷을 저장한 JSON 을 --base 로 주거나, UUID/이름을 직접 입력하세요.")
+                           "촬영 대상 엔티티가 필요합니다. 등록된 이름을 --entity 로 주거나(python entities.py list), "
+                           "게임에서 대상을 골라 Follow 샷을 저장한 JSON/Copy Code(RMC1:...) 를 entities.py register 로 등록하거나 --base 로 주세요. UUID 는 추측하지 않습니다.")
     if params.get("heading"):
         ent["heading"] = str(params["heading"]).upper()
-    return ent
+    return order_entity(ent)
 
 
 def build_follow(params: Dict[str, Any], base: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -280,10 +297,18 @@ def build_follow(params: Dict[str, Any], base: Optional[Dict[str, Any]] = None) 
         fo["endRoll"] = r6(as_float(params["roll_end"], "roll_end"))
     if params.get("max_turn") is not None:
         mt = as_float(params["max_turn"], "max_turn")
-        if not (0 <= mt <= schema.MAX_TURN_DEG_PER_SEC):
-            raise BadInput(f"max_turn 은 0~{schema.MAX_TURN_DEG_PER_SEC:g} 도/초 입니다.")
-        if mt > 0:
-            fo["maxTurnDegreesPerSecond"] = r6(mt)
+    else:
+        mt = DEFAULT_MAX_TURN
+        bfo = (base or {}).get("follow")
+        if isinstance(bfo, dict) and bfo.get("enabled") is True and not isinstance(bfo.get("maxTurnDegreesPerSecond"), bool):
+            # 실제 Follow 샷이 기준이면 그 사용자의 값을 따른다 (키가 없으면 '제한 없음' = 0)
+            bmt = bfo.get("maxTurnDegreesPerSecond", 0.0)
+            if isinstance(bmt, (int, float)):
+                mt = float(bmt)
+    if not (0 <= mt <= schema.MAX_TURN_DEG_PER_SEC):
+        raise BadInput(f"max_turn 은 0~{schema.MAX_TURN_DEG_PER_SEC:g} 도/초 입니다.")
+    if mt > 0:  # 게임은 0(제한 없음)이면 키를 저장하지 않습니다 (ShotCodec.writeFollow: hasTurnLimit)
+        fo["maxTurnDegreesPerSecond"] = r6(mt)
     s = shell(params.get("name") or "follow", "MANUAL", "TRACK_ENTITY")
     s["targets"] = []
     s["follow"] = fo
@@ -308,7 +333,7 @@ def _elevations(params: Dict[str, Any], dist: float, dist_end: float):
         if params.get("camera_height_end") is None and dist_end != dist:
             e1 = conv(as_float(params["camera_height"], "camera_height"), dist_end, "camera_height")
     else:
-        e0 = as_float(params.get("elevation", 10.0), "elevation")
+        e0 = as_float(params.get("elevation", 0.0), "elevation")  # 0.0 = 게임의 기본값 (EntityFollowSettings.DEFAULT)
         e1 = as_float(params["elevation_end"], "elevation_end") if params.get("elevation_end") is not None else e0
     for n, v in (("elevation", e0), ("elevation_end", e1)):
         if not (schema.ELEV_MIN <= v <= schema.ELEV_MAX):
@@ -418,6 +443,11 @@ def merge_base(new: Dict[str, Any], base: Dict[str, Any], keep_replay_link: bool
         else:
             merged[k] = copy.deepcopy(v)
     is_follow = new.get("orientation") == "TRACK_ENTITY" and isinstance(new.get("follow"), dict) and new["follow"].get("enabled")
+    if is_follow and isinstance(merged.get("follow"), dict):
+        # 게임은 값이 없으면(변화 없음/제한 없음) 이 키들을 저장하지 않으므로, base 의 낡은 값이 남지 않게 한다
+        for k in ("endDistance", "endRoll", "maxTurnDegreesPerSecond"):
+            if k not in new["follow"]:
+                merged["follow"].pop(k, None)
     if not is_follow and isinstance(merged.get("follow"), dict):
         merged["follow"]["enabled"] = False
     if "orbit" not in new:

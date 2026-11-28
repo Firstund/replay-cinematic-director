@@ -5,6 +5,7 @@
   python generate_shot.py list-presets
   python generate_shot.py preset character_intro_orbit --center 100.5 64 -200.5 --name "글링 소개"
   python generate_shot.py orbit --center 100 65 -200 --radius 6 --height 2 --revolutions 0.5 --duration-sec 8
+  python generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6     # 등록부 사용 (entities.py)
   python generate_shot.py follow --base 게임에서_저장한_follow샘플.json --view RIGHT --distance 8 --duration-sec 8
   python generate_shot.py path --point 0,70,0 --point 20,75,30 --look-at 10,66,15 --duration-sec 6
   python generate_shot.py template orbit            # 빈칸(null)이 있는 요청서 만들기
@@ -63,6 +64,8 @@ def add_orbit(p):
 
 def add_follow(p):
     g = p.add_argument_group("팔로우")
+    g.add_argument("--entity", help="등록해 둔 대상 이름 (예: 글링). entities.py register 로 등록한 trackedEntity 를 채워 넣습니다")
+    g.add_argument("--entity-registry", help="등록부 파일 위치 (기본: user_data/entities.json 또는 RMC_ENTITY_REGISTRY)")
     g.add_argument("--entity-uuid", help="촬영 대상 UUID (게임에서 확인한 값. 없으면 --base 로 샘플을 주세요)")
     g.add_argument("--entity-name")
     g.add_argument("--entity-height", type=float)
@@ -89,7 +92,7 @@ def collect_params(args) -> dict:
     d = {}
     mapping = ["name", "duration_sec", "keyframes", "easing", "fit_span_sec", "time_of_day", "weather", "center", "radius",
                "radius_end", "height", "height_end", "revolutions", "degrees", "clockwise", "start_angle", "face_center",
-               "distance_start", "bearing", "height_start", "entity_uuid", "entity_name", "entity_height", "view", "distance",
+               "distance_start", "bearing", "height_start", "entity", "entity_registry", "entity_uuid", "entity_name", "entity_height", "view", "distance",
                "distance_end", "elevation", "elevation_end", "camera_height", "focal_point", "smoothing_ms", "roll",
                "max_turn", "orientation"]
     for k in mapping:
