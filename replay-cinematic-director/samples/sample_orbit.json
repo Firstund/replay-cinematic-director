@@ -1,0 +1,46 @@
+{
+  "format": "replaymodcinematics.shot",
+  "version": 1,
+  "name": "sample orbit",
+  "pathMode": "ORBIT",
+  "orientation": "CAPTURED",
+  "orbit": {
+    "center": {
+      "x": 100.5,
+      "y": 64.0,
+      "z": -200.5
+    },
+    "startRadiusX": 8.0,
+    "startRadiusZ": 8.0,
+    "endRadiusX": 8.0,
+    "endRadiusZ": 8.0,
+    "startHeight": 3.0,
+    "endHeight": 3.0,
+    "startAngleDegrees": 0.0,
+    "revolutions": 0.5,
+    "clockwise": false,
+    "faceCenter": true,
+    "durationMillis": 8000,
+    "keyframes": 48,
+    "easing": "SINE_IN_OUT"
+  },
+  "targets": [
+    {
+      "x": 100.5,
+      "y": 65.0,
+      "z": -200.5
+    }
+  ],
+  "follow": {
+    "enabled": false,
+    "distance": 8.0,
+    "view": "BACK",
+    "durationMillis": 9000,
+    "keyframes": 37,
+    "roll": 0.0,
+    "startElevationDegrees": 0.0,
+    "endElevationDegrees": 0.0,
+    "focalPoint": "BODY",
+    "smoothingMillis": 500
+  }
+}

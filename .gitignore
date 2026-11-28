@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+output/
+.cache/
+*.jar
+*.class
+*.mcpr

@@ -1,0 +1,1351 @@
+{
+ "mod": "ReplayModCinematics 1.1.4 (Fabric 1.21.1)",
+ "jar_sha256": "b2855239768ea780cf78ba3b7fd80139bbc1a2c0cc290a080036ae2263904212",
+ "note": "game_verdict 는 모드 jar 의 ShotCodec.fromJson 을 실제로 실행한 결과입니다 (GUI 가 아님).",
+ "cases": [
+  {
+   "name": "sample_orbit",
+   "kind": "orbit",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "sample_follow",
+   "kind": "follow",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "sample_manual",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_character_intro_orbit",
+   "kind": "orbit",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"character_intro_orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 4.0, \"startRadiusZ\": 4.0, \"endRadiusX\": 4.0, \"endRadiusZ\": 4.0, \"startHeight\": 0.4, \"endHeight\": 0.4, \"startAngleDegrees\": 90.0, \"revolutions\": 1.0, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 9000, \"keyframes\": 54, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_character_follow",
+   "kind": "follow",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"character_follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 5.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 54, \"roll\": 0.0, \"startElevationDegrees\": 12.0, \"endElevationDegrees\": 12.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 600}, \"trackedEntity\": {\"uuid\": \"123e4567-e89b-12d3-a456-426614174000\", \"name\": \"Zergling\", \"entityId\": -1, \"height\": 1.0, \"heading\": \"MOB_YAW\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_dungeon_entrance_establishing",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"dungeon_entrance_establishing\", \"pathMode\": \"MANUAL\", \"orientation\": \"FACE_TARGET\", \"manualPath\": {\"durationMillis\": 9000, \"keyframes\": 54, \"easing\": \"SINE_IN_OUT\", \"points\": [{\"x\": 100.5, \"y\": 78.0, \"z\": -168.5, \"yaw\": -180.0, \"pitch\": 23.629378, \"roll\": 0.0}, {\"x\": 100.5, \"y\": 73.0, \"z\": -177.5, \"yaw\": -180.0, \"pitch\": 21.370622, \"roll\": 0.0}, {\"x\": 100.5, \"y\": 68.0, \"z\": -186.5, \"yaw\": -180.0, \"pitch\": 15.945396, \"roll\": 0.0}]}, \"targets\": [{\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_boss_reveal_wide",
+   "kind": "orbit",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"boss_reveal_wide\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 20.0, \"startRadiusZ\": 20.0, \"endRadiusX\": 14.0, \"endRadiusZ\": 14.0, \"startHeight\": 9.0, \"endHeight\": 6.0, \"startAngleDegrees\": 90.0, \"revolutions\": 0.25, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 10000, \"keyframes\": 60, \"easing\": \"EASE_OUT\"}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_battle_side",
+   "kind": "follow",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"battle_side\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 10.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 6.0, \"endElevationDegrees\": 6.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 800}, \"trackedEntity\": {\"uuid\": \"123e4567-e89b-12d3-a456-426614174000\", \"name\": \"Zergling\", \"entityId\": -1, \"height\": 1.0, \"heading\": \"MOB_YAW\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_slow_push_in",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"slow_push_in\", \"pathMode\": \"MANUAL\", \"orientation\": \"FACE_TARGET\", \"manualPath\": {\"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\", \"points\": [{\"x\": 100.5, \"y\": 65.8, \"z\": -186.5, \"yaw\": -180.0, \"pitch\": 7.326407, \"roll\": 0.0}, {\"x\": 100.5, \"y\": 65.8, \"z\": -195.5, \"yaw\": -180.0, \"pitch\": 19.798876, \"roll\": 0.0}]}, \"targets\": [{\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_pull_back",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"pull_back\", \"pathMode\": \"MANUAL\", \"orientation\": \"FACE_TARGET\", \"manualPath\": {\"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\", \"points\": [{\"x\": 100.5, \"y\": 65.8, \"z\": -196.5, \"yaw\": -180.0, \"pitch\": 24.227745, \"roll\": 0.0}, {\"x\": 100.5, \"y\": 68.0, \"z\": -184.5, \"yaw\": -180.0, \"pitch\": 14.036243, \"roll\": 0.0}]}, \"targets\": [{\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_preset_low_angle_hero",
+   "kind": "orbit",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"low_angle_hero\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 5.0, \"startRadiusZ\": 5.0, \"endRadiusX\": 5.0, \"endRadiusZ\": 5.0, \"startHeight\": -1.0, \"endHeight\": -0.5, \"startAngleDegrees\": 90.0, \"revolutions\": 0.25, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 7000, \"keyframes\": 42, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_orbit_cw_ellipse",
+   "kind": "orbit",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 6.0, \"startRadiusZ\": 3.0, \"endRadiusX\": 9.0, \"endRadiusZ\": 9.0, \"startHeight\": 2.0, \"endHeight\": 5.0, \"startAngleDegrees\": 270.0, \"revolutions\": 0.5, \"clockwise\": true, \"faceCenter\": true, \"durationMillis\": 6000, \"keyframes\": 36, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"SUNSET\", \"weather\": \"RAIN\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_follow_all",
+   "kind": "follow",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 7.0, \"view\": \"FRONT\", \"durationMillis\": 5000, \"keyframes\": 30, \"roll\": 3.0, \"startElevationDegrees\": 16.60155, \"endElevationDegrees\": 30.0, \"focalPoint\": \"HEAD\", \"smoothingMillis\": 900, \"endDistance\": 4.0, \"endRoll\": -3.0, \"maxTurnDegreesPerSecond\": 120.0}, \"trackedEntity\": {\"uuid\": \"123e4567-e89b-12d3-a456-426614174000\", \"name\": \"Zergling\", \"entityId\": -1, \"height\": 1.0, \"heading\": \"MOTION\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_path_3pt",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"path\", \"pathMode\": \"MANUAL\", \"orientation\": \"FACE_TARGET\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 36, \"easing\": \"SINE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": -33.690068, \"pitch\": 12.510125, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -180.0, \"pitch\": 50.194429, \"roll\": 0.0}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -210.963757, \"pitch\": 17.155324, \"roll\": 0.0}]}, \"targets\": [{\"x\": 10.0, \"y\": 66.0, \"z\": 15.0}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "gen_path_explicit",
+   "kind": "manual",
+   "tag": "valid",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"path\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 36, \"easing\": \"CUBIC_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 2.0}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -190.0, \"pitch\": 0.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 2.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_orbit_format",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field format"
+  },
+  {
+   "name": "del_orbit_version",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field version"
+  },
+  {
+   "name": "del_orbit_pathMode",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field pathMode"
+  },
+  {
+   "name": "del_orbit_orientation",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field orientation"
+  },
+  {
+   "name": "del_orbit_orbit.center",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field center"
+  },
+  {
+   "name": "del_orbit_orbit.center.x",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field x"
+  },
+  {
+   "name": "del_orbit_orbit.center.y",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field y"
+  },
+  {
+   "name": "del_orbit_orbit.center.z",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field z"
+  },
+  {
+   "name": "del_orbit_orbit.startRadiusX",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field startRadiusX"
+  },
+  {
+   "name": "del_orbit_orbit.startRadiusZ",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field startRadiusZ"
+  },
+  {
+   "name": "del_orbit_orbit.endRadiusX",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field endRadiusX"
+  },
+  {
+   "name": "del_orbit_orbit.endRadiusZ",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field endRadiusZ"
+  },
+  {
+   "name": "del_orbit_orbit.startHeight",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field startHeight"
+  },
+  {
+   "name": "del_orbit_orbit.endHeight",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field endHeight"
+  },
+  {
+   "name": "del_orbit_orbit.startAngleDegrees",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field startAngleDegrees"
+  },
+  {
+   "name": "del_orbit_orbit.revolutions",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field revolutions"
+  },
+  {
+   "name": "del_orbit_orbit.clockwise",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field clockwise"
+  },
+  {
+   "name": "del_orbit_orbit.faceCenter",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field faceCenter"
+  },
+  {
+   "name": "del_orbit_orbit.durationMillis",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field durationMillis"
+  },
+  {
+   "name": "del_orbit_orbit.keyframes",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field keyframes"
+  },
+  {
+   "name": "del_orbit_orbit.easing",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field easing"
+  },
+  {
+   "name": "del_orbit_targets.0.x",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field x"
+  },
+  {
+   "name": "del_orbit_follow.distance",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field distance"
+  },
+  {
+   "name": "del_orbit_follow.enabled",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field enabled"
+  },
+  {
+   "name": "del_orbit_follow.view",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field view"
+  },
+  {
+   "name": "del_orbit_follow.durationMillis",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field durationMillis"
+  },
+  {
+   "name": "del_orbit_follow.keyframes",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field keyframes"
+  },
+  {
+   "name": "del_orbit_follow.roll",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field roll"
+  },
+  {
+   "name": "del_orbit_follow.startElevationDegrees",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field startElevationDegrees"
+  },
+  {
+   "name": "del_orbit_follow.endElevationDegrees",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field endElevationDegrees"
+  },
+  {
+   "name": "del_orbit_follow.focalPoint",
+   "kind": "orbit",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field focalPoint"
+  },
+  {
+   "name": "del_manual_manualPath.points",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\"}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field points"
+  },
+  {
+   "name": "del_manual_manualPath.durationMillis",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field durationMillis"
+  },
+  {
+   "name": "del_manual_manualPath.keyframes",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field keyframes"
+  },
+  {
+   "name": "del_manual_manualPath.easing",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field easing"
+  },
+  {
+   "name": "del_manual_manualPath.points.0.x",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field x"
+  },
+  {
+   "name": "del_manual_manualPath.points.0.y",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field y"
+  },
+  {
+   "name": "del_manual_manualPath.points.0.z",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field z"
+  },
+  {
+   "name": "del_manual_manualPath.points.1.yaw",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field yaw"
+  },
+  {
+   "name": "del_manual_manualPath.points.1.pitch",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field pitch"
+  },
+  {
+   "name": "del_manual_manualPath.points.2.roll",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field roll"
+  },
+  {
+   "name": "del_follow_trackedEntity.uuid",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field uuid"
+  },
+  {
+   "name": "del_follow_trackedEntity.name",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field name"
+  },
+  {
+   "name": "del_follow_trackedEntity.entityId",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field entityId"
+  },
+  {
+   "name": "del_follow_trackedEntity.height",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Missing field height"
+  },
+  {
+   "name": "del_optional_name",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_targets",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_follow",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_timing",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_look",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_projectKey",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_follow.smoothingMillis",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\"}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_follow.endDistance",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_follow.endRoll",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_follow.maxTurnDegreesPerSecond",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_trackedEntity.eyeHeight",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Entity eye height must be non-negative and finite"
+  },
+  {
+   "name": "del_optional_trackedEntity.width",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_trackedEntity.heading",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "del_optional_trackedEntity.physics",
+   "kind": "follow",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_orbit.durationMillis=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 0, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit duration must be positive"
+  },
+  {
+   "name": "set_orbit.durationMillis=-1000",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": -1000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit duration must be positive"
+  },
+  {
+   "name": "set_orbit.keyframes=1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 1, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit path keyframe count must be between 2 and 600"
+  },
+  {
+   "name": "set_orbit.keyframes=601",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 601, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit path keyframe count must be between 2 and 600"
+  },
+  {
+   "name": "set_orbit.keyframes=2",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 2, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_orbit.keyframes=600",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 600, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_orbit.durationMillis=47",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 47, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_orbit.durationMillis=48",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 48, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_orbit.startRadiusX=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit radii must be positive"
+  },
+  {
+   "name": "set_orbit.endRadiusZ=-3",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": -3, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit radii must be positive"
+  },
+  {
+   "name": "set_orbit.revolutions=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit revolutions must be positive"
+  },
+  {
+   "name": "set_orbit.revolutions=-0.5",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": -0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Orbit revolutions must be positive"
+  },
+  {
+   "name": "set_orbit.center.x=1000000000.0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 1000000000.0, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field x is out of range"
+  },
+  {
+   "name": "set_orbit.center.y=-1000000000.0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": -1000000000.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field y is out of range"
+  },
+  {
+   "name": "set_orbit.startHeight=500000000.0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 500000000.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field startHeight is out of range"
+  },
+  {
+   "name": "set_version=2",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 2, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "This shot was saved by a newer version of the mod"
+  },
+  {
+   "name": "set_version=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 0, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Unknown shot version 0"
+  },
+  {
+   "name": "set_format=\"other.thing\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"other.thing\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Not a ReplayModCinematics shot"
+  },
+  {
+   "name": "set_manualPath.points.1.holdMillis=-1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": -1, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Point hold must be between 0 and 600 seconds"
+  },
+  {
+   "name": "set_manualPath.points.1.holdMillis=600001",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 600001, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Point hold must be between 0 and 600 seconds"
+  },
+  {
+   "name": "set_manualPath.points.1.holdMillis=600000",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 600000, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_manualPath.points.1.speed=0.05",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 0.05}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Point speed must be between 0.1 and 10"
+  },
+  {
+   "name": "set_manualPath.points.1.speed=11",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 11}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Point speed must be between 0.1 and 10"
+  },
+  {
+   "name": "set_manualPath.points.1.speed=0.1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 0.1}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_manualPath.points.1.speed=10",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 10}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_manualPath.durationMillis=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 0, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Camera path duration must be positive"
+  },
+  {
+   "name": "set_manualPath.keyframes=1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 1, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 10.0, \"y\": 72.0, \"z\": 20.0, \"yaw\": -30.0, \"pitch\": 5.0, \"roll\": 0.0, \"holdMillis\": 500, \"speed\": 1.5}, {\"x\": 25.0, \"y\": 75.0, \"z\": 40.0, \"yaw\": -60.0, \"pitch\": 0.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Camera path keyframe count must be between 2 and 600"
+  },
+  {
+   "name": "set_follow.distance=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow distance must be positive and finite"
+  },
+  {
+   "name": "set_follow.distance=-2",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": -2, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow distance must be positive and finite"
+  },
+  {
+   "name": "set_follow.endDistance=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500, \"endDistance\": 0}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow end distance must be positive and finite"
+  },
+  {
+   "name": "set_follow.startElevationDegrees=80",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 80, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow start elevation must be between -70 and 70 degrees"
+  },
+  {
+   "name": "set_follow.endElevationDegrees=-71",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": -71, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow end elevation must be between -70 and 70 degrees"
+  },
+  {
+   "name": "set_follow.startElevationDegrees=70",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 70, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_follow.startElevationDegrees=-70",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": -70, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_follow.smoothingMillis=-1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": -1}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow smoothing must be between 0 and 10 seconds"
+  },
+  {
+   "name": "set_follow.smoothingMillis=10001",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 10001}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow smoothing must be between 0 and 10 seconds"
+  },
+  {
+   "name": "set_follow.smoothingMillis=10000",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 10000}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_follow.maxTurnDegreesPerSecond=3601",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500, \"maxTurnDegreesPerSecond\": 3601}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Turn limit must be between 0 and 3600 degrees per second"
+  },
+  {
+   "name": "set_follow.maxTurnDegreesPerSecond=-1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500, \"maxTurnDegreesPerSecond\": -1}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Turn limit must be between 0 and 3600 degrees per second"
+  },
+  {
+   "name": "set_follow.maxTurnDegreesPerSecond=3600",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500, \"maxTurnDegreesPerSecond\": 3600}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_follow.durationMillis=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 0, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow duration must be positive"
+  },
+  {
+   "name": "set_follow.keyframes=601",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 601, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow path keyframe count must be between 2 and 600"
+  },
+  {
+   "name": "set_follow.keyframes=1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 1, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Follow path keyframe count must be between 2 and 600"
+  },
+  {
+   "name": "set_trackedEntity.uuid=\"not-a-uuid\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"not-a-uuid\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Invalid UUID string: not-a-uuid"
+  },
+  {
+   "name": "set_trackedEntity.uuid=\"\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Invalid UUID string: "
+  },
+  {
+   "name": "set_trackedEntity.uuid=\"0000\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"0000\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Invalid UUID string: 0000"
+  },
+  {
+   "name": "set_trackedEntity.entityId=-1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": -1, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_trackedEntity.entityId=-2",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": -2, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Entity ID must be non-negative or unavailable"
+  },
+  {
+   "name": "set_trackedEntity.entityId=5",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 5, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_trackedEntity.eyeHeight=-1",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": -1, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Entity eye height must be non-negative and finite"
+  },
+  {
+   "name": "set_trackedEntity.width=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_trackedEntity.width=-2",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": -2, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_trackedEntity.name=\"\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_trackedEntity.height=0",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Entity height must be positive and finite"
+  },
+  {
+   "name": "set_trackedEntity.height=-3",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": -3, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Entity height must be positive and finite"
+  },
+  {
+   "name": "set_targets=[{\"x\": 0, \"y\": 0, \"z\": 0}, {\"x",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [{\"x\": 0, \"y\": 0, \"z\": 0}, {\"x\": 0, \"y\": 0, \"z\": 0}, {\"x\": 0, \"y\": 0, \"z\": 0}, {\"x\": 0, \"y\": 0, \"z\": 0}], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: At most three targets are allowed"
+  },
+  {
+   "name": "set_targets=[{\"x\": 0, \"y\": 0, \"z\": 0}, {\"x",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [{\"x\": 0, \"y\": 0, \"z\": 0}, {\"x\": 0, \"y\": 0, \"z\": 0}, {\"x\": 0, \"y\": 0, \"z\": 0}], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_projectKey=\"xyz\"",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}, \"projectKey\": \"xyz\"}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_projectKey=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}, \"projectKey\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_timing={\"mode\": \"FIT\", \"spanMillis\": ",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 50}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_timing={\"mode\": \"WARP\"}",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"WARP\"}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_look={\"time\": \"CUSTOM\", \"ticks\": 99",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"CUSTOM\", \"ticks\": 99999}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "set_name=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "manual_points_0",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": []}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "manual_points_1",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "manual_points_2",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "manual_points_100",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "manual_points_101",
+   "kind": "manual",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": [{\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}, {\"x\": 0.0, \"y\": 70.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 10.0, \"roll\": 0.0}]}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: Too many control points"
+  },
+  {
+   "name": "enum_pathMode=SPIRAL",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"SPIRAL\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "enum_orientation=WEIRD",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"WEIRD\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "enum_orbit.easing=BOUNCE",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"BOUNCE\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "enum_follow.view=DIAGONAL",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"DIAGONAL\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "enum_follow.focalPoint=TOE",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"TOE\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "enum_trackedEntity.heading=SIDEWAYS",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"SIDEWAYS\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "orbit_mode_without_orbit",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "follow_without_entity",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": {\"enabled\": true, \"distance\": 6.0, \"view\": \"RIGHT\", \"durationMillis\": 8000, \"keyframes\": 48, \"roll\": 0.0, \"startElevationDegrees\": 10.0, \"endElevationDegrees\": 10.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "unknown_fields",
+   "kind": "mutation",
+   "tag": "mutation",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\", \"unknownNested\": [1, 2]}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}, \"unknownTop\": {\"a\": 1}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "not_object_array",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "[]",
+   "game_verdict": "rejected",
+   "game_message": "Shot data must be a JSON object"
+  },
+  {
+   "name": "not_object_number",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "42",
+   "game_verdict": "rejected",
+   "game_message": "Shot data must be a JSON object"
+  },
+  {
+   "name": "empty",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "",
+   "game_verdict": "rejected",
+   "game_message": "Shot data must be a JSON object"
+  },
+  {
+   "name": "null",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "null",
+   "game_verdict": "rejected",
+   "game_message": "Shot data must be a JSON object"
+  },
+  {
+   "name": "truncated",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smo",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: com.google.gson.stream.MalformedJsonException: Unterminated string at line 1 column 706 path $.follow.focalPoint"
+  },
+  {
+   "name": "trailing_garbage",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}}",
+   "game_verdict": "rejected",
+   "game_message": "Shot data is invalid: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 727 path $"
+  },
+  {
+   "name": "string_only",
+   "kind": "syntax",
+   "tag": "syntax",
+   "text": "\"hello\"",
+   "game_verdict": "rejected",
+   "game_message": "Shot data must be a JSON object"
+  },
+  {
+   "name": "type_orbit.revolutions=\"0.5\"",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": \"0.5\", \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "type_orbit.clockwise=\"yes\"",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": \"yes\", \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "type_orbit.keyframes=48.7",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48.7, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "type_orbit.center=[1, 2, 3]",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": [1, 2, 3], \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field center must be an object"
+  },
+  {
+   "name": "type_targets=\"abc\"",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": \"abc\", \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field targets must be a list"
+  },
+  {
+   "name": "type_name=5",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": 5, \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "type_follow=[]",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample follow\", \"pathMode\": \"MANUAL\", \"orientation\": \"TRACK_ENTITY\", \"targets\": [], \"follow\": [], \"trackedEntity\": {\"uuid\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Zergling\", \"entityId\": 123, \"eyeHeight\": 0.8, \"height\": 1.0, \"width\": 0.6, \"heading\": \"MOB_YAW\"}, \"timing\": {\"mode\": \"FIT\", \"spanMillis\": 30000}, \"look\": {\"time\": \"NOON\", \"weather\": \"CLEAR\"}}",
+   "game_verdict": "rejected",
+   "game_message": "Field follow must be an object"
+  },
+  {
+   "name": "type_manualPath.points={}",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample manual\", \"pathMode\": \"MANUAL\", \"orientation\": \"CAPTURED\", \"manualPath\": {\"durationMillis\": 6000, \"keyframes\": 24, \"easing\": \"EASE_IN_OUT\", \"points\": {}}, \"targets\": [], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "rejected",
+   "game_message": "Field points must be a list"
+  },
+  {
+   "name": "type_orbit.faceCenter=1",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": 1, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": \"SINE_IN_OUT\"}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  },
+  {
+   "name": "type_orbit.easing=3",
+   "kind": "mutation",
+   "tag": "type",
+   "text": "{\"format\": \"replaymodcinematics.shot\", \"version\": 1, \"name\": \"sample orbit\", \"pathMode\": \"ORBIT\", \"orientation\": \"CAPTURED\", \"orbit\": {\"center\": {\"x\": 100.5, \"y\": 64.0, \"z\": -200.5}, \"startRadiusX\": 8.0, \"startRadiusZ\": 8.0, \"endRadiusX\": 8.0, \"endRadiusZ\": 8.0, \"startHeight\": 3.0, \"endHeight\": 3.0, \"startAngleDegrees\": 0.0, \"revolutions\": 0.5, \"clockwise\": false, \"faceCenter\": true, \"durationMillis\": 8000, \"keyframes\": 48, \"easing\": 3}, \"targets\": [{\"x\": 100.5, \"y\": 65.0, \"z\": -200.5}], \"follow\": {\"enabled\": false, \"distance\": 8.0, \"view\": \"BACK\", \"durationMillis\": 9000, \"keyframes\": 37, \"roll\": 0.0, \"startElevationDegrees\": 0.0, \"endElevationDegrees\": 0.0, \"focalPoint\": \"BODY\", \"smoothingMillis\": 500}}",
+   "game_verdict": "ok",
+   "game_message": ""
+  }
+ ]
+}

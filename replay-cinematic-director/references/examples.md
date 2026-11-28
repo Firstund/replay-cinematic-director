@@ -1,0 +1,94 @@
+# 예제 (모두 `output/` 에 새 파일로 저장되고, 기존 파일은 덮어쓰지 않습니다)
+
+> 아래 좌표 `100.5 64 -200.5` 는 **설명용 가짜 값**입니다. 실제로는 F3 화면에서 확인한 좌표를 쓰세요.
+> 생성 결과가 "게임에서 정상 작동"한다는 뜻은 아닙니다 (Phase 3 체크리스트 전).
+
+## 프리셋 목록 / 문장으로 추천
+```
+python scripts/generate_shot.py list-presets
+python scripts/generate_shot.py list-presets --suggest "던전 입구를 5초 동안 천천히 확대"
+```
+
+## 1. 글링을 중심으로 8초 동안 반 바퀴 (오빗)
+```
+python scripts/generate_shot.py orbit --center 100.5 64 -200.5 --radius 6 --height 2 --revolutions 0.5 --duration-sec 8 --name "글링 반바퀴"
+```
+
+## 2. 던전 입구를 5초 동안 천천히 확대
+```
+python scripts/generate_shot.py preset slow_push_in --center 20 70 -40 --duration-sec 5 --name "던전 입구 확대"
+```
+
+## 3. 보스 발밑에서 올려다보는 위압적인 샷
+```
+python scripts/generate_shot.py preset low_angle_hero --center 80 66 -120 --name "보스 로우앵글"
+```
+
+## 4. 글링을 따라가는 카메라 / 오른쪽 측면에서 따라가는 카메라
+게임에서 글링을 십자선에 맞춰 Follow 샷을 저장한 `sample_follow.json` 이 있어야 합니다 (`in_game_sample_guide_ko.md`).
+```
+python scripts/generate_shot.py preset character_follow --base sample_follow.json --duration-sec 8 --name "글링 추적"
+python scripts/generate_shot.py preset battle_side --base sample_follow.json --view RIGHT --duration-sec 8 --name "글링 측면"
+```
+(`sample_follow.json` 없이 UUID 를 직접 아는 경우: `--entity-uuid <UUID> --entity-name Zergling`)
+
+## 5. 12분 30초 ~ 13분 장면 (30초) 에 쓸 세 가지 샷
+```
+# (a) 글링 추적 8초  (b) 오른쪽 측면 8초  (c) 전투 전체 와이드 10초 (전투 중앙 좌표)
+python scripts/generate_shot.py preset character_follow --base sample_follow.json --duration-sec 8 --replay-start 12:30 --name "A 추적"
+python scripts/generate_shot.py preset battle_side      --base sample_follow.json --duration-sec 8 --replay-start 12:30 --name "B 측면"
+python scripts/generate_shot.py preset boss_reveal_wide --center 80 66 -120 --duration-sec 10 --replay-start 12:30 --name "C 와이드"
+```
+- 시작 시간(12:30)은 JSON 에 저장되지 않습니다. 게임에서 리플레이 시간을 12:30 에 맞추고 샷마다 F8 → Place Path.
+- 30초 구간 전체를 8초에 압축하고 싶다면 `--fit-span-sec 30` (타임랩스, 약 3.75배속).
+
+## 6. 측면 8초 + 오빗 6초 (대치 장면)
+```
+python scripts/generate_shot.py preset battle_side --base sample_follow.json --duration-sec 8 --name "대치 측면"
+python scripts/generate_shot.py preset character_intro_orbit --center 100.5 65 -200.5 --radius 8 --revolutions 0.5 --duration-sec 6 --name "대치 오빗"
+```
+
+## 7. 수동 경로 (포인트 직접 지정)
+```
+python scripts/generate_shot.py path --point 0,70,0 --point 15,74,20 --point 30,72,45 --look-at 20 66 25 --duration-sec 7
+```
+`--point x,y,z,yaw,pitch[,roll]` 로 방향을 직접 줄 수도 있고, 방향을 생략하면 `--look-at` 또는 다음 포인트를 바라보도록 계산합니다.
+
+## 8. 좌표를 모를 때 (템플릿)
+```
+python scripts/generate_shot.py preset boss_reveal_wide --duration-sec 10     # 좌표 없음 → 샷 대신 요청서(템플릿) 생성, 종료코드 2
+# output/templates/boss_reveal_wide.template.json 의 null 을 채우고
+python scripts/generate_shot.py from-spec output/templates/boss_reveal_wide.template.json
+```
+
+## 9. 여러 샷 일괄
+`batch.json`:
+```json
+{
+  "common": { "params": { "center": [100.5, 65, -200.5] } },
+  "shots": [
+    { "preset": "character_intro_orbit", "params": { "name": "소개", "duration_sec": 6 } },
+    { "preset": "boss_reveal_wide",      "params": { "name": "와이드" } },
+    { "kind": "path", "params": { "name": "접근", "points": ["80,72,-170", "95,68,-190"], "look_at": [100.5, 65, -200.5], "duration_sec": 5 } }
+  ]
+}
+```
+```
+python scripts/generate_shot.py from-spec batch.json
+```
+
+## 10. 검증 / 분석 / 공유 코드
+```
+python scripts/validate_shot.py output/generated_shots/*.json
+python scripts/inspect_shots.py output/generated_shots/*.json
+python scripts/inspect_shots.py --encode output/generated_shots/foo.json      # RMC1: 코드로 변환
+python scripts/inspect_shots.py --decode "RMC1:eNq..."                         # 코드를 JSON 으로
+```
+
+## 11. 게임 폴더로 안전하게 복사
+```
+python scripts/backup_shots.py --detect
+python scripts/install_shots.py output/generated_shots/*.json --shots-dir "C:\Users\나\AppData\Roaming\.minecraft\config\replaymodcinematics\shots"
+python scripts/install_shots.py output/generated_shots/*.json --shots-dir "..." --apply
+python scripts/install_shots.py --rollback output/backups/install-manifest-....json     # 문제 있으면 추가한 파일만 치우기
+```

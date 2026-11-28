@@ -1,0 +1,37 @@
+{
+  "format": "replaymodcinematics.shot",
+  "version": 1,
+  "name": "sample follow",
+  "pathMode": "MANUAL",
+  "orientation": "TRACK_ENTITY",
+  "targets": [],
+  "follow": {
+    "enabled": true,
+    "distance": 6.0,
+    "view": "RIGHT",
+    "durationMillis": 8000,
+    "keyframes": 48,
+    "roll": 0.0,
+    "startElevationDegrees": 10.0,
+    "endElevationDegrees": 10.0,
+    "focalPoint": "BODY",
+    "smoothingMillis": 500
+  },
+  "trackedEntity": {
+    "uuid": "00000000-0000-0000-0000-000000000001",
+    "name": "Zergling",
+    "entityId": 123,
+    "eyeHeight": 0.8,
+    "height": 1.0,
+    "width": 0.6,
+    "heading": "MOB_YAW"
+  },
+  "timing": {
+    "mode": "FIT",
+    "spanMillis": 30000
+  },
+  "look": {
+    "time": "NOON",
+    "weather": "CLEAR"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Replay Cinematic Director"
+  short_description: "ReplayModCinematics 샷 JSON 분석/생성/검증 (Orbit, Follow, Manual Path)"
+  default_prompt: "Use $replay-cinematic-director to turn my camera request into a ReplayModCinematics shot JSON, validate it, and tell me how to load it safely."
+
+policy:
+  allow_implicit_invocation: true
