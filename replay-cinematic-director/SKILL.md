@@ -103,4 +103,5 @@ Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없�
 - `references/camera_guide.md` — 연출 기본값, 요청 변환표, 좌표 얻는 법
 - `references/examples.md` — 명령어 예제
 - `references/in_game_sample_guide_ko.md` — 게임에서 샘플 샷 3종 저장하는 한국어 안내
+- `references/Codex에서_쓰는_법.md` — Windows의 Codex에서 설치하고, 요청하고, Paste Code로 게임에 넣는 순서
 - `samples/real/sample_follow.json` — 게임에서 실제로 저장한 Follow 샷 (스키마 대조 기준, verified_schema §13)
