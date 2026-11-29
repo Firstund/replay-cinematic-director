@@ -3,10 +3,11 @@
 **ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric)** 의 카메라 샷 JSON 을 **분석 · 생성 · 검증 · 백업**하는 Codex 스킬입니다.
 "글링을 중심으로 8초 동안 반 바퀴 도는 샷", "던전 입구를 5초 동안 천천히 확대" 같은 한국어 연출 요청을 샷 파일로 바꿔 줍니다.
 
-> ⚠️ **현재 상태: 게임 안에서의 실제 동작은 아직 확인되지 않았습니다.**
+> ⚠️ **Follow 좌/우와 Paste Code 는 게임에서 확인했습니다. Orbit/Manual 화면 동작은 아직입니다.**
 > JSON 구조는 모드 jar 를 역컴파일하고, 진짜 모드 코드(`ShotCodec`)로 생성 결과를 읽혀 보는 방식으로 확인했습니다 (168개 케이스, 거짓 통과 0).
-> 그리고 **게임에서 실제로 저장한 Follow 샷 1개**(`samples/real/sample_follow.json`)와 우리 도구의 구조·기본값·키 순서를 대조해 일치함을 확인했습니다 ([`verified_schema.md` §13](replay-cinematic-director/references/verified_schema.md)).
-> 하지만 **우리가 *생성한* 샷이 게임 화면에서 불러오기/미리보기/배치가 되는지는 아직 확인한 사람이 없습니다.** 아래 [Phase 3 체크리스트](#phase-3-게임-안-수동-확인-체크리스트-아직-안-함)로 확인해 주세요.
+> **게임에서 실제로 저장한 Follow 샷 1개**(`samples/real/sample_follow.json`)와 우리 도구의 구조·기본값·키 순서를 대조해 일치함을 확인했습니다 ([`verified_schema.md` §13](replay-cinematic-director/references/verified_schema.md)).
+> 2026-11-29, Minecraft Java 1.21.1 Fabric, RMC 1.1.4, 플레이어 sune5(글링): 생성한 Follow 를 Paste Code 로 불러 추적했습니다. **말한 오른쪽 = 게임 enum `LEFT`, 말한 왼쪽 = enum `RIGHT`.** `--view RIGHT` 는 enum 그대로라 실제 왼쪽입니다 ([§5](replay-cinematic-director/references/verified_schema.md)).
+> Orbit/Manual 이 화면에서 어떻게 보이는지, 그리고 모든 샷의 렌더 품질은 아직 확인 전입니다. 아래 [Phase 3 체크리스트](#phase-3-게임-안-수동-확인-체크리스트)를 보세요.
 
 - 표준 라이브러리만 쓰는 Python 3 CLI (설치할 패키지 없음, Windows/한글 경로 지원)
 - 몹/플레이어는 **이름으로 등록**해 두고 `--entity 글링` 으로 사용 (게임에서 저장한 Follow 샷/Copy Code 에서 UUID 를 그대로 가져옴)
@@ -87,9 +88,10 @@ python scripts\entities.py list
 python scripts\entities.py show 글링
 
 REM 3) 사용 — 프리셋(character_follow, battle_side)도 똑같이 --entity
-python scripts\generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code
+python scripts\generate_shot.py follow --entity 글링 --side right --distance 8 --duration-sec 6 --share-code
 ```
 - 같은 이름이 이미 있으면 **덮어쓰지 않습니다** (`--replace` 를 주면 바꾸되 이전 값은 등록부 안 `history` 에 남고, 수정 전 등록부는 `user_data\backups\` 에 복사). 등록부가 깨져 있으면 아무것도 쓰지 않고 멈춥니다.
+- `--side right` / `오른쪽` = 캐릭터의 실제 오른쪽 = JSON `follow.view` **`LEFT`**. `--side left` / `왼쪽` = 실제 왼쪽 = **`RIGHT`**. `--view RIGHT` 는 게임 enum 을 그대로 넣으며 **실제 왼쪽**입니다 (`--view right` 도 enum). 게임 화면의 View Right 도 왼손 쪽입니다 (2026-11-29 확인).
 - 등록부 위치: `user_data\entities.json` (환경변수 `RMC_ENTITY_REGISTRY` 또는 `--registry` 로 변경). `samples/real/entities.example.json` 에 예제로 `글링`(= 실제 샘플의 플레이어 `sune5`)이 들어 있어 바로 `--entity 글링` 을 쓸 수 있습니다 (내 등록부에 같은 이름이 있으면 내 것이 우선).
 - ⚠️ **플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높습니다** (계정 UUID, 이 도구로 직접 검증은 못 함). **몹은 보통 리플레이(스폰)마다 UUID 가 새로 생기므로 그 리플레이에서 Follow 샷을 새로 저장해 다시 등록**해야 합니다.
 - 생성한 샷에는 `projectKey` 를 넣지 않아 게임이 `entityId` 를 버리고 UUID 로 엔티티를 다시 찾습니다. 그 엔티티가 불러온 장면에 로드되어 있어야 합니다.
@@ -99,20 +101,20 @@ python scripts\generate_shot.py follow --entity 글링 --view RIGHT --distance 8
 | 종류 | 만들 수 있는 것 | 필요한 입력 |
 |---|---|---|
 | Orbit | 중심 좌표 주변 회전 (반지름/높이 시작-끝, 회전수, CW/CCW, 중심 바라보기) | 중심 XYZ |
-| Follow | 몹/플레이어 추적 (앞/뒤/좌/우/위, 거리, 고도각, 부드러움, 최대 회전 속도, 포커스) | 등록한 대상 `--entity 이름` (또는 `--base` 샘플, `--entity-uuid`) |
+| Follow | 몹/플레이어 추적 (앞/뒤/위는 `--view`, 말한 좌/우는 `--side`, 거리, 고도각, 부드러움, 최대 회전 속도, 포커스). 오른쪽→enum `LEFT`, 왼쪽→enum `RIGHT` | 등록한 대상 `--entity 이름` (또는 `--base` 샘플, `--entity-uuid`) |
 | Manual Path | 포인트(2~100)를 잇는 곡선 + 포인트별 대기/속도, 대상 바라보기 | 포인트 XYZ |
 
 프리셋 8종: `character_intro_orbit`, `character_follow`, `dungeon_entrance_establishing`, `boss_reveal_wide`, `battle_side`, `slow_push_in`, `pull_back`, `low_angle_hero`
 
 ### 한계 (모드 구조상 못 하는 것 — 추측해서 만들지 않음)
 - **샷 시작 시각("12분 30초부터")은 JSON 에 저장되지 않습니다.** 게임에서 리플레이 시간을 맞추고 `F8 → Place Path`. (구간을 샷 길이에 압축/확장하려면 `--fit-span-sec`)
-- Follow 는 앞/뒤/좌/우/위 5방향만 있고 "오른쪽 뒤 45도" 같은 대각선/임의 오프셋은 없습니다.
+- Follow 는 앞/뒤/좌/우/위 5방향만 있고 "오른쪽 뒤 45도" 같은 대각선/임의 오프셋은 없습니다. 좌/우 JSON 값은 말한 쪽과 반대입니다 (위).
 - 움직이는 대상을 중심으로 한 Orbit 은 없습니다 (중심은 고정 좌표).
 - 몹 UUID 는 스폰마다 달라서 **게임에서 그 몹으로 저장한 Follow 샷(Copy Code)** 을 `entities.py register` 로 등록해야 추적 샷을 만들 수 있습니다.
 
 ## 3. 게임에 안전하게 가져가기
 
-방법 A (파일 복사 없이, 가장 안전): 생성된 `.json` 을 메모장으로 열어 전체 복사 → 게임 `F7 → Shot Library → Paste Code`.
+방법 A (파일 복사 없이, 가장 안전): 생성된 `.json` 전체(`{` 로 시작) 또는 `RMC1:` 코드를 **클립보드에 복사**한 뒤 게임 `F7 → Shot Library → Paste Code` 를 클릭합니다. 코드를 치는 글 상자는 없고, **Name(Shot name)** 칸은 샷 이름입니다. 이미 샷이 있으면 첫 클릭은 버튼만 **Replace?** 로 바뀝니다. 한 번 더 눌러야 이름이 채워지고 상태가 `Loaded the shot from the clipboard` 가 됩니다. 그 다음 Focus & Tracking 의 View 를 확인하세요.
 
 방법 B (shots 폴더에 복사): 순서를 지키세요. **복사 전까지 어떤 것도 바뀌지 않습니다.**
 
@@ -132,7 +134,7 @@ python scripts\install_shots.py output\generated_shots\내샷.json --shots-dir "
 REM 5) 문제가 있으면: 이 도구가 추가한 파일만 rolled-back-<시각> 폴더로 옮김 (삭제하지 않음, 사용자가 고친 파일은 건드리지 않음)
 python scripts\install_shots.py --rollback output\backups\install-manifest-<시각>.json
 ```
-- 게임: 리플레이 열기 → `F7 → Shot Library` → 목록에서 선택 → **Load** → 리플레이 시간 맞추기 → `F8 → Place Path`. 되돌리기: Undo Placement / `Ctrl+Z`.
+- 게임: 리플레이 열기 → `F7 → Shot Library` → 목록에서 선택 → **Load** → 리플레이 시간 맞추기 → `F8 → Place Path`. 깨끗한 시험은 **Start: Cursor** (After Last 는 이전 경로 뒤에 이어 붙임). Shot Library **Delete** 는 저장된 JSON 만 지웁니다. 타임라인 경로는 `C` → **Clear all Keyframes**. 배치 직후이고 히스토리가 유효하면 Undo Placement / `Ctrl+Z`.
 - `.mcpr` 는 어떤 스크립트도 읽거나 쓰지 않습니다 (경로로 넘기면 거부).
 
 ## 4. 검증된 것 / 미검증 / 앞으로
@@ -146,25 +148,26 @@ python scripts\install_shots.py --rollback output\backups\install-manifest-<시�
 - `RMC1:` 공유 코드 = `"RMC1:" + base64url(zlib(JSON))` (진짜 코드와 양방향 호환 확인)
 - 생성기가 만든 모든 샷은 진짜 `ShotCodec.fromJson` 이 수락하고 다시 저장해도 같음
 - **게임에서 실제로 저장한 Follow 샷과의 대조 (§13)**: 필드 집합·키 순서·없는 키(`manualPath`/`timing`/`look`)·`targets: []`·float→double 표기·플레이어 대상(`BODY_YAW`)이 코드 해석과 일치. 진짜 `ShotCodec` 으로 다시 저장해도 동일. 이 대조로 `maxTurnDegreesPerSecond` 기본값(게임은 120 저장)·엔티티 키 순서·`--base` 낡은 키 문제를 찾아 고침
-- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 101개). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
+- **Follow 좌/우, 게임에서 확인 (2026-11-29, sune5 / 글링)**: 말한 오른쪽 → enum `LEFT`(실제 오른쪽), 말한 왼쪽 → enum `RIGHT`(왼손). `--view` 는 enum 이름을 그대로 통과. Paste Code 는 글 상자가 없고, 기존 샷이면 Replace? 를 한 번 더 눌러야 하며, 타임라인 경로는 Shot Library Delete 로 안 지워집니다 (`C` → Clear all Keyframes, Place Path 는 Start: Cursor)
+- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 113개, jar 가 없으면 실시간 오라클 2개 생략). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
 
 ### ❓ 미검증 (사용자 확인 필요)
 1. 게임 GUI 에서 생성 파일 불러오기 / 경로 미리보기 / Place Path 결과
 2. **Orbit / Manual Path** 의 GUI 저장본과의 대조 (Follow 는 실제 저장본으로 확인 완료. Orbit/Manual 샘플은 아직 모드 인코더로 만든 것)
-3. `LEFT`/`RIGHT` 가 화면상 어느 쪽인지, Orbit `clockwise` 가 지도 기준 시계방향과 같은지
+3. Orbit `clockwise` 가 지도 기준 시계방향과 같은지 (`LEFT`/`RIGHT` 가 어느 손인지는 2026-11-29 에 확인됨 — 위 목록)
 4. yaw 가 ±180° 를 넘을 때 ReplayMod 보간이 어떻게 보이는지
 5. Dungeon Heroes 의 커스텀 몹(글링 등)이 Follow 대상으로 잡히는지 (플레이어 `sune5` 는 잡혀서 저장된 것이 확인됨)
 6. 1.1.4 외 다른 버전의 스키마
 7. 실제 Windows 에서의 실행 (테스트는 Linux / Python 3.13 에서만 돌렸음)
 8. `.mcpr` 안의 `timelines.json` 구조 (일부러 읽지 않음)
 
-### Phase 3: 게임 안 수동 확인 체크리스트 (아직 안 함)
+### Phase 3: 게임 안 수동 확인 체크리스트
 - [x] ~~Follow 샘플~~ 받음 (`samples/real/sample_follow.json`, 플레이어 sune5). 남은 샘플: Orbit, Manual, 실제 글링 몹 Follow — [`게임에서_샘플_저장하기.md`](docs/게임에서_샘플_저장하기.md)
 - [ ] 받은 Orbit/Manual 샘플을 `inspect_shots.py` / `validate_shot.py` 로 돌려 에러 없는지 → 미검증 2번 대조
 - [ ] 생성한 Orbit 샷: Paste Code(또는 shots 폴더 복사 후 Load) → 불러와지는가
 - [ ] `F7` 미리보기 경로가 대상 주변 원으로 보이는가, 방향(CW/CCW)이 의도와 같은가
 - [ ] `F8 → Place Path` 가 실패 없이 키프레임을 만드는가 (실패 메시지가 있으면 그대로 기록)
-- [ ] 생성한 Follow 샷(예: `--entity 글링 --view RIGHT`): 대상이 로드된 장면에서 Load/Paste Code → 추적 대상으로 잡히는가, `RIGHT`/`LEFT` 가 의도한 쪽인가
+- [x] 생성한 Follow 의 좌/우 (sune5, 거리 8, Paste Code): enum `RIGHT` = 실제 왼쪽, enum `LEFT`(6초, smoothing 0, maxTurn 생략, Start: Cursor) = 실제 오른쪽. 다른 몹/다른 거리의 추적이 항상 같은지는 이 한 번의 확인만으로 일반화하지 않음
 - [ ] 생성한 Manual Path 샷: 포인트 위치/방향이 맞고 카메라가 지형에 박히지 않는가
 - [ ] 한 샷 렌더(또는 미리 재생) 해서 속도/멀미/흔들림 확인
 - [ ] 문제 시 `Ctrl+Z`, 필요하면 `install_shots.py --rollback`

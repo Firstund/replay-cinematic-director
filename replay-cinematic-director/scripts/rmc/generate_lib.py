@@ -9,6 +9,7 @@ from . import builders as B
 from . import entities as E
 from . import presets as P
 from . import schema
+from .follow_view import TEMPLATE_DIRECTION_NOTE
 from .shotio import (ShotIOError, encode_share_code, ensure_output, load_shot_file, report_to_text, slugify,
                      timestamp, to_json_text, write_new_file, expand, guard_not_replay)
 
@@ -22,7 +23,7 @@ KIND_NEEDS: Dict[str, Dict[str, Any]] = {
 }
 KIND_OPTIONAL = {
     "orbit": {"radius_end": None, "height_end": None, "clockwise": False, "start_angle": 0, "easing": "SINE_IN_OUT", "face_center": True, "keyframes": None},
-    "follow": {"entity_height": 1.0, "view": "BACK", "elevation": 0, "smoothing_ms": 500, "focal_point": "BODY", "distance_end": None, "keyframes": None},
+    "follow": {"entity_height": 1.0, "view": "BACK", "side": None, "elevation": 0, "smoothing_ms": 500, "focal_point": "BODY", "distance_end": None, "keyframes": None},
     "path": {"look_at": None, "easing": "SINE_IN_OUT", "orientation": "CAPTURED", "keyframes": None},
 }
 COMMON_OPTIONAL = {"name": None, "fit_span_sec": None, "time_of_day": None, "weather": None}
@@ -62,6 +63,8 @@ def make_template(kind_or_preset: str, output_root: Path, known: Optional[Dict[s
             params["entity_name"] = None
         params.update(pr.defaults)
         params["name"] = None
+        if pr.kind == "follow":
+            params.setdefault("side", None)
     elif kind_or_preset in KINDS:
         spec = {"_설명": TEMPLATE_NOTE, "kind": kind_or_preset}
         params.update(KIND_NEEDS[kind_or_preset])
@@ -72,6 +75,9 @@ def make_template(kind_or_preset: str, output_root: Path, known: Optional[Dict[s
     for k, v in (known or {}).items():
         if v is not None:
             params[k] = v
+    is_follow = kind_or_preset == "follow" or (kind_or_preset in P.PRESETS and P.PRESETS[kind_or_preset].kind == "follow")
+    if is_follow:
+        spec["_follow_방향"] = TEMPLATE_DIRECTION_NOTE
     spec["params"] = params
     spec["base"] = None
     if missing:

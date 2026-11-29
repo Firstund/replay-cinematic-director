@@ -13,6 +13,7 @@ import re
 import uuid as _uuid
 from typing import Any, Dict, List, Optional, Sequence
 
+from . import follow_view as FV
 from . import schema
 from .geometry import auto_keyframes, look_at, parse_angle, r6, unwrap_near
 
@@ -271,9 +272,11 @@ def build_follow(params: Dict[str, Any], base: Optional[Dict[str, Any]] = None) 
     dist_end = as_float(params["distance_end"], "distance_end") if params.get("distance_end") is not None else dist
     if dist_end <= 0:
         raise BadInput(f"distance_end 는 0보다 커야 합니다 (현재 {dist_end:g}).")
-    view = str(params.get("view", "BACK")).upper().replace("-", "_")
-    if view not in schema.FOLLOW_VIEWS:
-        raise BadInput(f"view 는 {', '.join(schema.FOLLOW_VIEWS)} 중 하나여야 합니다 (현재 {view}).")
+    try:
+        # side = 말한 쪽(오른쪽→LEFT, 왼쪽→RIGHT). view = 게임 enum 그대로. 자세한 표는 follow_view.py.
+        view = FV.resolve_follow_view(params.get("view"), params.get("side"))
+    except ValueError as e:
+        raise BadInput(str(e))
     el0, el1 = _elevations(params, dist, dist_end)
     focal = str(params.get("focal_point", "BODY")).upper()
     if focal not in schema.FOCAL_POINTS:

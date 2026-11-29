@@ -24,36 +24,44 @@ python scripts/generate_shot.py preset slow_push_in --center 20 70 -40 --duratio
 python scripts/generate_shot.py preset low_angle_hero --center 80 66 -120 --name "보스 로우앵글"
 ```
 
-## 4. 글링을 따라가는 카메라 / 오른쪽 측면에서 따라가는 카메라
+## 4. 글링을 따라가는 카메라 / 오른쪽·왼쪽에서 따라가는 카메라
 게임에서 글링을 십자선에 맞춰 Follow 샷을 저장한 `sample_follow.json` (또는 4-1 의 등록부)이 있어야 합니다 (`in_game_sample_guide_ko.md`).
+
+말한 쪽과 게임 enum 은 반대입니다 (RMC 1.1.4, 2026-11-29 게임 확인). `--side right` = 실제 오른쪽 = JSON `follow.view` **LEFT**. `--side left` = 실제 왼쪽 = **RIGHT**. `--view RIGHT` 는 변환하지 않으며 캐릭터의 실제 왼쪽입니다.
+
 ```
 python scripts/generate_shot.py preset character_follow --entity 글링 --duration-sec 8 --name "글링 추적"
-python scripts/generate_shot.py preset battle_side --entity 글링 --view RIGHT --duration-sec 8 --name "글링 측면"
+python scripts/generate_shot.py preset battle_side --entity 글링 --side right --duration-sec 8 --name "글링 실제오른쪽"
+python scripts/generate_shot.py preset battle_side --entity 글링 --side left --duration-sec 8 --name "글링 실제왼쪽"
 ```
 (UUID 를 직접 아는 경우: `--entity-uuid <UUID> --entity-name Zergling`)
+`battle_side` 에 `--side` 를 빼면 기본값은 게임 enum `RIGHT`(실제 왼쪽)입니다.
 
 ## 4-1. 대상 등록부로 "글링 따라가" (권장)
 ```
 python scripts/entities.py register 글링 sample_follow.json          # 또는 "RMC1:..." 코드, 또는 - (표준입력)
 python scripts/entities.py list
-python scripts/generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code
-python scripts/generate_shot.py preset battle_side --entity 글링 --duration-sec 8
+python scripts/generate_shot.py follow --entity 글링 --side right --distance 8 --duration-sec 6 --share-code
+python scripts/generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6
+python scripts/generate_shot.py preset battle_side --entity 글링 --side left --duration-sec 8
 ```
 - 같은 이름이 있으면 덮어쓰지 않습니다 (`--replace` 로 바꾸면 이전 값은 history 에 남음).
 - 플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높지만, 몹은 보통 리플레이마다 다시 등록해야 합니다.
 - 실제 샘플로 만든 예제 등록부(`samples/real/entities.example.json`)에 `글링`(= 플레이어 sune5)이 들어 있어 바로 `--entity 글링` 을 쓸 수 있습니다.
+- 위 `--side right` 는 `follow.view` = `LEFT` 를 씁니다. 바로 아래 `--view RIGHT` 는 게임 enum 그대로라 **실제 왼쪽**입니다. 둘을 같은 뜻으로 쓰지 마세요.
 
 ## 5. 12분 30초 ~ 13분 장면 (30초) 에 쓸 세 가지 샷
 ```
-# (a) 글링 추적 8초  (b) 오른쪽 측면 8초  (c) 전투 전체 와이드 10초 (전투 중앙 좌표)
+# (a) 글링 추적 8초  (b) 실제 오른쪽 측면 8초 (enum LEFT)  (c) 전투 전체 와이드 10초 (전투 중앙 좌표)
 python scripts/generate_shot.py preset character_follow --entity 글링 --duration-sec 8 --replay-start 12:30 --name "A 추적"
-python scripts/generate_shot.py preset battle_side      --entity 글링 --duration-sec 8 --replay-start 12:30 --name "B 측면"
+python scripts/generate_shot.py preset battle_side      --entity 글링 --side right --duration-sec 8 --replay-start 12:30 --name "B 실제오른쪽"
 python scripts/generate_shot.py preset boss_reveal_wide --center 80 66 -120 --duration-sec 10 --replay-start 12:30 --name "C 와이드"
 ```
-- 시작 시간(12:30)은 JSON 에 저장되지 않습니다. 게임에서 리플레이 시간을 12:30 에 맞추고 샷마다 F8 → Place Path.
+- 시작 시간(12:30)은 JSON 에 저장되지 않습니다. 게임에서 리플레이 시간을 12:30 에 맞추고 샷마다 F8 → Place Path. 깨끗한 시험은 Start: Cursor (After Last 는 이전 경로 뒤에 이어 붙음). Paste Code 는 글 상자가 없고, 기존 샷이 있으면 Replace? 를 한 번 더 눌러야 적용됩니다 (`camera_guide.md` §6).
 - 30초 구간 전체를 8초에 압축하고 싶다면 `--fit-span-sec 30` (타임랩스, 약 3.75배속).
 
 ## 6. 측면 8초 + 오빗 6초 (대치 장면)
+`battle_side` 에 `--side` 가 없으면 게임 enum `RIGHT`(캐릭터의 실제 왼쪽)입니다. 실제 오른쪽이면 `--side right` (enum `LEFT`).
 ```
 python scripts/generate_shot.py preset battle_side --entity 글링 --duration-sec 8 --name "대치 측면"
 python scripts/generate_shot.py preset character_intro_orbit --center 100.5 65 -200.5 --radius 8 --revolutions 0.5 --duration-sec 6 --name "대치 오빗"

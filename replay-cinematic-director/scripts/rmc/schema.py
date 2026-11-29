@@ -34,6 +34,8 @@ EASINGS = ("LINEAR", "EASE_IN", "EASE_OUT", "EASE_IN_OUT", "SINE_IN", "SINE_OUT"
            "SINE_IN_OUT", "CUBIC_IN", "CUBIC_OUT", "CUBIC_IN_OUT", "QUINT_IN_OUT",
            "SMOOTHERSTEP")                                                    # path.PathEasing
 FOLLOW_VIEWS = ("FRONT", "BACK", "LEFT", "RIGHT", "BIRDS_EYE")                # EntityFollowView
+# 게임 enum 이름을 바꾸거나 뒤집지 말 것. 말한 오른쪽 = LEFT, 말한 왼쪽 = RIGHT
+# (RMC 1.1.4, 2026-11-29 게임 확인). 변환은 rmc/follow_view.py. --view 는 enum 그대로.
 FOCAL_POINTS = ("FEET", "BODY", "HEAD")                                       # EntityFollowFocalPoint
 HEADINGS = ("BODY_YAW", "MOB_YAW", "PROJECTILE", "DRAGON", "MOTION")          # HeadingSource
 TIMING_MODES = ("REALTIME", "FREEZE", "FIT")                                  # TimingMode

@@ -11,13 +11,12 @@
 |---|---|
 | ✅ **verified (code)** | jar 의 클래스/메서드에서 직접 읽어 확인. 근거 `클래스.메서드 (CFR 역컴파일 줄번호)` 를 적음 |
 | ✅ **verified (run)** | 위에 더해, 진짜 jar 의 `ShotCodec` 을 실제로 실행해서 동작을 확인 (`tools/oracle/`, 168개 케이스 — 아래 §8) |
+| ✅ **verified (in-game)** | 게임 GUI 에서 확인. 날짜·버전·대상을 적음 |
 | ⚠️ **unverified** | 코드만으로는 확정할 수 없거나 게임 GUI 에서만 확인 가능. 구현은 하되 경고/표시를 붙임 |
 
 > 줄번호는 **CFR 이 만든 .java 의 줄번호**입니다 (원본 소스 줄번호 아님). 재현: jar 를 받아 `java -jar cfr.jar <jar> --outputdir src` 후 같은 클래스를 열면 됩니다.
 
-**중요한 한계**: 게임(마인크래프트 GUI)에서 직접 저장한 샷 파일은 아직 받지 못했습니다. 아래 구조는 모드 자신의 코드(`ShotCodec`)에서 읽은 것이고,
-`samples/` 의 샘플 3종은 **모드 jar 의 `ShotCodec.toJson` 으로 만든 파일**입니다(= 모드가 저장하는 형식 그대로. 하지만 GUI 에서 저장한 파일은 아님).
-GUI 에서 저장한 실제 샘플로 한 번 더 대조하는 방법은 `in_game_sample_guide_ko.md` 에 있습니다.
+**중요한 한계**: Follow 샷 1개(`samples/real/sample_follow.json`)는 게임 GUI 저장본으로 §13 에서 대조했습니다. Follow 의 LEFT/RIGHT 가 화면에서 어느 손 쪽인지는 §5 (2026-11-29 게임 확인)입니다. Orbit / Manual Path 의 GUI 저장본은 아직 없습니다. `samples/` 의 합성 샘플 3종은 **모드 jar 의 `ShotCodec.toJson` 으로 만든 파일**입니다. 남은 샘플을 받는 방법은 `in_game_sample_guide_ko.md` 에 있습니다.
 
 ## 1. 저장 위치와 파일 규칙 ✅
 
@@ -114,8 +113,15 @@ GUI 에서 저장한 실제 샘플로 한 번 더 대조하는 방법은 `in_gam
 }
 ```
 - 카메라 위치: `focus + 방향 × cos(고도각) × distance`, `y = focus.y + sin(고도각) × distance`. 즉 **높이는 '고도각'으로만 지정**됩니다(블록 단위 높이 필드 없음). 이 도구의 `--camera-height` 는 `asin(높이/거리)` 로 환산해 저장합니다.
-- 방향 (`positionCamera`, 엔티티 정면 벡터 f = (−sin yaw, cos yaw)): `BACK`=−f, `FRONT`=+f, `LEFT`=(−fz, fx), `RIGHT`=(fz, −fx). `BIRDS_EYE` = 바로 위(고도 90°).
-- ⚠️ **LEFT/RIGHT 가 엔티티 기준 어느 손 쪽인지**: 엔티티가 +Z(남쪽)를 볼 때 `RIGHT` 는 카메라가 +X(동쪽)에 놓이는데, 이는 엔티티의 **왼손 쪽**입니다. 이름과 반대처럼 보일 수 있어 게임에서 직접 확인이 필요합니다(미확인).
+- 방향 (`positionCamera`, 엔티티 정면 벡터 f = (−sin yaw, cos yaw)): `BACK`=−f, `FRONT`=+f, `LEFT`=(−fz, fx), `RIGHT`=(fz, −fx). `BIRDS_EYE` = 바로 위(고도 90°). Follow 는 몸통 yaw 기준입니다.
+- ✅ **verified (in-game), 2026-11-29.** 사용자 Firstund, Minecraft Java 1.21.1 Fabric, RMC 1.1.4, 플레이어 sune5(캐릭터 글링, UUID `68f1d16f-498b-493a-9611-fb4e04d223b2`). 엔티티가 +Z(남쪽)를 볼 때 enum `RIGHT` 는 카메라를 +X(동쪽)에 두며, 이는 캐릭터의 **왼손(실제 왼쪽)** 입니다. enum `LEFT` 는 **실제 오른쪽**입니다. 이 대응을 다시 뒤집지 않습니다.
+  - 사람이 말한 **오른쪽** / true right / "from the right" → JSON `follow.view` = **`LEFT`**
+  - 사람이 말한 **왼쪽** / true left / "from the left" → JSON `follow.view` = **`RIGHT`**
+  - JSON 값 이름은 게임 enum 그대로입니다. `LEFT`/`RIGHT` 를 다른 철자로 바꾸거나 새 enum 을 만들지 않습니다.
+  - 생성기: `--side right` / `--side 오른쪽` / `--side RIGHT` 가 말한 오른쪽을 enum `LEFT` 로 바꿉니다. `--view RIGHT` 와 `--view right` 는 **변환 없이** 게임 enum `RIGHT`(실제 왼쪽)입니다. `--view` 에 `오른쪽` / `from-the-right` 처럼 enum 이름이 아닌 말을 넣으면 `--side` 와 같이 변환합니다.
+  - 확인 1: 생성한 Follow, enum `RIGHT`, 거리 8, sune5 를 추적 → 카메라가 sune5 의 왼쪽(왼손).
+  - 확인 2: 키프레임을 `C` 로 전부 지우고, Paste Code 를 끝까지 적용(첫 클릭은 Replace? 뿐일 수 있음)하고, Focus & Tracking 의 View 가 Left 인 것을 본 뒤 Place Path(Start: Cursor). enum `LEFT`, 거리 8, 6초, smoothing 0, maxTurn 생략 → sune5 의 **실제 오른쪽**.
+  - 예전에 LEFT 와 RIGHT 가 둘 다 뒤에서 따라가는 것처럼 보인 것은 조작 실수였습니다. 타임라인에 예전에 놓은 BACK 경로가 남아 있었거나, Paste Code 가 첫 클릭(Replace? 확인)에서 끝나 JSON 이 아직 적용되지 않은 경우입니다.
 - ❌ **지원 안 됨(스키마에 없음)**: 임의의 좌우 오프셋, 대각선(예: "오른쪽 뒤") 위치. 5방향 중 하나만 고를 수 있습니다.
 - 샷 종류 판정(게임 로직): `pathMode ≠ ORBIT` **그리고** `orientation = TRACK_ENTITY` **그리고** `follow.enabled = true` ⇒ 팔로우 샷 (`ReForgedPlayIntegration` 줄 370, `TrackingApply` 줄 61).
 
@@ -244,12 +250,23 @@ GUI 에서 저장한 실제 샘플로 한 번 더 대조하는 방법은 `in_gam
 
 ## 14. 아직 확인되지 않은 것 (⚠️ unverified)
 
-1. GUI 에서 **우리가 생성한** 파일이 목록에 보이고, Load 되고, 미리보기/배치가 되는지 (README 의 Phase 3 체크리스트). *(실제 GUI 저장본이 우리 코드 해석과 일치한다는 것은 §13 으로 확인됨)*
+1. GUI 에서 생성한 **Orbit / Manual Path** 가 목록에 보이고, 미리보기/배치가 되는지 (README 의 Phase 3). Follow 는 2026-11-29 에 Paste Code 로 sune5 를 추적하는 것까지 확인 (§5, §15). 모든 샷의 렌더 품질은 아직. *(게임 GUI 가 저장한 Follow 파일이 우리 코드 해석과 일치한다는 것은 §13)*
 2. ~~GUI 저장본과 키 순서/값 일치~~ → Follow 는 §13 으로 확인됨. **Orbit / Manual Path 의 GUI 저장본은 아직 없음.**
-3. `follow.view` 의 LEFT/RIGHT 가 엔티티 기준 좌/우 어느 쪽인지 (§5).
+3. ~~`follow.view` 의 LEFT/RIGHT 가 엔티티 기준 좌/우 어느 쪽인지~~ → 2026-11-29 게임에서 확인 (§5). enum `LEFT` = 실제 오른쪽, enum `RIGHT` = 실제 왼쪽. 말한 쪽은 생성기의 `--side` 가 변환하고, `--view` 는 enum 이름을 그대로 넣습니다.
 4. `orbit.clockwise` 의 지도상 방향 (§4).
 5. 수동 경로에서 yaw 가 180° 이상 벌어질 때 ReplayMod 보간이 어느 쪽으로 도는지 (도구는 가까운 쪽으로 정규화함).
 6. `Dungeon Heroes` 모드팩의 커스텀 몹(글링)이 `canTrack` 조건을 통과하는지, UUID 로 찾히는지. *(플레이어 sune5 는 Follow 대상으로 잡혀 저장됨이 확인됨)*
 7. 모드 1.1.4 외 버전(1.1.2 등)의 스키마 (모든 빌드가 같은 샷 코드를 쓴다고 문서에 적혀 있으나 이 도구는 1.1.4 만 검증).
 8. Windows 에서 스크립트 실행 (이 개발은 Linux/Python 3.13 에서 테스트; Windows 경로·한글 처리는 코드로 대응하고 단위 테스트했지만 실제 Windows 실행은 아직).
 9. 플레이어 UUID 가 리플레이가 달라도 같은지 (마인크래프트 계정 UUID 이므로 그럴 가능성이 높지만 이 도구에서 직접 확인하지 못함), 몹 UUID 가 리플레이마다 달라지는지(보통 그렇다고 가정).
+
+## 15. Paste Code 와 타임라인 경로 (verified in-game, 2026-11-29) ✅
+
+같은 세션(RMC 1.1.4, 1.21.1 Fabric)에서 확인한 조작입니다. 스키마 필드는 아닙니다.
+
+- 공유 코드를 넣는 **글 상자는 없습니다.** `RMC1:` 코드, 또는 `{` 로 시작하는 JSON 을 클립보드에 복사한 뒤 Shot Library 의 **Paste Code** 를 클릭합니다. (`Paste Code` 가 평문 JSON 도 받는 것은 §8 의 코드 확인과 같습니다.)
+- **Name / Shot name** (힌트 "Shot name")은 샷의 `name` 칸입니다. 붙여넣기 대상이 아닙니다.
+- 이미 작업 중 샷이 있으면 첫 Paste Code 클릭은 버튼을 **Replace?** 로 바꾸고 교체 안내만 보여 줍니다. 이름은 아직 채워지지 않습니다. **한 번 더 클릭**해야 적용됩니다.
+- 성공하면 Name 에 샷 이름이 채워지고 상태는 `Loaded the shot from the clipboard` 입니다. 확인에 쓴 깨끗한 시험 샷 이름은 `sune5 실제오른쪽 고정 6s` 였습니다. 그 다음 Focus & Tracking 의 View 를 확인합니다.
+- Shot Library **Delete** 는 저장된 JSON 만 지웁니다. ReplayMod 키프레임 타임라인에 이미 놓은 경로는 지우지 않습니다. 경로는 `C` → **Clear all Keyframes**, 또는 히스토리가 아직 유효하면 `F8` → Undo Placement.
+- 깨끗한 시험의 Place Path 는 **Start: Cursor** 입니다. **After Last** 는 이전 경로 뒤에 이어 붙입니다.
