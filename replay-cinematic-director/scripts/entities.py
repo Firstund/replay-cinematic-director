@@ -13,7 +13,8 @@
   python entities.py register 글링 -                        (표준입력에서 읽기: 코드나 JSON 을 붙여넣고 Ctrl+Z, Enter)
   python entities.py list
   python entities.py show 글링 [--json]
-  python generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code
+  python generate_shot.py follow --entity 글링 --side right --distance 8 --duration-sec 6 --share-code
+      # 말한 오른쪽 → follow.view LEFT. 게임 enum 그대로는 --view RIGHT (그건 실제 왼쪽)
 
 같은 이름이 이미 있으면 덮어쓰지 않습니다 (--replace 로 바꿀 수 있고 이전 값은 history 에 남습니다).
 종료 코드: 0 성공 / 1 등록 실패(이름 충돌, 잘못된 엔티티 등) / 2 사용법·입력 오류
@@ -62,7 +63,9 @@ def cmd_register(args) -> int:
     print(f"  등록부: {res.path}")
     if res.backup:
         print(f"  수정 전 백업: {res.backup}")
-    print("  사용: python generate_shot.py follow --entity " + (f'"{res.name}"' if " " in res.name else res.name) + " --view RIGHT --distance 8 --duration-sec 6")
+    shown = f'"{res.name}"' if " " in res.name else res.name
+    print("  사용: python generate_shot.py follow --entity " + shown + " --side right --distance 8 --duration-sec 6")
+    print("        --side right = 말한 오른쪽 = 게임 enum LEFT. 게임 enum 그대로는 --view RIGHT (실제 왼쪽).")
     print("  참고: 플레이어 UUID 는 리플레이가 달라도 유지될 가능성이 높지만, 몹은 보통 리플레이(스폰)마다 다시 등록해야 합니다. (자세히: entities.py show " + res.name + ")")
     return 0
 

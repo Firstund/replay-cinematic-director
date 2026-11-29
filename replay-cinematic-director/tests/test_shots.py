@@ -25,6 +25,7 @@ from rmc import builders as B  # noqa: E402
 from rmc import presets as P  # noqa: E402
 from rmc import schema  # noqa: E402
 from rmc import safecopy  # noqa: E402
+from rmc.follow_view import explain_spoken_request, resolve_follow_view  # noqa: E402
 from rmc.generate_lib import generate, load_spec, make_template, build_shot  # noqa: E402
 from rmc.geometry import look_at, orbit_position, parse_angle  # noqa: E402
 from rmc.inspect_lib import describe  # noqa: E402
@@ -745,6 +746,128 @@ class CliAndSkill(TmpCase):
                         continue
                     if stdlib is not None:
                         self.assertIn(m, stdlib, f"{path.name}: 표준 라이브러리가 아닌 import {m}")
+
+
+# ---------------------------------------------------------------- 9. 말한 쪽 ↔ 게임 enum (RMC 1.1.4, 2026-11-29 게임 확인)
+class FollowSideMapping(TmpCase):
+    """오른쪽/왼쪽은 캐릭터 기준이고 게임 enum 과 반대다. --view 의 LEFT/RIGHT 는 enum 그대로."""
+
+    def _shot(self, **extra):
+        params = dict(ENT, distance=8, duration_sec=6)
+        params.update(extra)
+        return B.build_follow(params)
+
+    def test_spoken_right_is_enum_left(self):
+        for raw in ("오른쪽", "우측", "오른손", "실제 오른쪽", "right", "RIGHT", "from the right",
+                    "from-the-right", "from_the_right", "true right", "character's right", "right side",
+                    "on the right"):
+            self.assertEqual(self._shot(side=raw)["follow"]["view"], "LEFT", raw)
+            self.assertTrue(schema.validate_shot(self._shot(side=raw)).ok, raw)
+
+    def test_spoken_left_is_enum_right(self):
+        for raw in ("왼쪽", "좌측", "왼손", "실제왼쪽", "left", "LEFT", "from the left",
+                    "from-the-left", "true left", "character-left", "left of the character"):
+            self.assertEqual(self._shot(side=raw)["follow"]["view"], "RIGHT", raw)
+
+    def test_view_keeps_raw_enum_including_lowercase(self):
+        self.assertEqual(self._shot(view="RIGHT")["follow"]["view"], "RIGHT")
+        self.assertEqual(self._shot(view="right")["follow"]["view"], "RIGHT")
+        self.assertEqual(self._shot(view="LEFT")["follow"]["view"], "LEFT")
+        self.assertEqual(self._shot(view="left")["follow"]["view"], "LEFT")
+        self.assertEqual(self._shot(view="birds-eye")["follow"]["view"], "BIRDS_EYE")
+        self.assertEqual(self._shot(view="FRONT")["follow"]["view"], "FRONT")
+        self.assertEqual(resolve_follow_view(None, None), "BACK")
+
+    def test_view_accepts_spoken_phrases_but_not_bare_right_left(self):
+        self.assertEqual(self._shot(view="오른쪽")["follow"]["view"], "LEFT")
+        self.assertEqual(self._shot(view="왼쪽")["follow"]["view"], "RIGHT")
+        self.assertEqual(self._shot(view="from-the-right")["follow"]["view"], "LEFT")
+        self.assertEqual(self._shot(view="from-the-left")["follow"]["view"], "RIGHT")
+        # 짧은 right/left 는 --view 에서 게임 enum 이름이다 (위 테스트).
+
+    def test_side_overrides_battle_side_default_enum(self):
+        bare = build_shot("battle_side", dict(ENT))
+        self.assertEqual(bare["follow"]["view"], "RIGHT", "프리셋 기본값은 게임 enum RIGHT (실제 왼쪽)")
+        self.assertEqual(build_shot("battle_side", dict(ENT, side="오른쪽"))["follow"]["view"], "LEFT")
+        self.assertEqual(build_shot("battle_side", dict(ENT, side="왼쪽"))["follow"]["view"], "RIGHT")
+        self.assertEqual(build_shot("battle_side", dict(ENT, side="right"))["follow"]["view"], "LEFT")
+        self.assertEqual(build_shot("character_follow", dict(ENT))["follow"]["view"], "BACK")
+        self.assertEqual(build_shot("character_follow", dict(ENT, side="왼쪽"))["follow"]["view"], "RIGHT")
+
+    def test_disagreeing_side_and_view_is_rejected(self):
+        with self.assertRaises(B.BadInput):
+            self._shot(view="RIGHT", side="오른쪽")
+        with self.assertRaises(B.BadInput):
+            build_shot("battle_side", dict(ENT, view="RIGHT", side="right"))
+
+    def test_agreeing_side_and_raw_view_is_ok(self):
+        self.assertEqual(self._shot(view="LEFT", side="오른쪽")["follow"]["view"], "LEFT")
+        self.assertEqual(self._shot(view="right", side="왼쪽")["follow"]["view"], "RIGHT")
+
+    def test_unknown_side_and_view_are_rejected(self):
+        with self.assertRaises(B.BadInput):
+            self._shot(side="diagonal")
+        with self.assertRaises(B.BadInput):
+            self._shot(side="앞")
+        with self.assertRaises(B.BadInput):
+            self._shot(view="DIAGONAL")
+
+    def test_explain_spoken_request(self):
+        right = explain_spoken_request("글링 오른쪽에서 따라가")
+        self.assertIn("follow.view LEFT", right)
+        self.assertIn("--side right", right)
+        left = explain_spoken_request("from the left")
+        self.assertIn("follow.view RIGHT", left)
+        self.assertIn("--side left", left)
+        self.assertEqual(explain_spoken_request("뒤에서 따라가"), "")
+        both = explain_spoken_request("오른쪽이랑 왼쪽")
+        self.assertIn("한쪽만", both)
+        diagonal = explain_spoken_request("오른쪽 뒤에서")
+        self.assertIn("대각선", diagonal)
+        self.assertIn("LEFT", diagonal)
+
+    def test_inspect_caption_states_the_hand(self):
+        right = "\n".join(describe(self._shot(view="RIGHT"))["summary"])
+        left = "\n".join(describe(self._shot(side="오른쪽"))["summary"])
+        self.assertIn("enum RIGHT", right)
+        self.assertIn("실제 왼쪽", right)
+        self.assertIn("enum LEFT", left)
+        self.assertIn("실제 오른쪽", left)
+
+    def test_cli_side_and_raw_view(self):
+        def shot_json(*args):
+            rc, out = run_cli("generate_shot.py", *args, "--entity-uuid", ENT["entity_uuid"], "--entity-name", "Zergling",
+                              "--distance", "8", "--duration-sec", "6", "--stdout", "--output-dir", str(self.out))
+            self.assertEqual(rc, 0, out)
+            body = out.split("  ※", 1)[0]
+            return json.loads(body)
+
+        self.assertEqual(shot_json("follow", "--side", "오른쪽")["follow"]["view"], "LEFT")
+        self.assertEqual(shot_json("follow", "--side", "왼쪽")["follow"]["view"], "RIGHT")
+        self.assertEqual(shot_json("follow", "--side", "from-the-right")["follow"]["view"], "LEFT")
+        self.assertEqual(shot_json("follow", "--view", "RIGHT")["follow"]["view"], "RIGHT")
+        self.assertEqual(shot_json("follow", "--view", "left")["follow"]["view"], "LEFT")
+        self.assertEqual(shot_json("follow", "--view", "오른쪽")["follow"]["view"], "LEFT")
+        self.assertEqual(shot_json("preset", "battle_side", "--side", "right")["follow"]["view"], "LEFT")
+        self.assertEqual(shot_json("preset", "battle_side")["follow"]["view"], "RIGHT")
+        rc, out = run_cli("generate_shot.py", "follow", "--entity-uuid", ENT["entity_uuid"], "--entity-name", "Zergling",
+                          "--distance", "8", "--duration-sec", "6", "--view", "RIGHT", "--side", "오른쪽",
+                          "--stdout", "--output-dir", str(self.out))
+        self.assertEqual(rc, 2, out)
+        self.assertIn("LEFT", out)
+        rc, out = run_cli("generate_shot.py", "list-presets", "--suggest", "글링을 오른쪽에서 따라가")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("battle_side", out)
+        self.assertIn("follow.view LEFT", out)
+
+    def test_from_spec_side_without_view(self):
+        spec = {"preset": "battle_side", "params": {"entity_uuid": ENT["entity_uuid"], "entity_name": "Zergling",
+                                                    "side": "오른쪽", "duration_sec": 6}}
+        f = self.tmp / "side-spec.json"
+        f.write_text(json.dumps(spec), encoding="utf-8")
+        rc, out = run_cli("generate_shot.py", "from-spec", str(f), "--stdout", "--output-dir", str(self.out))
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(json.loads(out.split("  ※", 1)[0])["follow"]["view"], "LEFT")
 
 
 if __name__ == "__main__":

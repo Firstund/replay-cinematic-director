@@ -33,7 +33,8 @@
 ## 2. Follow(추적) 샘플 만들기 ★ 가장 중요
 1. 글링(또는 아무 몹/플레이어)이 보이는 장면에서, **십자선을 그 몹에 정확히 맞춥니다.**
 2. `F7` → **New Shot** → 맨 위 **Follow** 선택 → **Continue**. (몹을 보고 있지 않으면 "Follow (look at a mob or player first)" 로 회색 표시돼요.)
-3. (선택) `F7` → **Focus & Tracking** 에서 방향(View: Right 등), 거리, 각도, Smoothing 을 바꿔 보세요. 파일에 값이 어떻게 기록되는지 대조하기 좋아요. 예: **View Right, 거리 8, 각도 10, Smoothing 500**.
+3. (선택) `F7` → **Focus & Tracking** 에서 방향(View), 거리, 각도, Smoothing 을 바꿔 보세요. 파일에 값이 어떻게 기록되는지 대조하기 좋아요. 예: **View Right, 거리 8, 각도 10, Smoothing 500**.
+   - 화면의 **View Right / View Left 는 게임 enum 이름**입니다. 2026-11-29 확인: View Right(`follow.view` = `RIGHT`)는 캐릭터의 **실제 왼쪽(왼손)**, View Left(`LEFT`)는 **실제 오른쪽**입니다. 파일에 적힌 단어와 손이 반대로 보여도 정상입니다.
 4. `F7` → **Shot Library** → 이름 `sample_follow` → **Save Current**.
    - 이 파일 안에 그 몹의 **UUID / 이름 / entityId** 가 들어갑니다. 우리 도구가 이걸 가져다 씁니다.
 5. 같은 리플레이에서 **다른 몹**(예: 보스) 으로도 하나 더 `sample_follow_boss` 로 저장해 주시면 보스 추적 샷도 만들 수 있어요.
@@ -69,10 +70,25 @@ python scripts/validate_shot.py 샘플폴더
 
 **그 다음 우리가 하는 일:**
 1. 실제 파일이 `references/verified_schema.md` 의 구조와 같은지 대조 → 다르면 문서/검증기를 고칩니다.
-2. Follow 샘플의 몹 정보를 기준(`--base`)으로 삼아 추적/측면 샷을 만듭니다:
+2. Follow 샘플의 몹 정보를 기준(`--base`)으로 삼아 추적/측면 샷을 만듭니다. 말한 오른쪽은 `--side right` (JSON enum `LEFT`). `--view RIGHT` 는 게임 enum 그대로라 **실제 왼쪽**입니다.
    ```
-   python scripts/generate_shot.py follow --base sample_follow.json --view RIGHT --distance 8 --duration-sec 8 --name "글링 측면"
+   python scripts/generate_shot.py follow --base sample_follow.json --side right --distance 8 --duration-sec 8 --name "글링 실제오른쪽"
+   python scripts/generate_shot.py follow --base sample_follow.json --view RIGHT --distance 8 --duration-sec 8 --name "글링 enum RIGHT"
    ```
 
 ## 6. (선택) 공유 코드로 보내기
 파일 대신 **Copy Code** 로 복사한 `RMC1:...` 문자열을 보내 주셔도 됩니다. `python scripts/inspect_shots.py --decode "RMC1:..."` 로 JSON 으로 풀 수 있어요.
+
+## 7. 만든 샷을 게임에 붙일 때 (2026-11-29 확인)
+
+코드를 붙여넣는 **글 상자는 없습니다.**
+
+1. `RMC1:` 코드, 또는 `{` 로 시작하는 JSON 전체를 클립보드에 복사합니다.
+2. `F7` → Shot Library → **Paste Code** 를 클릭합니다.
+3. **Name** 칸(힌트 "Shot name")은 샷 이름만 넣는 곳입니다. 코드를 거기에 붙이지 마세요.
+4. 이미 샷이 열려 있으면 첫 클릭은 버튼이 **Replace?** 로만 바뀌고, 이름은 아직 안 채워집니다. **한 번 더 클릭**해야 적용됩니다. 여기서 멈추면 이전 샷(예를 들어 뒤에서 따라가는 BACK)이 그대로입니다.
+5. 성공하면 Name 에 샷 이름이 들어오고 상태는 `Loaded the shot from the clipboard` 입니다. 확인에 쓴 샷 이름은 `sune5 실제오른쪽 고정 6s` 였습니다. 그 다음 Focus & Tracking 의 View 를 확인하세요.
+6. Shot Library 의 **Delete** 는 저장된 JSON 만 지웁니다. 타임라인에 이미 놓은 경로는 안 지워집니다. 경로는 `C` → **Clear all Keyframes**. 방금 놓은 것이고 되돌리기가 살아 있으면 `F8` → Undo Placement.
+7. 깨끗한 시험은 Place Path 의 **Start: Cursor** 입니다. **After Last** 는 이전 경로 뒤에 이어 붙입니다.
+
+좌우를 다시 볼 때: 키프레임을 지운 뒤 enum `LEFT`(거리 8, 6초)는 sune5 의 실제 오른쪽, enum `RIGHT`(거리 8)는 실제 왼쪽이었습니다. 이 대응은 유지합니다.

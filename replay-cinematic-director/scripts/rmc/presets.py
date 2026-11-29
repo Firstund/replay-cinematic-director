@@ -84,7 +84,9 @@ def _entrance(params):
 def _follow_factory(default_view):
     def f(params, base=None):
         p = dict(params)
-        p.setdefault("view", default_view)
+        # side 가 있고 view 가 이미 빠져 있으면(build_preset 가 프리셋 기본 enum 을 뺀 경우) 말한 쪽이 enum 을 고른다.
+        if p.get("side") in (None, "") or "view" in p:
+            p.setdefault("view", default_view)
         return B.build_follow(p, base)
     return f
 
@@ -123,11 +125,13 @@ _reg(Preset(
     ["보스", "등장", "와이드", "전체", "전경"], _orbit_preset))
 _reg(Preset(
     "battle_side", "전투 측면샷", "follow",
-    "전투 중인 대상의 옆에서 따라가는 샷. view 는 LEFT/RIGHT (모드가 지원하는 5방향 중 하나).",
+    "전투 중인 대상의 옆에서 따라가는 샷. 기본 follow.view 는 게임 enum RIGHT(캐릭터의 실제 왼쪽). 실제 오른쪽은 side=right → enum LEFT.",
     ["entity"],
     {"view": "RIGHT", "distance": 10.0, "elevation": 6.0, "duration_sec": 8, "smoothing_ms": 800, "focal_point": "BODY"},
     ["측면", "옆", "오른쪽", "왼쪽", "전투"], _follow_factory("RIGHT"),
-    "RIGHT/LEFT 가 엔티티 기준 어느 쪽인지는 코드로는 '카메라가 엔티티가 +Z 를 볼 때 +X 쪽(=엔티티의 왼손 쪽)에 놓임' 까지만 확인했습니다. 게임에서 직접 확인하고 반대면 view 를 바꾸세요."))
+    "기본 view 는 게임 enum RIGHT 입니다. 2026-11-29 게임 확인(RMC 1.1.4): enum RIGHT 는 캐릭터의 왼손(실제 왼쪽), enum LEFT 는 실제 오른쪽입니다. "
+    "사용자가 오른쪽/왼쪽을 말하면 이 기본값에 맡기지 말고 side 를 넘기세요. side=right 또는 오른쪽 → enum LEFT, side=left 또는 왼쪽 → enum RIGHT. "
+    "view / --view RIGHT 는 게임 enum 을 그대로 넣습니다(변환 없음, 실제 왼쪽)."))
 _reg(Preset(
     "slow_push_in", "느린 카메라 접근", "manual",
     "대상 쪽으로 천천히 다가가며 계속 바라보는 샷 (center = 바라볼 대상 좌표).",
@@ -168,7 +172,12 @@ def build_preset(pid: str, params: Dict[str, Any], base=None) -> Dict[str, Any]:
     if pid not in PRESETS:
         raise B.BadInput(f"알 수 없는 프리셋 '{pid}'. 가능한 값: {', '.join(PRESETS)}")
     p = PRESETS[pid]
+    user_set_view = params.get("view") is not None
+    user_set_side = params.get("side") not in (None, "")
     merged = _with_defaults(p, params)
+    # 프리셋 기본 view 는 게임 enum 이다. 사용자가 쪽만 말하면 그 기본 enum 을 빼고 side 변환을 쓴다.
+    if p.kind == "follow" and user_set_side and not user_set_view:
+        merged.pop("view", None)
     if p.kind == "follow":
         return p.build(merged, base)
     return p.build(merged)

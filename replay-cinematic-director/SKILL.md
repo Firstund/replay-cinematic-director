@@ -7,7 +7,29 @@ description: ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric) 카메라 샷 J
 
 ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.json`)을 다룬다.
 스키마는 모드 jar 를 역컴파일하고 실제 `ShotCodec` 을 실행해 확인했다 (`references/verified_schema.md`).
-**게임 GUI 에서의 실제 동작은 아직 사용자가 확인하지 않았다.** 결과를 "게임에서 작동함"이라고 말하지 말 것.
+**Follow 의 좌/우와 Paste Code·키프레임 지우기는 2026-11-29 에 게임에서 확인했다** (아래). 그 외 Orbit/Manual 의 화면 동작이나 렌더 품질을 "게임에서 작동함"이라고 말하지 말 것.
+
+## Follow 좌/우 — 말한 쪽과 게임 enum (확인됨, 뒤집지 말 것)
+
+JSON `follow.view` 는 게임 enum 만 쓴다: `FRONT` `BACK` `LEFT` `RIGHT` `BIRDS_EYE`. 이름을 바꾸거나 새 값을 만들지 않는다.
+
+사람이 말하는 쪽과 enum 은 **반대**다. `EntityFollowCamera`: 정면 f = (−sin yaw, cos yaw), `BACK`=−f, `FRONT`=+f, `LEFT`=(−fz, fx), `RIGHT`=(fz, −fx). 엔티티가 +Z(남)를 보면 enum `RIGHT` 는 +X(동) = **왼손**. Follow 는 몸통 yaw 기준이다.
+
+2026-11-29, 사용자 Firstund, Minecraft Java 1.21.1 Fabric, RMC 1.1.4, 플레이어 sune5(글링, UUID `68f1d16f-498b-493a-9611-fb4e04d223b2`):
+
+| 사용자가 말한 것 | 생성기에 넣을 것 | JSON `follow.view` | 화면 |
+|---|---|---|---|
+| 오른쪽, 실제 오른쪽, from the right, true right, character's right | `--side right` 또는 `--side 오른쪽` | `LEFT` | 캐릭터의 오른손 |
+| 왼쪽, 실제 왼쪽, from the left, true left, character's left | `--side left` 또는 `--side 왼쪽` | `RIGHT` | 캐릭터의 왼손 |
+| 앞 / 뒤 / 위 | `--view FRONT` / `BACK` / `BIRDS_EYE` | 그 enum | 앞 / 뒤 / 위 |
+| 게임 화면의 View 이름을 그대로 | `--view LEFT` 또는 `--view RIGHT` | 그 enum 그대로 | `RIGHT` 가 왼손, `LEFT` 가 오른손 |
+
+- `--view RIGHT` 와 `--view right` 는 **변환하지 않는다**. 게임 enum `RIGHT` = 실제 왼쪽이다. `--view left` 도 enum `LEFT` 다.
+- `--side right` 와 `--side RIGHT` 는 둘 다 **말한 오른쪽** → enum `LEFT` 다. enum 을 넣고 싶으면 `--side` 를 쓰지 말고 `--view` 만 쓴다.
+- 둘이 가리키는 enum 이 다르면 생성기는 오류로 멈춘다.
+- `battle_side` 의 기본값은 게임 enum `RIGHT`(실제 왼쪽)다. 사용자가 쪽을 말하면 기본값에 맡기지 말고 `--side` 를 붙인다. 예: `preset battle_side --entity 글링 --side right` → `follow.view` = `LEFT`.
+- 확인에 쓴 샷: enum `RIGHT`, 거리 8 → sune5 의 왼쪽. 키프레임을 지운 뒤 enum `LEFT`, 거리 8, 6초, smoothing 0, maxTurn 생략, View 가 Left 인 것을 확인하고 Place Path(Start: Cursor) → sune5 의 실제 오른쪽. 예전에 둘 다 뒤에서 따라가는 것처럼 보인 것은 타임라인에 남은 BACK 경로이거나, Paste Code 가 첫 클릭(Replace?)에서 멈춘 경우였다.
+- 대각선("오른쪽 뒤")은 스키마에 없다. `BACK` 또는 한쪽만 고르게 한다.
 
 모든 스크립트는 이 스킬 폴더 기준 `scripts/` 에 있고, Python 3 표준 라이브러리만 쓴다. Windows 에서는 `python`(또는 `py -3`) 으로 실행한다. 한글 경로/파일명 가능. 한글이 깨지면 `set PYTHONUTF8=1`.
 
@@ -25,7 +47,7 @@ ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.
 3. **분석(선택)** — 샘플/기존 샷: `python scripts/inspect_shots.py <파일|폴더>` (읽기 전용, 한국어 요약 + 불확실 항목).
 4. **생성** — `python scripts/generate_shot.py <preset|orbit|follow|path|from-spec> ...` → 내부에서 검증까지 하고, 검증 실패 시 샷을 저장하지 않는다.
 5. **검증** — `python scripts/validate_shot.py <파일...> [--strict]` (0=통과, 1=오류, 2=사용법). 게임 쪽 규칙과 같은 검사 + 연출 경고.
-6. **안내** — 결과 경로, 게임에서 불러오는 법(아래), 그리고 *아직 게임 확인 전*임을 알린다. 시작 시간은 JSON 에 없으므로 "리플레이 시간을 맞추고 F8" 이라고 설명한다.
+6. **안내** — 결과 경로와 아래 Paste Code 절차를 말한다. Follow 좌/우는 확인된 매핑(말한 오른쪽 = enum `LEFT`)으로 설명하고, Orbit/Manual 의 화면 동작은 아직 확인 전이라고 말한다. 시작 시간은 JSON 에 없으므로 "리플레이 시간을 맞추고 F8 → Place Path, Start: Cursor" 라고 설명한다.
 7. **복사(요청 시)** — `backup_shots.py --detect` → `install_shots.py <파일> --shots-dir <경로>` (미리보기) → 사용자가 승인하면 `--apply` → 문제 시 `--rollback <manifest>`.
 
 ## 스크립트
@@ -41,18 +63,18 @@ ReplayModCinematics **1.1.4** 의 Shot JSON(`config/replaymodcinematics/shots/*.
 ## 대상(엔티티) 등록부 — "글링 따라가" 처리 흐름
 Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없다. 게임에서 저장한 Follow 샷에서만 얻는다.
 1. 사용자가 "글링 따라가 / 글링 옆에서 따라가" 처럼 이름으로 요청하면 먼저 `python scripts/entities.py list` 로 등록 여부를 본다 (`show 글링` 으로 상세).
-2. **등록돼 있으면** `--entity 글링` 으로 생성: `python scripts/generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6 --share-code`, 프리셋도 같음 (`preset character_follow --entity 글링`, `battle_side`).
+2. **등록돼 있으면** `--entity 글링` 으로 생성. 말한 오른쪽은 `--side right` (JSON `LEFT`): `python scripts/generate_shot.py follow --entity 글링 --side right --distance 8 --duration-sec 6 --share-code`. 게임 enum 을 그대로 넣을 때만 `--view RIGHT` (그건 실제 왼쪽). 프리셋도 같음 (`preset character_follow --entity 글링`, `preset battle_side --entity 글링 --side right`).
 3. **등록돼 있지 않으면 만들어내지 말고** 사용자에게 이렇게 부탁한다: "게임에서 그 대상(글링)을 십자선에 맞추고 F7 → New Shot → Follow 로 샷을 만든 뒤 Shot Library → **Copy Code** 를 눌러 나온 `RMC1:` 코드를 여기에 붙여넣어 주세요 (또는 Save Current 로 저장한 JSON 파일)." 받으면 `python scripts/entities.py register 글링 "RMC1:..."` (코드는 따옴표로 감싼다. 길면 `register 글링 -` 로 표준입력) 후 2번으로.
 4. 같은 이름이 이미 있으면 덮어쓰지 않는다(종료코드 1). 대상이 바뀐 게 맞을 때만 사용자 확인 후 `--replace` (이전 값은 history 에 남음).
 5. 안내: **플레이어 UUID 는 리플레이가 달라도 같을 가능성이 높다**(검증은 못 함). **몹은 보통 리플레이(스폰)마다 UUID 가 달라서 그 리플레이에서 다시 등록**해야 한다. 샷은 `projectKey` 없이 생성되어 게임이 UUID 로 엔티티를 다시 찾으며, 그 엔티티가 불러온 장면에 로드돼 있어야 한다.
 - 등록부 위치: `user_data/entities.json` (환경변수 `RMC_ENTITY_REGISTRY` 또는 `--registry` 로 변경). 읽기 전용 예제 `samples/real/entities.example.json` 에 `글링`(= 실제 샘플의 플레이어 sune5)이 들어 있다.
-- 공유 코드(`RMC1:`)를 사용자에게 줄 때는 `generate_shot.py ... --share-code` 출력의 코드를 그대로 전달 (게임 F7 → Shot Library → Paste Code).
+- 공유 코드(`RMC1:`)를 사용자에게 줄 때는 `generate_shot.py ... --share-code` 출력의 코드를 그대로 전달하고, 아래 Paste Code 절차(글 상자 없음, 기존 샷이면 Replace? 를 한 번 더 클릭)를 같이 말한다.
 
 ## 한국어 요청 → 파라미터 (자세한 표는 `references/camera_guide.md`)
 - "N초 동안 반 바퀴/한 바퀴" → `orbit --revolutions 0.5|1 --duration-sec N` (중심 좌표 필요)
 - "천천히" → 시간을 길게(8~12초) + easing `SINE_IN_OUT`/`SMOOTHERSTEP`
 - "시계/반시계" → `--clockwise` / `--counterclockwise` (지도 기준 일치는 미확인)
-- "따라가는/추적" → `follow` (UUID 필요). 방향: 앞 `FRONT`, 뒤 `BACK`, 왼쪽 `LEFT`, 오른쪽 `RIGHT`, 위 `BIRDS_EYE`. 높이 → `--camera-height`(고도각으로 변환) 또는 `--elevation`
+- "따라가는/추적" → `follow` (UUID 필요). 방향은 위 표: 앞 `--view FRONT`, 뒤 `--view BACK`, **말한 왼쪽 `--side left` → enum `RIGHT`**, **말한 오른쪽 `--side right` → enum `LEFT`**, 위 `--view BIRDS_EYE`. 높이 → `--camera-height`(고도각으로 변환) 또는 `--elevation`
 - "확대/다가가며" → 프리셋 `slow_push_in`, "물러나며" → `pull_back`, "던전 입구 전경" → `dungeon_entrance_establishing`
 - "와이드/전체" → `boss_reveal_wide`, "위압적/올려다보는" → `low_angle_hero`, "측면" → `battle_side`, "캐릭터 소개 회전" → `character_intro_orbit`
 - "12분 30초부터" → JSON 에 저장 **불가**. 사용자가 게임에서 시간을 맞춤. `--replay-start 12:30` 은 안내용. 구간을 샷 길이에 압축/확장 → `--fit-span-sec`
@@ -62,10 +84,18 @@ Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없�
 `character_intro_orbit`, `character_follow`, `dungeon_entrance_establishing`, `boss_reveal_wide`, `battle_side`, `slow_push_in`, `pull_back`, `low_angle_hero`. 기본값은 연출 경험칙이며 좌표는 절대 기본값이 없다.
 
 ## 게임에서 쓰는 법 (사용자에게 안내)
-- 방법 A: 샷 JSON 파일 내용을 전체 복사 → 게임 `F7` → **Shot Library** → **Paste Code** (순수 JSON 도 가능). 파일 복사 없이 가장 안전.
-- 방법 B: `install_shots.py` 로 `config/replaymodcinematics/shots/` 에 복사 → 게임 `F7` → Shot Library → 목록에서 **Load**.
-- 리플레이 시간을 원하는 장면에 맞추고 `F8` → **Place Path**. 되돌리기는 Undo Placement(Ctrl+Z).
-- 팔로우는 그 엔티티가 로드된 장면에서 불러와야 한다 (UUID 로 다시 찾음).
+
+공유 코드를 붙여넣는 **글 상자는 없다** (2026-11-29 게임에서 확인).
+
+1. `RMC1:` 코드, 또는 `{` 로 시작하는 JSON 전체를 **클립보드에 복사**한다. `generate_shot.py --share-code` 출력을 그대로 복사하면 된다.
+2. 게임 `F7` → **Shot Library** → **Paste Code** 를 클릭한다.
+3. **Name / Shot name** 칸은 샷 이름만 넣는 곳이다 (힌트 "Shot name"). 코드를 거기에 붙여넣지 않는다.
+4. 이미 작업 중 샷이 있으면 **첫 클릭은 버튼을 Replace? 로만 바꾸고** 교체 안내를 보여 준다. 이름은 아직 안 채워진다. **한 번 더 클릭**해야 적용된다.
+5. 성공하면 Name 에 샷 이름이 채워지고 상태는 `Loaded the shot from the clipboard` 이다. (확인에 쓴 깨끗한 시험 샷 이름: `sune5 실제오른쪽 고정 6s`.) 그 다음 **Focus & Tracking** 의 View 가 기대한 enum 인지 본다. 게임 View `Right` = 실제 왼쪽, View `Left` = 실제 오른쪽.
+6. 방법 B: `install_shots.py` 로 `config/replaymodcinematics/shots/` 에 복사 → Shot Library 목록에서 **Load**. 복사 전에는 dry-run, 기존 파일은 덮어쓰지 않는다.
+7. 리플레이 시간을 원하는 장면에 맞추고 `F8` → **Place Path**. 깨끗한 시험은 **Start: Cursor**. **After Last** 는 이전 경로 뒤에 이어 붙인다.
+8. **Shot Library Delete 는 저장된 JSON 만 지운다.** ReplayMod 타임라인에 이미 놓인 경로는 그대로다. 지우려면 `C` → **Clear all Keyframes**. 배치 직후이고 히스토리가 유효하면 `F8` → Undo Placement(Ctrl+Z).
+9. 팔로우는 그 엔티티가 로드된 장면에서 불러와야 한다 (UUID 로 다시 찾음).
 - 게임 확인 체크리스트와 샘플 요청: 저장소 README, `references/in_game_sample_guide_ko.md`.
 
 ## 참고 문서

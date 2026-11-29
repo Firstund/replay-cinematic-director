@@ -5,6 +5,7 @@ import math
 from typing import Any, Dict, List
 
 from . import schema
+from .follow_view import view_caption
 from .geometry import orbit_position
 
 UNCERTAIN_ALWAYS = [
@@ -81,7 +82,7 @@ def describe(data: Any) -> Dict[str, Any]:
                 s.append(f"경로 길이(포인트 직선 합): {total:.1f}블록, 평균 {total / (d / 1000):.1f}블록/초 (이론)")
     fo = _get(data, "follow")
     if rep.shot_kind == "follow" and isinstance(fo, dict):
-        s.append(f"팔로우: 방향 {fo.get('view')}, 거리 {fo.get('distance')}→{fo.get('endDistance', fo.get('distance'))}, 고도각 {fo.get('startElevationDegrees')}→{fo.get('endElevationDegrees')}도, "
+        s.append(f"팔로우: 방향 {view_caption(fo.get('view'))}, 거리 {fo.get('distance')}→{fo.get('endDistance', fo.get('distance'))}, 고도각 {fo.get('startElevationDegrees')}→{fo.get('endElevationDegrees')}도, "
                  f"초점 {fo.get('focalPoint')}, 부드럽게(smoothing) {fo.get('smoothingMillis', 0)}ms, 길이 {_ms(fo.get('durationMillis'))}, keyframes {fo.get('keyframes')}")
     en = _get(data, "trackedEntity")
     if isinstance(en, dict):

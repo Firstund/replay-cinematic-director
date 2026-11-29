@@ -5,8 +5,11 @@
   python generate_shot.py list-presets
   python generate_shot.py preset character_intro_orbit --center 100.5 64 -200.5 --name "글링 소개"
   python generate_shot.py orbit --center 100 65 -200 --radius 6 --height 2 --revolutions 0.5 --duration-sec 8
-  python generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6     # 등록부 사용 (entities.py)
-  python generate_shot.py follow --base 게임에서_저장한_follow샘플.json --view RIGHT --distance 8 --duration-sec 8
+  python generate_shot.py follow --entity 글링 --side right --distance 8 --duration-sec 6
+      # 말한 '오른쪽' → follow.view LEFT (RMC 1.1.4, 2026-11-29 게임 확인). 등록부 사용 (entities.py)
+  python generate_shot.py follow --entity 글링 --view RIGHT --distance 8 --duration-sec 6
+      # --view 는 게임 enum 그대로. RIGHT = 캐릭터의 실제 왼쪽(왼손), LEFT = 실제 오른쪽
+  python generate_shot.py follow --base 게임에서_저장한_follow샘플.json --side left --distance 8 --duration-sec 8
   python generate_shot.py path --point 0,70,0 --point 20,75,30 --look-at 10,66,15 --duration-sec 6
   python generate_shot.py template orbit            # 빈칸(null)이 있는 요청서 만들기
   python generate_shot.py from-spec 요청서.json     # 채운 요청서로 생성
@@ -21,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from rmc import presets as P  # noqa: E402
 from rmc import schema  # noqa: E402
+from rmc.follow_view import explain_spoken_request  # noqa: E402
 from rmc.generate_lib import KINDS, generate, load_spec, make_template  # noqa: E402
 from rmc.shotio import ShotIOError, expand, load_shot_file, setup_console  # noqa: E402
 
@@ -69,7 +73,14 @@ def add_follow(p):
     g.add_argument("--entity-uuid", help="촬영 대상 UUID (게임에서 확인한 값. 없으면 --base 로 샘플을 주세요)")
     g.add_argument("--entity-name")
     g.add_argument("--entity-height", type=float)
-    g.add_argument("--view", help="FRONT, BACK, LEFT, RIGHT, BIRDS_EYE")
+    g.add_argument("--view", help="게임 enum 그대로: FRONT, BACK, LEFT, RIGHT, BIRDS_EYE (대소문자 무시). "
+                                 "RIGHT = 캐릭터의 실제 왼쪽, LEFT = 실제 오른쪽. 말한 쪽은 --side. "
+                                 "예외: 오른쪽/왼쪽, from-the-right/from-the-left 는 여기서도 캐릭터 기준으로 바뀝니다 "
+                                 "(오른쪽 → LEFT, 왼쪽 → RIGHT)")
+    g.add_argument("--side", help="캐릭터 기준 쪽. right/RIGHT/오른쪽/from-the-right → 게임 enum LEFT (실제 오른쪽). "
+                                  "left/LEFT/왼쪽/from-the-left → 게임 enum RIGHT (실제 왼쪽). "
+                                  "게임 enum 을 그대로 넣으려면 --side 없이 --view 를 쓰세요. "
+                                  "--view 와 같이 쓰면 둘 다 같은 enum 이어야 합니다")
     g.add_argument("--distance", type=float, help="카메라-대상 거리(블록)")
     g.add_argument("--distance-end", type=float)
     g.add_argument("--elevation", type=float, help="고도각(도, -70~70). 카메라 높이를 직접 못 정하고 각도로 정합니다")
@@ -92,7 +103,7 @@ def collect_params(args) -> dict:
     d = {}
     mapping = ["name", "duration_sec", "keyframes", "easing", "fit_span_sec", "time_of_day", "weather", "center", "radius",
                "radius_end", "height", "height_end", "revolutions", "degrees", "clockwise", "start_angle", "face_center",
-               "distance_start", "bearing", "height_start", "entity", "entity_registry", "entity_uuid", "entity_name", "entity_height", "view", "distance",
+               "distance_start", "bearing", "height_start", "entity", "entity_registry", "entity_uuid", "entity_name", "entity_height", "view", "side", "distance",
                "distance_end", "elevation", "elevation_end", "camera_height", "focal_point", "smoothing_ms", "roll",
                "max_turn", "orientation"]
     for k in mapping:
@@ -133,17 +144,22 @@ def parse_replay_start(s):
 
 def usage_guide(res, replay_start):
     L = []
-    L.append("\n다음 단계 (게임에서 직접 확인해야 합니다 - 아직 '게임에서 작동함'이 아닙니다):")
+    L.append("\n다음 단계:")
     if res.shot_path is not None:
         L.append(f"  1) 안전하게 복사 미리보기:  python install_shots.py \"{res.shot_path}\" --shots-dir <config/replaymodcinematics/shots 경로>")
         L.append("     (--apply 를 붙이기 전에는 아무것도 복사하지 않습니다. 이미 있는 파일은 절대 덮어쓰지 않습니다)")
-    L.append("  또는 복사 없이: 샷 JSON 을 열어 전체 복사 → 게임 F7 → Shot Library → Paste Code (플레인 JSON 도 붙여넣기 가능)")
-    L.append("  2) 게임: 리플레이 열기 → F7 → Shot Library → 목록에서 샷 선택 → Load")
+    L.append("  또는 복사 없이 Paste Code (공유 코드를 넣는 글 상자는 없습니다):")
+    L.append("     RMC1: 코드, 또는 { 로 시작하는 JSON 전체를 클립보드에 복사한 뒤 F7 → Shot Library → Paste Code 를 클릭")
+    L.append("     Name / Shot name 칸은 샷 이름만 넣는 곳입니다 (힌트 'Shot name'). 코드를 거기에 붙이지 마세요.")
+    L.append("     이미 작업 중 샷이 있으면 첫 클릭은 버튼을 Replace? 로만 바꿉니다. 이름은 아직 안 채워집니다. 한 번 더 클릭해야 적용됩니다.")
+    L.append("     성공하면 Name 에 샷 이름이 채워지고 상태는 'Loaded the shot from the clipboard' 입니다. 그 다음 Focus & Tracking 의 View 를 확인하세요.")
+    L.append("     게임 View RIGHT = 캐릭터의 실제 왼쪽(왼손), View LEFT = 실제 오른쪽 (RMC 1.1.4, 2026-11-29 확인).")
+    L.append("  2) 파일로 넣은 경우: 리플레이 열기 → F7 → Shot Library → 목록에서 샷 선택 → Load")
     if replay_start:
-        L.append(f"  3) 샷 시작 시간: 리플레이 시간을 {replay_start} 로 맞춘 뒤(타임라인 커서/재생 위치) F8 → Place Path. (시작 시간은 JSON 에 저장되지 않습니다)")
+        L.append(f"  3) 샷 시작 시간: 리플레이 시간을 {replay_start} 로 맞춘 뒤(타임라인 커서) F8 → Place Path, Start: Cursor. (시작 시간은 JSON 에 저장되지 않습니다)")
     else:
-        L.append("  3) 샷은 '타임라인 커서/현재 리플레이 시간'에서 시작합니다. 원하는 장면 시간에 맞춘 뒤 F8 → Place Path")
-    L.append("  4) 문제가 있으면 F8 → Undo Placement (또는 Ctrl+Z)")
+        L.append("  3) 샷은 타임라인 커서에서 시작합니다. 원하는 장면에 맞춘 뒤 F8 → Place Path. 깨끗한 시험은 Start: Cursor (After Last 는 이전 경로 뒤에 이어 붙임)")
+    L.append("  4) Shot Library Delete 는 저장된 JSON 만 지웁니다. 타임라인에 놓인 경로는 C → Clear all Keyframes. 배치 직후이고 히스토리가 유효하면 F8 → Undo Placement (Ctrl+Z)")
     return "\n".join(L)
 
 
@@ -176,7 +192,7 @@ def run_one(kind, params, args, replay_start, parts_label=""):
         print("  경고:")
         for f in res.report.warnings:
             print(f"   - ({f.code}) {f.message}")
-    print("  ※ 내부 JSON 검증 통과 ≠ 게임에서 정상 작동. (스키마는 jar 역컴파일로 확인, 게임 GUI 확인은 아직)")
+    print("  ※ 내부 JSON 검증 통과. Follow 좌/우(말한 오른쪽=enum LEFT, 말한 왼쪽=enum RIGHT)와 Paste Code/키프레임 지우기는 2026-11-29 게임에서 확인했습니다. Orbit/Manual 화면 동작은 아직 별도 확인이 필요합니다.")
     if res.share_code:
         print("  공유 코드:\n  " + res.share_code)
     if not args.stdout:
@@ -219,6 +235,9 @@ def main(argv=None) -> int:
             if args.suggest:
                 cands = P.suggest(args.suggest)
                 print("추천 프리셋: " + (", ".join(f"{p.id}({p.name_ko})" for p in cands) if cands else "(키워드가 맞는 프리셋 없음 - 직접 orbit/follow/path 를 고르세요)"))
+                hint = explain_spoken_request(args.suggest)
+                if hint:
+                    print("방향: " + hint)
                 return EXIT_OK
             for p in P.list_presets():
                 print(f"{p.id:32s} {p.name_ko}  [{p.kind}]  필수: {', '.join(p.needs)}")
