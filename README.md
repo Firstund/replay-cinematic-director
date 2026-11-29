@@ -9,6 +9,8 @@
 > 2026-11-29, Minecraft Java 1.21.1 Fabric, RMC 1.1.4, 플레이어 sune5(글링): 생성한 Follow 를 Paste Code 로 불러 추적했습니다. **말한 오른쪽 = 게임 enum `LEFT`, 말한 왼쪽 = enum `RIGHT`.** `--view RIGHT` 는 enum 그대로라 실제 왼쪽입니다 ([§5](replay-cinematic-director/references/verified_schema.md)).
 > Orbit/Manual 이 화면에서 어떻게 보이는지, 그리고 모든 샷의 렌더 품질은 아직 확인 전입니다. 아래 [Phase 3 체크리스트](#phase-3-게임-안-수동-확인-체크리스트)를 보세요.
 
+**Codex에서 쓰는 법만 보려면** → [`docs/Codex에서_쓰는_법.md`](docs/Codex에서_쓰는_법.md)
+
 - 표준 라이브러리만 쓰는 Python 3 CLI (설치할 패키지 없음, Windows/한글 경로 지원)
 - 몹/플레이어는 **이름으로 등록**해 두고 `--entity 글링` 으로 사용 (게임에서 저장한 Follow 샷/Copy Code 에서 UUID 를 그대로 가져옴)
 - 원본을 **절대 덮어쓰지 않음** (모든 결과는 `output/` 의 새 파일), `.mcpr` 는 건드리지 않음
