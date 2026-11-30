@@ -197,7 +197,7 @@
 - 샷 JSON 은 ReplayMod 의 타임라인 데이터와 **별개**입니다. 샷은 모드 안의 "작업 중 샷(WorkingShot)"이고, **Review & Place(F8) → Place Path** 를 눌러야 ReplayMod 의 **POSITION 경로 키프레임**(`CameraProperties.POSITION` = x,y,z (double), `CameraProperties.ROTATION` = yaw,pitch,roll (float)) 과 필요하면 **TIME 키프레임**(`TimestampProperty` = 리플레이 시간 ms)으로 변환되어 타임라인에 들어갑니다 (`ReplayModCameraTimeline.addPositionKeyframe` 줄 234, `addTimeKeyframe` 줄 253). 샷의 `keyframes` 값이 만들어지는 위치 키프레임 개수입니다.
 - ReplayMod 소스: <https://github.com/ReplayMod/ReplayMod> — `com.replaymod.simplepathing.SPTimeline`, `com.replaymod.pathing.properties.CameraProperties`, `TimestampProperty` (모드가 import 하는 클래스. 위치 확인함).
 - 같은 시간 구간에 이미 POSITION 키프레임이 있으면 배치가 막힙니다 (`ReplayModCameraTimeline.place` 줄 120: "A camera keyframe already exists at … ms"). 가이드: "샷은 자기 길이만큼 **비어 있는** POSITION 구간이 필요" (CurseForge 가이드 §4).
-- ⚠️ `.mcpr` 안의 `timelines.json` 직접 구조는 **조사/구현하지 않았습니다** (원본 보호 원칙: `.mcpr` 는 읽지도 수정하지도 않음).
+- `.mcpr` 안의 `timelines.json` 구조는 §16 에 정리했습니다 (복사본에만 씀, 원본은 읽기만).
 
 ## 12. 필수/선택 요약표
 
@@ -270,3 +270,15 @@
 - 성공하면 Name 에 샷 이름이 채워지고 상태는 `Loaded the shot from the clipboard` 입니다. 확인에 쓴 깨끗한 시험 샷 이름은 `sune5 실제오른쪽 고정 6s` 였습니다. 그 다음 Focus & Tracking 의 View 를 확인합니다.
 - Shot Library **Delete** 는 저장된 JSON 만 지웁니다. ReplayMod 키프레임 타임라인에 이미 놓은 경로는 지우지 않습니다. 경로는 `C` → **Clear all Keyframes**, 또는 히스토리가 아직 유효하면 `F8` → Undo Placement.
 - 깨끗한 시험의 Place Path 는 **Start: Cursor** 입니다. **After Last** 는 이전 경로 뒤에 이어 붙입니다.
+
+## 16. `.mcpr` 안의 `timelines.json` ✅ (2026-11-30 확인)
+
+증거: 사용자의 실제 리플레이 `2026_11_29_01_59_12_1.mcpr` (ReplayMod v1.21-2.6.28, MC 1.21.1, protocol 767) 안에 ReplayMod 가 직접 쓴 `timelines.json` (사용자가 게임에서 Place Path 한 경로, `samples/real/timelines.ingame_place_path.json`) + RMC 1.1.4 `ReplayModCameraTimeline` 역컴파일(`CameraProperties.POSITION/ROTATION`, `TimestampProperty`, 시간 경로는 linear 보간).
+
+- `.mcpr` 은 zip: `metaData.json`, `recording.tmcpr`, `mods.json`, `recording.tmcpr.crc32`, `markers.json`, `timelines.json`.
+- `timelines.json` = 타임라인 이름 → 경로 목록. 키 `""` 가 기본(현재) 타임라인이고 경로 2개:
+  1. 시간 경로: `{"keyframes":[{"time":0,"properties":{"timestamp":S}}, {"time":D,"properties":{"timestamp":S+D}}], "segments":[0], "interpolators":[{"type":"linear","properties":["timestamp"]}]}`
+  2. 카메라 경로: 키프레임마다 `{"time":t,"properties":{"camera:rotation":[yaw,pitch,roll],"camera:position":[x,y,z]}}`, `"segments"`: 0 이 (키프레임 수 − 1) 개, `"interpolators":[{"type":{"type":"catmull-rom-spline","alpha":0.5},"properties":["camera:rotation","camera:position"]}]`
+- `time` 은 경로 시간(ms, 0부터), `timestamp` 는 리플레이 시간(ms). 카메라 `y` 는 카메라 위치(초점 y − 1.62).
+- 게임 확인: `scripts/replay_path.py` 가 만든 복사본(이 `timelines.json` 만 바뀜, `samples/real/timelines.right6s_verified.json`)을 ReplayMod 가 열었고, 카메라가 sune5 를 0~6초 실제 오른쪽에서 따라감 (2026-11-30). S=0 만 확인. S≠0 은 같은 스키마지만 게임 확인 전.
+- 녹화(`recording.tmcpr`): `[int32 BE 시각 ms][int32 BE 길이][패킷]` 반복. 플레이어는 login Login Success(UUID, 이름) → play Spawn Entity(0x01, 같은 UUID) 의 entity id 로 찾고, 위치는 Spawn/Teleport(0x70, 절대)·Move(0x2E/0x2F, 1/4096 상대), 방향은 Set Head Rotation(0x48). 몸통 yaw 는 녹화에 없음.

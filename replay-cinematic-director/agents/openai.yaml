@@ -1,6 +1,6 @@
 interface:
   display_name: "Replay Cinematic Director"
-  short_description: "ReplayModCinematics 샷 JSON 분석/생성/검증 (Orbit, Follow, Manual Path)"
+  short_description: "ReplayModCinematics 샷 JSON 분석/생성/검증 + 리플레이(.mcpr) 복사본에 추적 경로 넣기"
   default_prompt: "Use $replay-cinematic-director to turn my camera request into a ReplayModCinematics shot JSON, validate it, and tell me how to load it safely."
 
 policy:

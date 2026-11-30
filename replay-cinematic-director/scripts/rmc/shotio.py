@@ -1,7 +1,7 @@
 """샷 파일 읽기/쓰기, 공유 코드(RMC1:), 안전한 저장(덮어쓰기 금지), 경로 도우미.
 
 핵심 안전 규칙
-- .mcpr(리플레이 원본)은 읽지도 쓰지도 않습니다 (경로 검사에서 거부).
+- .mcpr(리플레이)은 샷 도구에서 거부합니다. 리플레이 복사본에 경로를 넣는 것은 replay_path.py(rmc/mcpr.py) 만 합니다.
 - 새 파일은 항상 'x' 모드(이미 있으면 실패)로 만들고, 이름이 겹치면 -2, -3 ... 을 붙입니다.
 - 출력은 output/ 아래 generated_shots, backups, validation_reports 만 사용합니다.
 """
@@ -47,7 +47,7 @@ def setup_console() -> None:
 # ------------------------------------------------------------------ 경로 보호
 def guard_not_replay(path: Path) -> None:
     if str(path).lower().endswith(".mcpr"):
-        raise ShotIOError(f"'{path.name}' 은 ReplayMod 녹화 원본(.mcpr)입니다. 이 도구는 .mcpr 을 읽지도 수정하지도 않습니다.")
+        raise ShotIOError(f"'{path.name}' 은 ReplayMod 녹화 원본(.mcpr)입니다. 샷 도구는 .mcpr 을 다루지 않습니다. 리플레이 복사본에 경로를 넣으려면 scripts/replay_path.py 를 쓰세요 (원본은 바뀌지 않음).")
 
 
 def expand(p: str) -> Path:

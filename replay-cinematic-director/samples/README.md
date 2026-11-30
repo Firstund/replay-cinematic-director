@@ -4,3 +4,5 @@
 - `real/sune5_right_6s.rmc1.txt` — 위 샘플로 생성한 Follow 공유 코드. 샷 이름 `sune5 RIGHT 6s`, `follow.view` = 게임 enum **`RIGHT`**, 거리 8, 대상 sune5. 파일 이름의 right 는 enum 이름입니다. 2026-11-29 게임 확인: 이 enum 은 캐릭터의 **실제 왼쪽(왼손)** 이지, 말한 "오른쪽"이 아닙니다. 말한 오른쪽은 enum `LEFT` 입니다. Paste Code 로 넣는 법은 `references/camera_guide.md` §6.
 - `real/entities.example.json` — 위 샘플의 대상을 `글링` 이름으로 등록해 둔 예제 등록부 (읽기 전용 예제. 사용자 등록부는 `user_data/entities.json`).
 - `sample_orbit.json`, `sample_follow.json`, `sample_manual.json` — 모드 자신의 인코더(`ShotCodec.toJson`)로 만든 **합성** 샘플 (게임 화면에서 저장한 파일이 아님, 가짜 UUID 포함). `entities.py register` 는 이런 가짜 UUID 를 거부합니다.
+- `real/timelines.ingame_place_path.json` — 사용자가 게임에서 Place Path 한 뒤 ReplayMod 가 리플레이(.mcpr) 안에 직접 저장한 `timelines.json` (sune5 실제 오른쪽 8칸, 6초). 스키마 검증 기준.
+- `real/timelines.right6s_verified.json` — `scripts/replay_path.py` 가 같은 리플레이 복사본에 넣은 `timelines.json`. 2026-11-30 게임에서 이 복사본을 열어 0~6초 실제 오른쪽 추적을 확인함 (첫 카메라 yaw −98.44).
