@@ -13,8 +13,11 @@
   arc        플레이어 주위를 돌며 따라감 (쪽이 바뀜: 예 뒤 → 오른쪽)
   hold       카메라는 한 자리에 멈추고, 고개만 돌려 플레이어를 바라봄
 
-게임에서 확인된 것: follow 하나, 녹화한 플레이어, 0초부터, 실제 오른쪽, 높이 0.
-그 밖(다른 move, 여러 구간 이어 붙이기, 0초가 아닌 시작, 높이 ≠ 0)은 전부 실험 → --experimental 필요.
+게임 확인 (2026-11-30): follow(실제 오른쪽, 높이 0) — 0초부터든 중간(3초)부터든, 여러 구간 이어 붙이기
+(follow → pull_back+높이 상승 체인이 불러와지고 재생됨, 경계 튐 보고 없음).
+pull_back / crane: 게임에서 재생은 확인, 단 14칸까지 물러나니 캐릭터가 블록에 가려짐 → 아직 --experimental,
+기본 최대 거리 10칸. push_in, arc, hold, 높이 ≠ 0 도 --experimental. 왼쪽/앞/뒤는 확인 전(경고).
+가려짐(occlusion)을 자동으로 검사하지는 않습니다 (녹화의 블록 데이터를 읽지 않음) — 경고만 합니다.
 """
 from __future__ import annotations
 
@@ -66,6 +69,9 @@ _SIDE_ALIASES = {
     "front": "front", "앞": "front", "정면": "front", "앞쪽": "front",
 }
 MAX_HEIGHT = 32.0
+DEFAULT_MAX_DISTANCE = 10.0  # 제안 조합의 최대 거리. 14칸 풀백에서 블록 가려짐이 게임에서 보고됨
+OCCLUSION_WARN_DISTANCE = 10.0
+PLAYED_MOVES = {"pull_back", "crane"}  # 게임에서 재생은 확인 (가려짐 주의), 아직 실험 플래그 필요
 SPEED_WARN = 80.0  # 블록/초. 게임이 만든 확인된 경로도 급회전 때 초당 약 50칸
 
 
@@ -199,12 +205,11 @@ def experimental_reasons(n: Dict[str, Any]) -> List[str]:
     """게임에서 확인 안 된 요소 목록. 비어 있으면 확인된 범위(--experimental 불필요)."""
     r: List[str] = []
     segs = n["segments"]
-    if n["start_ms"] != 0:
-        r.append(f"0초가 아닌 시작({n['start_ms']/1000:g}초)")
-    if len(segs) > 1:
-        r.append(f"여러 구간 이어 붙이기({len(segs)}구간)")
+    # 0초가 아닌 시작, 여러 구간 이어 붙이기는 2026-11-30 게임 확인 → 실험 아님
     for s in segs:
-        if s["move"] != "follow":
+        if s["move"] in PLAYED_MOVES:
+            r.append(f"구간 {s['index']}: {s['move']}({MOVE_KO[s['move']]}, 재생은 확인됐지만 멀어지면 블록에 가려질 수 있음)")
+        elif s["move"] != "follow":
             r.append(f"구간 {s['index']}: {s['move']}({MOVE_KO[s['move']]})")
         if s["h_from"] != 0 or s["h_to"] != 0:
             r.append(f"구간 {s['index']}: 높이 ≠ 0")
@@ -219,6 +224,27 @@ def unverified_notes(n: Dict[str, Any]) -> List[str]:
             if side != "right":
                 r.append(f"구간 {s['index']}: {SIDE_KO[side]} 쪽은 게임 확인 전 (확인된 것은 오른쪽뿐)")
     return r
+
+
+def max_distance(n: Dict[str, Any]) -> float:
+    return max(max(s["dist_from"], s["dist_to"]) for s in n["segments"])
+
+
+def occlusion_notes(n: Dict[str, Any]) -> List[str]:
+    """가려짐 경고 (자동 검사 아님: 녹화의 블록 데이터는 읽지 않습니다)."""
+    r = []
+    for s in n["segments"]:
+        far = max(s["dist_from"], s["dist_to"])
+        if s["move"] == "pull_back" or far > OCCLUSION_WARN_DISTANCE:
+            r.append(f"구간 {s['index']}: 카메라가 {far:g}칸까지 멀어집니다. 사이에 블록(벽, 나무, 지형)이 있으면 캐릭터가 가려질 수 있습니다 "
+                     f"(게임에서 14칸까지 물러나는 시험 중 캐릭터가 블록에 가려진 순간이 있었음). 자동 검사는 하지 않으니 게임에서 확인하세요. "
+                     f"트인 곳이 아니면 {OCCLUSION_WARN_DISTANCE:g}칸 이하를 권장합니다.")
+    return r
+
+
+def check_max_distance(n: Dict[str, Any], limit: Optional[float]) -> None:
+    if limit is not None and max_distance(n) > limit + 1e-9:
+        raise PlanError(f"계획의 최대 거리 {max_distance(n):g}칸이 --max-distance {limit:g}칸보다 큽니다.")
 
 
 # ------------------------------------------------------------------ 키프레임 계산
@@ -359,9 +385,11 @@ def describe_segment(s: Dict[str, Any], plan_experimental: bool = False) -> str:
         body = f"{side} {_fmt(s['dist_from'])}칸 자리에 카메라를 멈추고 플레이어를 바라보기{h}"
     plain_follow = m == "follow" and s["h_from"] == s["h_to"] == 0
     if plain_follow and s["side_from"] == "right":
-        status = "✅ 게임 확인" if not plan_experimental else "✅ 이 움직임은 확인됨 (계획 전체는 실험)"
+        status = "✅ 게임 확인" if not plan_experimental else "✅ 이 움직임은 확인됨 (계획에 실험 요소 있음)"
     elif plain_follow:
         status = "⚠️ 확인 전"
+    elif m in PLAYED_MOVES:
+        status = "🎬 게임에서 재생 확인, 단 멀어지면 블록에 가려질 수 있음 (실험 플래그 필요)"
     else:
         status = "🧪 실험"
     return f"{s['index']}. {rng}  [{MOVE_KO[m]}] {body}  ({status})"
@@ -384,11 +412,16 @@ def _r(v: float) -> float:
     return round(v, 2)
 
 
-def suggest_combos(start_sec: float, end_sec: float, side: str = "right", request: str = "") -> List[Tuple[str, Dict[str, Any]]]:
-    """추상적인 요청("할리우드처럼")에 내놓는 고정 조합 3개. 모두 실험 기능."""
+def suggest_combos(start_sec: float, end_sec: float, side: str = "right", request: str = "",
+                   max_dist: float = DEFAULT_MAX_DISTANCE) -> List[Tuple[str, Dict[str, Any]]]:
+    """추상적인 요청("할리우드처럼")에 내놓는 고정 조합 3개. 모두 실험 요소 포함.
+    max_dist: 물러나기/다가가기의 가장 먼 거리 (기본 10칸, 가려짐 줄이기)."""
     side = norm_side(side, "side")
     if end_sec - start_sec < 2:
         raise PlanError("조합은 2초 이상 구간에서만 만듭니다.")
+    if not 9 <= max_dist <= 64:
+        raise PlanError("--max-distance 는 9 ~ 64 칸 사이로 주세요 (기본 따라가기 거리가 8칸).")
+    far = round(float(max_dist), 2)
     S, E, L = start_sec, end_sec, end_sec - start_sec
     m1, m2, m3 = _r(S + L * 0.5), _r(S + L * 0.4), _r(S + L * 0.6)
     arc_from = "back" if side in ("right", "left") else "right"
@@ -399,10 +432,10 @@ def suggest_combos(start_sec: float, end_sec: float, side: str = "right", reques
     return [
         ("A_follow_then_pullback_rise", plan(f"A. {SIDE_KO[side]} 추적 → 물러나며 상승 (엔딩 느낌)", [
             {"start_sec": S, "end_sec": m1, "move": "follow", "side": side, "distance": 8, "height": 0},
-            {"start_sec": m1, "end_sec": E, "move": "pull_back", "distance_to": 14, "height_from": 0, "height_to": 4},
+            {"start_sec": m1, "end_sec": E, "move": "pull_back", "distance_to": far, "height_from": 0, "height_to": 4},
         ])),
         ("B_pushin_then_follow", plan(f"B. 멀리 위에서 다가가며 시작 → {SIDE_KO[side]} 추적 (등장 느낌)", [
-            {"start_sec": S, "end_sec": m2, "move": "push_in", "side": side, "distance_from": 14, "distance_to": 8,
+            {"start_sec": S, "end_sec": m2, "move": "push_in", "side": side, "distance_from": far, "distance_to": 8,
              "height_from": 3, "height_to": 0},
             {"start_sec": m2, "end_sec": E, "move": "follow"},
         ])),
@@ -433,12 +466,13 @@ def slug(text: str) -> str:
 
 # ------------------------------------------------------------------ 복사본에 적용
 def apply_plan(plan: Dict[str, Any], source: Path, out_dir: Path, *, experimental: bool,
-               out_name: Optional[str] = None, name_hint: str = "plan") -> Tuple[M.CopyResult, Dict[str, Any], List[str]]:
+               out_name: Optional[str] = None, name_hint: str = "plan", max_dist: Optional[float] = None) -> Tuple[M.CopyResult, Dict[str, Any], List[str]]:
     n = normalize(plan)
+    check_max_distance(n, max_dist)
     reasons = experimental_reasons(n)
     if reasons and not experimental:
         raise M.Unsupported("게임에서 확인 안 된 요소가 있어 --experimental 이 필요합니다: " + "; ".join(reasons))
-    notes = [f"실험: {r}" for r in reasons] + unverified_notes(n)
+    notes = [f"실험: {r}" for r in reasons] + unverified_notes(n) + occlusion_notes(n)
 
     def build(track: M.PlayerTrack, replay_ms: Optional[int]) -> Dict[str, Any]:
         M.check_window(track, n["start_ms"], n["end_ms"] - n["start_ms"], replay_ms)

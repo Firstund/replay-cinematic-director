@@ -92,12 +92,58 @@ class Gating(unittest.TestCase):
     def test_verified_single_follow_is_not_experimental(self):
         self.assertEqual(self.reasons({"start_sec": 0, "end_sec": 6, "move": "follow", "side": "right"}), [])
 
+    def test_verified_on_2026_11_30(self):
+        # 0초가 아닌 시작, 여러 구간 이어 붙이기: 게임 확인 → 실험 아님
+        self.assertEqual(self.reasons({"start_sec": 3, "end_sec": 6, "move": "follow", "side": "right"}), [])
+        self.assertEqual(self.reasons({"start_sec": 0, "end_sec": 3, "move": "follow", "side": "right"},
+                                      {"start_sec": 3, "end_sec": 6, "move": "follow", "distance": 8}), [])
+
     def test_experimental_cases(self):
-        self.assertTrue(self.reasons({"start_sec": 3, "end_sec": 6, "move": "follow", "side": "right"}))
         self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": "follow", "side": "right", "height": 2}))
-        self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": "hold", "side": "right"}))
-        self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 3, "move": "follow", "side": "right"},
-                                     {"start_sec": 3, "end_sec": 6, "move": "follow"}))
+        for move in ("hold",):
+            self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": move, "side": "right"}))
+        self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": "push_in", "side": "right",
+                                      "distance_from": 10, "distance_to": 8}))
+        self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": "arc", "side_from": "back", "side_to": "right"}))
+        # 재생은 확인됐지만 가려짐 때문에 아직 실험 플래그 필요
+        r = self.reasons({"start_sec": 0, "end_sec": 6, "move": "pull_back", "side": "right", "distance_to": 10})
+        self.assertTrue(r and "가려" in r[0])
+        self.assertTrue(self.reasons({"start_sec": 0, "end_sec": 6, "move": "crane", "side": "right", "height_to": 3}))
+
+    def test_status_labels(self):
+        n = P.normalize(plan({"start_sec": 0, "end_sec": 3, "move": "follow", "side": "right"},
+                             {"start_sec": 3, "end_sec": 6, "move": "pull_back", "distance_to": 10}))
+        text = "\n".join(P.describe_plan(n))
+        self.assertIn("재생 확인", text)
+        self.assertIn("가려질 수", text)
+        self.assertIn("✅", text)
+
+
+class Occlusion(unittest.TestCase):
+    def test_default_max_distance_is_10(self):
+        self.assertEqual(P.DEFAULT_MAX_DISTANCE, 10.0)
+        for _, pl in P.suggest_combos(0, 6):
+            self.assertLessEqual(P.max_distance(P.normalize(pl)), 10.0)
+        a = dict(P.suggest_combos(0, 6))["A_follow_then_pullback_rise"]
+        self.assertEqual(a["segments"][1]["distance_to"], 10.0)
+
+    def test_max_distance_option(self):
+        a = dict(P.suggest_combos(0, 6, max_dist=12))["A_follow_then_pullback_rise"]
+        self.assertEqual(a["segments"][1]["distance_to"], 12.0)
+        with self.assertRaises(P.PlanError):
+            P.suggest_combos(0, 6, max_dist=8)
+        n = P.normalize(a)
+        with self.assertRaises(P.PlanError):
+            P.check_max_distance(n, 10)
+        P.check_max_distance(n, 12)
+
+    def test_warnings(self):
+        pb = P.normalize(plan({"start_sec": 0, "end_sec": 6, "move": "pull_back", "side": "right", "distance_to": 9}))
+        self.assertTrue(P.occlusion_notes(pb))
+        far = P.normalize(plan({"start_sec": 0, "end_sec": 6, "move": "follow", "side": "right", "distance": 16}))
+        self.assertTrue(P.occlusion_notes(far))
+        near = P.normalize(plan({"start_sec": 0, "end_sec": 6, "move": "follow", "side": "right", "distance": 8}))
+        self.assertEqual(P.occlusion_notes(near), [])
 
     def test_left_is_warning_not_experimental(self):
         n = P.normalize(plan({"start_sec": 0, "end_sec": 6, "move": "follow", "side": "left"}))
@@ -246,8 +292,12 @@ class Cli(Base):
         plans = sorted((self.tmp / "output" / "plans").glob("*.plan.json"))
         self.assertEqual(len(plans), 3)
         self.assertIn("확인 받기 전에는 apply 하지 마세요", out)
+        self.assertIn("가려", out)
         rc, out = self.run_cli("preview", str(plans[0]), "--replay", str(self.src))
         self.assertEqual(rc, 0, out)
+        self.assertIn("가려짐 주의", out)
+        rc, out = self.run_cli("preview", str(plans[0]), "--max-distance", "9")
+        self.assertEqual(rc, 1, out)
         before = sha(self.src)
         rc, out = self.run_cli("apply", str(plans[0]), str(self.src), "--experimental")
         self.assertEqual(rc, 2, out)  # --confirmed 없으면 적용 안 함

@@ -7,7 +7,22 @@
   "kind": "abstract",
   "target": "player",
   "segments": [
-    {"start_sec": 0, "end_sec": 3, "move": "follow", "side": "right", "distance": 8, "height": 0},
-    {"start_sec": 3, "end_sec": 6, "move": "pull_back", "distance_to": 14, "height_from": 0, "height_to": 4}
+    {
+      "start_sec": 0,
+      "end_sec": 3,
+      "move": "follow",
+      "side": "right",
+      "distance": 8,
+      "height": 0
+    },
+    {
+      "start_sec": 3,
+      "end_sec": 6,
+      "move": "pull_back",
+      "distance_to": 14,
+      "height_from": 0,
+      "height_to": 4,
+      "note": "2026-11-30 게임 시험 기록: 재생됨, 단 14칸까지 물러나며 캐릭터가 블록에 가려진 순간이 있었음. 새 제안 기본은 최대 10칸."
+    }
   ]
 }

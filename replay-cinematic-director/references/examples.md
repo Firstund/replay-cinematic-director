@@ -119,9 +119,9 @@ python scripts/replay_path.py follow "C:\...\2026_11_29_01_59_12_1.mcpr" --reque
 python scripts/replay_path.py follow "C:\...\2026_11_29_01_59_12_1.mcpr" --side right --duration-sec 6 --distance 8
 ```
 결과: `output/replay_copies/2026_11_29_01_59_12_1.right6s.mcpr` (게임 확인됨: 녹화한 플레이어, 0초부터, 오른쪽).
-왼쪽/앞/뒤·다른 거리는 확인 전, `--start-sec` (0 이외)은 `--experimental` 필요, 다른 엔티티는 거부.
+왼쪽/앞/뒤·다른 거리는 확인 전, `--start-sec` (0 이외)은 확인됨, 다른 엔티티는 거부.
 
-## 추상적인 요청 → 계획서 → 확인 후 복사본 (🧪 실험)
+## 추상적인 요청 → 계획서 → 확인 후 복사본
 ```
 python scripts/replay_plan.py moves
 python scripts/replay_plan.py suggest --request "0~6초를 할리우드 영화처럼 무빙해줘"
@@ -129,5 +129,6 @@ python scripts/replay_plan.py preview output/plans/A_follow_then_pullback_rise.p
 # 사용자에게 계획을 보여 주고 "좋아" 를 받은 뒤에만:
 python scripts/replay_plan.py apply output/plans/A_follow_then_pullback_rise.plan.json "C:\...\원본.mcpr" --confirmed --experimental
 ```
-구간 요청(실험: 3초 시작): `python scripts/replay_path.py follow "<원본.mcpr>" --request "3~8초 플레이어를 왼쪽에서 바라보며 따라가" --experimental`
+구간 요청(3초 시작은 확인됨, 왼쪽은 확인 전): `python scripts/replay_path.py follow "<원본.mcpr>" --request "3~8초 플레이어를 왼쪽에서 바라보며 따라가"`
+물러나기 최대 거리 바꾸기(기본 10칸, 멀수록 블록에 가려지기 쉬움): `python scripts/replay_plan.py suggest --request "0~6초 할리우드처럼" --max-distance 12`
 

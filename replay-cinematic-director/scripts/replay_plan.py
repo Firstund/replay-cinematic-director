@@ -13,7 +13,9 @@
 
   python replay_plan.py moves      # 움직임 어휘와 확인 상태
 
-게임에서 확인된 것: follow 한 구간, 0초부터, 오른쪽, 높이 0 뿐. 나머지는 전부 실험(--experimental 필요).
+게임 확인 (2026-11-30): follow(오른쪽, 높이 0) — 0초/중간 시작 모두, 여러 구간 이어 붙이기.
+pull_back/crane: 재생은 확인, 멀어지면 블록에 가려질 수 있음 → 아직 --experimental. 제안 조합의 최대 거리 기본 10칸(--max-distance).
+push_in/arc/hold/높이 ≠ 0: 실험(--experimental). 가려짐은 자동 검사하지 않고 경고만 합니다.
 종료코드: 0=성공, 1=실패/계획 오류, 2=지원 안 함/확인·실험 플래그 없음
 """
 import argparse
@@ -36,12 +38,16 @@ def cmd_moves(args) -> int:
     print("움직임(move) 어휘 — 이 도구가 timelines.json 에 실제로 쓸 수 있는 것만")
     print("(모두 확인된 모양의 camera:position / camera:rotation 키프레임으로만 만듭니다. 카메라는 항상 플레이어를 바라봅니다.)")
     for m in P.MOVES:
-        status = "✅ 확인(오른쪽, 높이 0, 0초부터 한 구간일 때만)" if m == "follow" else "🧪 실험"
+        status = {"follow": "✅ 확인(오른쪽, 높이 0; 중간 시작·이어 붙이기 포함)",
+                  "pull_back": "🎬 재생 확인, 멀어지면 블록에 가려질 수 있음 (--experimental)",
+                  "crane": "🎬 재생 확인, 멀어지면 블록에 가려질 수 있음 (--experimental)"}.get(m, "🧪 실험 (--experimental)")
         print(f"  {m:10s} {P.MOVE_KO[m]:16s} {status}")
         print(f"             {P.MOVE_HELP[m]}")
     print("공통: start_sec, end_sec (초), note(메모). 쪽: right/left/front/back (오른쪽/왼쪽/앞/뒤, 캐릭터 기준).")
     print("생략한 쪽/거리/높이는 앞 구간 끝 값을 이어받습니다. 구간은 빈틈 없이 이어져야 합니다.")
-    print("실험(--experimental 필요): follow 외 모든 move, 여러 구간 이어 붙이기, 0초가 아닌 시작, 높이 ≠ 0.")
+    print("확인됨: 0초가 아닌 시작, 여러 구간 이어 붙이기 (2026-11-30).")
+    print("--experimental 필요: follow 외 모든 move, 높이 ≠ 0.")
+    print(f"가려짐: 카메라가 멀어질수록(특히 pull_back, {P.OCCLUSION_WARN_DISTANCE:g}칸 초과) 블록에 캐릭터가 가려질 수 있습니다. 자동 검사는 없습니다.")
     print("확인 전(경고만): 왼쪽/앞/뒤 쪽.")
     print("지원 안 함: 다른 엔티티, 구간 중 차원 이동/리스폰, 대각선 고정 각도, 줌(FOV), 화면 흔들기, 컷(순간 이동).")
     return EXIT_OK
@@ -64,12 +70,13 @@ def cmd_suggest(args) -> int:
     try:
         s, e, req = _window(args)
         side = args.side or req.get("side") or "right"
-        combos = P.suggest_combos(s, e, side, args.request or "")
+        combos = P.suggest_combos(s, e, side, args.request or "", max_dist=args.max_distance)
         out_dir = ensure_output(expand(args.output_dir), "plans")
     except (M.McprError, ShotIOError) as ex:
         print(f"실패: {ex}", file=sys.stderr)
         return EXIT_FAIL
-    print("추상적인 요청용 고정 조합 3개 (모두 🧪 실험: 게임에서 아직 확인 안 됨)")
+    print("추상적인 요청용 고정 조합 3개 (모두 실험 요소 포함 → 적용 시 --experimental)")
+    print(f"가장 먼 거리: {args.max_distance:g}칸 (--max-distance 로 바꿈). 멀어질수록 블록에 캐릭터가 가려질 수 있습니다 (자동 검사 없음).")
     print("아래 계획을 사용자에게 보여 주고 고르게(또는 고치게) 하세요. 확인 받기 전에는 apply 하지 마세요.")
     for key, plan in combos:
         path = out_dir / f"{key}.plan.json"
@@ -80,8 +87,11 @@ def cmd_suggest(args) -> int:
         with open(path, "x", encoding="utf-8") as f:
             f.write(P.dump_plan(plan))
         print()
-        for line in P.describe_plan(P.normalize(plan)):
+        nn = P.normalize(plan)
+        for line in P.describe_plan(nn):
             print(line)
+        for w in P.occlusion_notes(nn):
+            print(f"  ⚠️ 가려짐 주의: {w}")
         print(f"  계획서 파일: {path}")
     print()
     print("(계획서는 이 도구의 자체 형식입니다. ReplayMod/RMC 파일이 아니므로 게임 폴더에 넣지 마세요.)")
@@ -118,16 +128,23 @@ def cmd_preview(args) -> int:
         print("✅ 게임에서 확인된 범위입니다.")
     for w in P.unverified_notes(n):
         print(f"⚠️ {w}")
+    for w in P.occlusion_notes(n):
+        print(f"⚠️ 가려짐 주의: {w}")
     errs = []
+    try:
+        P.check_max_distance(n, args.max_distance)
+    except M.McprError as ex:
+        errs.append(str(ex))
     if args.replay:
         try:
             track, replay_ms = _read_track(expand(args.replay))
             print(f"리플레이: 플레이어 {track.name}, 길이 {replay_ms/1000 if replay_ms else '?'}초 (읽기만 함)")
-            _, errs, notes = P.preview_with_track(plan, track, replay_ms)
+            _, more, notes = P.preview_with_track(plan, track, replay_ms)
+            errs += more
             for x in notes:
                 print(f"   {x}")
         except M.McprError as ex:
-            errs = [str(ex)]
+            errs.append(str(ex))
     else:
         print("(--replay 를 주면 그 리플레이로 구간/경계/속도까지 검사합니다.)")
     if errs:
@@ -150,7 +167,7 @@ def cmd_apply(args) -> int:
         out_dir = ensure_output(expand(args.output_dir), "replay_copies")
         hint = Path(plan_path).name.replace(".plan.json", "").replace(".json", "")
         res, n, notes = P.apply_plan(plan, expand(args.replay), out_dir, experimental=args.experimental,
-                                     out_name=args.out_name, name_hint=hint)
+                                     out_name=args.out_name, name_hint=hint, max_dist=args.max_distance)
     except M.Unsupported as ex:
         print(f"지원 안 함: {ex}", file=sys.stderr)
         return EXIT_BAD_INPUT
@@ -197,17 +214,21 @@ def main(argv=None) -> int:
     sp.add_argument("--start-sec", type=float)
     sp.add_argument("--end-sec", type=float)
     sp.add_argument("--side", help="주 쪽: right/left/front/back (기본 right)")
+    sp.add_argument("--max-distance", type=float, default=P.DEFAULT_MAX_DISTANCE,
+                    help=f"물러나기/다가가기의 가장 먼 거리(칸), 기본 {P.DEFAULT_MAX_DISTANCE:g}. 멀수록 블록에 가려지기 쉬움")
     sp.add_argument("--output-dir", default="output", help="기본 ./output → output/plans")
     sp.set_defaults(func=cmd_suggest)
     sp = sub.add_parser("preview", help="계획서 검사 + 한국어 설명 (읽기 전용)")
     sp.add_argument("plan")
     sp.add_argument("--replay", help="원본 .mcpr (읽기만 함)")
+    sp.add_argument("--max-distance", type=float, help="이보다 먼 거리가 있으면 오류로 표시")
     sp.set_defaults(func=cmd_preview)
     sp = sub.add_parser("apply", help="확인 받은 계획서를 리플레이 복사본에 적용")
     sp.add_argument("plan")
     sp.add_argument("replay", help="원본 .mcpr (읽기만 함)")
     sp.add_argument("--confirmed", action="store_true", help="사용자가 이 계획을 확인했음 (없으면 적용 안 함)")
     sp.add_argument("--experimental", action="store_true", help="게임 확인 안 된 요소 허용")
+    sp.add_argument("--max-distance", type=float, help="이보다 먼 거리가 있으면 적용하지 않음")
     sp.add_argument("--output-dir", default="output", help="기본 ./output → output/replay_copies")
     sp.add_argument("--out-name", help="결과 파일 이름 (.mcpr)")
     sp.set_defaults(func=cmd_apply)

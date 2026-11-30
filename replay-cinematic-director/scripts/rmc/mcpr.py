@@ -3,7 +3,8 @@
 2026-11-30 게임(ReplayMod 1.21-2.6.28, Minecraft 1.21.1)에서 확인한 범위
 - 실제 리플레이 복사본의 timelines.json 만 바꾼 파일이 정상으로 열렸고,
   카메라가 녹화한 플레이어(sune5)를 시작(0초)부터 6초간 실제 오른쪽에서 따라갔습니다.
-- 그 밖의 것(0초가 아닌 시작, 다른 엔티티, 중간 차원 이동)은 게임에서 확인하지 않았습니다.
+- 같은 날 0초가 아닌 시작(3초부터 5초간, 오른쪽)도 게임에서 확인했습니다.
+- 다른 엔티티, 중간 차원 이동은 지원하지 않습니다.
 
 안전 규칙 (코드로 강제)
 1. 원본 .mcpr 은 읽기 전용('rb')으로만 엽니다. 원본에 쓰는 코드는 없습니다.
@@ -682,13 +683,10 @@ def make_follow_copy(source: Path, out_dir: Path, *, view: str, duration_ms: int
     warnings: List[str] = []
     if view not in ("LEFT", "RIGHT", "FRONT", "BACK"):
         raise Unsupported(f"follow.view {view} 는 이 기능에서 지원하지 않습니다 (LEFT/RIGHT/FRONT/BACK 만).")
-    if start_ms != 0 and not experimental:
-        raise Unsupported("0초가 아닌 시작은 아직 게임에서 확인하지 않았습니다. "
-                          "그래도 시험해 보려면 --experimental 을 붙이세요(결과는 미확인).")
+    # 0초가 아닌 시작: 2026-11-30 게임 확인(오른쪽 추적, 3초부터 5초) → 더 이상 --experimental 불필요.
+    # experimental 인자는 예전 명령과의 호환을 위해 받기만 합니다.
     if start_ms < 0:
         raise McprError("시작 시각은 0 이상이어야 합니다.")
-    if start_ms != 0:
-        warnings.append("실험 기능: 0초가 아닌 시작은 게임에서 확인하지 않았습니다.")
     if view not in VERIFIED_VIEWS:
         warnings.append(f"follow.view {view}({SIDE_WORDS.get(view, view)}) 쪽 경로는 게임에서 아직 확인하지 않았습니다 "
                         "(확인된 것은 실제 오른쪽 = enum LEFT 뿐).")
