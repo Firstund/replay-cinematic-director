@@ -7,8 +7,9 @@
   python replay_path.py follow 리플레이.mcpr --side right --duration-sec 6 --distance 8
 
 게임에서 확인된 것 (2026-11-30, ReplayMod 1.21-2.6.28): 녹화한 플레이어를, 0초부터, 실제 오른쪽(--side right)에서.
+0초가 아닌 시작(예 "3~8초")도 같은 날 확인 (오른쪽, 3초부터 5초).
 그 밖의 쪽(왼쪽/앞/뒤)과 거리 변경은 같은 계산이지만 게임에서 아직 확인 전입니다.
-0초가 아닌 시작은 --experimental 일 때만 (미확인). 다른 엔티티, 중간 차원 이동은 지원하지 않습니다.
+다른 엔티티, 중간 차원 이동은 지원하지 않습니다.
 
 결과: output/replay_copies/<원본이름>.<쪽><초>s.mcpr (새 파일. 이미 있으면 -2, -3 ...)
 종료코드: 0=성공, 1=실패, 2=입력 부족/지원 안 함
@@ -163,10 +164,10 @@ def main(argv=None) -> int:
     sp.add_argument("--view", help="게임 enum 그대로: BACK/FRONT/LEFT/RIGHT (RIGHT = 실제 왼쪽)")
     sp.add_argument("--duration-sec", type=float, help="몇 초 동안")
     sp.add_argument("--to-end", action="store_true", help="리플레이 끝까지")
-    sp.add_argument("--start-sec", type=float, help="시작 초 (0 이외는 --experimental 필요, 미확인)")
+    sp.add_argument("--start-sec", type=float, help="시작 초 (0 이외도 게임 확인됨, 2026-11-30)")
     sp.add_argument("--distance", type=float, help=f"거리(블록), 기본 {M.DEFAULT_DISTANCE:g}")
     sp.add_argument("--player", help="따라갈 대상 확인용. 녹화한 플레이어 이름만 허용")
-    sp.add_argument("--experimental", action="store_true", help="게임에서 확인 안 된 옵션 허용 (0초가 아닌 시작)")
+    sp.add_argument("--experimental", action="store_true", help="예전 명령 호환용 (지금 follow 에는 실험 옵션이 없음)")
     sp.add_argument("--output-dir", default="output", help="결과 폴더 (기본 ./output → output/replay_copies)")
     sp.add_argument("--out-name", help="결과 파일 이름 (.mcpr). 기본: <원본>.<쪽><초>s.mcpr")
     sp.add_argument("--json", action="store_true")

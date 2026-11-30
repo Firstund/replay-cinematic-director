@@ -265,14 +265,14 @@ class Schema(Base):
 
 # ------------------------------------------------------------------ 지원 범위
 class Limits(Base):
-    def test_nonzero_start_needs_experimental(self):
-        with self.assertRaises(M.Unsupported):
-            self.follow(start_ms=2000)
-        res = self.follow(start_ms=2000, experimental=True)
+    def test_nonzero_start_is_verified_now(self):
+        # 2026-11-30 게임 확인 (오른쪽, 3초부터): --experimental 없이 됨, 경고 없음
+        res = self.follow(start_ms=2000)
         with zipfile.ZipFile(res.output) as z:
             tp = json.loads(z.read("timelines.json"))[""][0]["keyframes"]
         self.assertEqual([k["properties"]["timestamp"] for k in tp], [2000, 8000])
-        self.assertTrue(res.warnings)
+        self.assertEqual(res.warnings, [])
+        self.follow(start_ms=2000, experimental=True)  # 예전 플래그도 그대로 받음
 
     def test_other_entity_refused(self):
         with self.assertRaises(M.Unsupported):
@@ -349,8 +349,10 @@ class Cli(Base):
                          and list((self.tmp / "output" / "replay_copies").iterdir()))
 
     def test_unsupported_exit_2(self):
-        rc, out = self.run_cli("follow", str(self.src), "--request", "3초부터 2초간 오른쪽에서")
+        rc, out = self.run_cli("follow", str(self.src), "--request", "3초부터 2초간 오른쪽에서", "--player", "좀비")
         self.assertEqual(rc, 2, out)
+        rc, out = self.run_cli("follow", str(self.src), "--request", "3~8초 플레이어를 오른쪽에서 따라가")
+        self.assertEqual(rc, 0, out)
 
     def test_inspect_read_only(self):
         before = sha(self.src)
