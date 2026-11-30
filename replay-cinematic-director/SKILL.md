@@ -1,6 +1,6 @@
 ---
 name: replay-cinematic-director
-description: ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric) 카메라 샷 JSON을 분석·생성·검증·백업하는 스킬. 리플레이 영상 촬영용 Orbit(회전)/Follow(추적)/Manual Path(경로) 샷을 만들거나, "글링을 중심으로 8초 반 바퀴", "던전 입구 천천히 확대", "보스 로우앵글" 같은 한국어 연출 요청을 샷 파일로 바꿀 때, 또는 shot JSON/RMC1 공유 코드를 검사·검증할 때 사용. 좌표나 엔티티 UUID를 추측하지 않고, 기존 파일을 덮어쓰지 않으며, .mcpr 은 건드리지 않는다.
+description: ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric) 카메라 샷 JSON을 분석·생성·검증·백업하는 스킬. 리플레이 영상 촬영용 Orbit(회전)/Follow(추적)/Manual Path(경로) 샷을 만들거나, "글링을 중심으로 8초 반 바퀴", "던전 입구 천천히 확대", "보스 로우앵글" 같은 한국어 연출 요청을 샷 파일로 바꿀 때, 또는 shot JSON/RMC1 공유 코드를 검사·검증할 때 사용. 리플레이 파일(.mcpr)을 주고 "시작부터 6초간 플레이어를 오른쪽에서 따라가" 처럼 요청하면, 원본은 그대로 두고 복사본의 timelines.json 에 플레이어 추적 카메라 경로를 넣는다. 좌표나 엔티티 UUID를 추측하지 않고, 기존 파일을 덮어쓰지 않으며, 원본 .mcpr 에는 절대 쓰지 않는다.
 ---
 
 # Replay Cinematic Director
@@ -37,7 +37,7 @@ JSON `follow.view` 는 게임 enum 만 쓴다: `FRONT` `BACK` `LEFT` `RIGHT` `BI
 1. **스키마를 만들어내지 않는다.** 필드는 `references/verified_schema.md` 에 있는 것만 쓴다. 모르면 사용자에게 게임에서 저장한 샘플 JSON 을 요청한다.
 2. **좌표·엔티티 UUID 를 추측하지 않는다.** 없으면 스크립트가 빈칸 템플릿(`output/templates/`)을 만들고 종료코드 2 를 낸다 → 사용자에게 필요한 값을 물어본다. (좌표: 리플레이에서 F3 의 XYZ. UUID: 게임에서 Follow 샷을 저장한 JSON 에서.)
 3. **기존 파일을 덮어쓰거나 삭제하지 않는다.** 결과는 항상 새 파일(`output/generated_shots`, `output/backups`, `output/validation_reports`). 이름이 겹치면 `-2`, `-3` 이 붙는다.
-4. **`.mcpr` 은 읽지도 쓰지도 않는다.** 스크립트가 거부한다.
+4. **원본 `.mcpr` 에는 절대 쓰지 않는다.** `.mcpr` 을 다루는 것은 `scripts/replay_path.py` 하나뿐이고, 항상 원본을 먼저 복제한 뒤 **복사본**에만 경로를 넣는다 (아래 "리플레이 복사본에 경로 넣기"). 샷 도구(inspect/generate/validate/install)는 `.mcpr` 을 거부한다. `.mcpr` 을 직접 열어 고치거나, 다른 방법(zip 도구 등)으로 원본을 수정하지 않는다.
 5. 모드팩/게임 폴더에 직접 쓰지 않는다. 복사는 `install_shots.py` 로만: 기본은 미리보기(dry-run), `--apply` 일 때만 복사, 항상 백업 먼저, 사용자 승인 후.
 6. 모르는 필드는 보존한다 (`--base` 로 실제 샘플을 주면 그 안의 필드를 그대로 유지).
 
@@ -59,6 +59,22 @@ JSON `follow.view` 는 게임 enum 만 쓴다: `FRONT` `BACK` `LEFT` `RIGHT` `BI
 | `scripts/entities.py` | 촬영 대상 등록부: `register 이름 <파일\|RMC1코드\|JSON>`, `list`, `show 이름` |
 | `scripts/backup_shots.py` | 샷 폴더 백업(`output/backups/shots-<시각>/`), `--detect`, `--list`, `--restore` |
 | `scripts/install_shots.py` | 안전 복사: dry-run 기본, `--apply`, `--create-dir`, `--rollback` |
+| `scripts/replay_path.py` | 리플레이(.mcpr) **복사본**에 플레이어 추적 경로 넣기: `inspect`(읽기 전용), `follow --request "..."` / `--side --duration-sec --distance` |
+
+## 리플레이 복사본에 경로 넣기 (.mcpr) — "이 리플레이에서 시작부터 6초간 오른쪽에서 따라가"
+사용자가 리플레이 파일(.mcpr) 경로를 주고 그 리플레이 안의 카메라 경로를 원하면 이 흐름을 쓴다 (샷 JSON/Paste Code 가 필요 없음).
+1. (선택) 요약: `python scripts/replay_path.py inspect "<원본.mcpr>"` — 읽기 전용. 길이, 녹화한 플레이어 이름/UUID, 저장된 경로.
+2. 생성: `python scripts/replay_path.py follow "<원본.mcpr>" --request "<사용자 문장 그대로>"` 또는 옵션 `--side right|left` / `--view FRONT|BACK`, `--duration-sec N` / `--to-end`, `--distance 8`. 출력: `output/replay_copies/<원본>.<쪽><초>s.mcpr`.
+3. 스크립트가 출력한 **복사본 경로, 원본 sha256(전후 같음), 게임 확인 단계**를 사용자에게 그대로 전한다: 복사본만 `.minecraft\replay_recordings` 에 넣고 원본은 덮어쓰지 말 것 → Replay Viewer 에서 복사본 열기 → 0~N초에 키프레임 점이 이미 있으면 성공, 첫 키프레임 yaw 로 확인 → 문제면 복사본만 지우기.
+- **안전 (코드로 강제)**: 원본은 읽기 전용으로만 연다 → 먼저 통째로 복제하고 sha256 확인 → 복제본에서 읽어 임시 파일에 새 zip → 검증(zip 검사, `timelines.json` 외 모든 항목 CRC 동일, 스키마 검사) 통과 시에만 최종 이름으로 → 이미 있는 파일은 덮어쓰지 않음(-2, -3) → 마지막에 원본 sha256 재확인. 실패하면 임시 파일을 지우고 원본은 그대로. 복사본에서 바뀌는 것은 `timelines.json` 의 기본 타임라인(`""` 키)뿐이고, 다른 이름으로 저장된 타임라인은 보존한다. 출력 폴더를 게임 폴더로 지정하지 말고, 게임 폴더로의 복사는 사용자가 직접 한다.
+- **스키마**: ReplayMod 가 직접 쓴 실제 `timelines.json` 과 RMC 1.1.4 `ReplayModCameraTimeline` 역컴파일에서 확인한 모양만 쓴다 (`references/verified_schema.md` §16). 시간 경로(`timestamp`, linear) + 카메라 경로(`camera:rotation` [yaw,pitch,roll], `camera:position` [x,y,z], catmull-rom-spline alpha 0.5). 필드를 새로 만들지 않는다.
+- **게임에서 확인된 것 (2026-11-30, ReplayMod 1.21-2.6.28)**: 녹화한 플레이어(sune5)를 **0초부터 6초간, 실제 오른쪽(enum LEFT) 8칸**. 이 스크립트가 만든 파일은 그때 게임에서 연 복사본과 바이트까지 같다.
+- **확인 전 (말할 때 "게임 확인 전"이라고 할 것)**: 왼쪽/앞/뒤, 다른 거리·길이 (스크립트가 "주의" 출력). 0초가 아닌 시작은 **실험**이라 `--experimental` 없이는 거부(종료코드 2); 사용자가 원하면 붙이되 미확인이라고 알린다.
+- **지원 안 함 (거부됨)**: 녹화한 플레이어 외의 엔티티(몹, 다른 플레이어 — `--player` 로 다른 이름이면 거부), 구간 중 차원 이동/죽음/리스폰, BIRDS_EYE·대각선·고도, Minecraft 1.21.1(protocol 767) 외의 녹화, 리플레이 길이를 넘는 구간. 이런 요청엔 게임 안 `F7` 샷(위 흐름)이나 지원되는 구간을 제안한다.
+- **한계**: 녹화에는 머리 방향만 있고 게임 Follow 는 몸통 방향을 쓴다 → 급회전 순간엔 게임에서 만든 경로와 조금 다를 수 있다 (샘플에서 최대 약 4.7칸). 몸통 방향을 추측해 꾸며 넣지 않는다.
+- 대상은 "플레이어/나/내 캐릭터" 또는 녹화한 플레이어 이름일 때만. 요청이 몹을 가리키면 이 흐름을 쓰지 말 것 (스크립트는 문장 속 대상 이름을 모두 알아내지 못하므로, 대상이 녹화한 플레이어가 맞는지 Codex 가 먼저 확인한다).
+- "할리우드 영화처럼" 같은 추상적인 연출 요청은 이 스크립트의 기능이 아니다. 지원되는 값(쪽, 거리, 길이)으로 바꿔 제안하고, 그 해석을 사용자에게 말한 뒤 진행한다. 지원 안 되는 움직임을 되는 것처럼 말하지 않는다.
+- 사용자용 한국어 안내: `references/리플레이에_경로_넣기.md`.
 
 ## 대상(엔티티) 등록부 — "글링 따라가" 처리 흐름
 Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없다. 게임에서 저장한 Follow 샷에서만 얻는다.
@@ -99,7 +115,8 @@ Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없�
 - 게임 확인 체크리스트와 샘플 요청: 저장소 README, `references/in_game_sample_guide_ko.md`.
 
 ## 참고 문서
-- `references/verified_schema.md` — 검증된 필드/제약/좌표계/증거(CFR 줄 번호), 미확인 항목
+- `references/verified_schema.md` — 검증된 필드/제약/좌표계/증거(CFR 줄 번호), 미확인 항목, §16 `.mcpr` 안 `timelines.json`
+- `references/리플레이에_경로_넣기.md` — 리플레이 복사본에 경로 넣기 한국어 안내 (안전 규칙, 확인된 범위, 게임 확인법)
 - `references/camera_guide.md` — 연출 기본값, 요청 변환표, 좌표 얻는 법
 - `references/examples.md` — 명령어 예제
 - `references/in_game_sample_guide_ko.md` — 게임에서 샘플 샷 3종 저장하는 한국어 안내

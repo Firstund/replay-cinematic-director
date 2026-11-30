@@ -111,3 +111,13 @@ python scripts/install_shots.py output/generated_shots/*.json --shots-dir "C:\Us
 python scripts/install_shots.py output/generated_shots/*.json --shots-dir "..." --apply
 python scripts/install_shots.py --rollback output/backups/install-manifest-....json     # 문제 있으면 추가한 파일만 치우기
 ```
+
+## 리플레이(.mcpr) 복사본에 추적 경로 넣기 (원본은 그대로)
+```
+python scripts/replay_path.py inspect "C:\...\replay_recordings\2026_11_29_01_59_12_1.mcpr"
+python scripts/replay_path.py follow "C:\...\2026_11_29_01_59_12_1.mcpr" --request "시작부터 6초간 플레이어를 오른쪽에서 따라가"
+python scripts/replay_path.py follow "C:\...\2026_11_29_01_59_12_1.mcpr" --side right --duration-sec 6 --distance 8
+```
+결과: `output/replay_copies/2026_11_29_01_59_12_1.right6s.mcpr` (게임 확인됨: 녹화한 플레이어, 0초부터, 오른쪽).
+왼쪽/앞/뒤·다른 거리는 확인 전, `--start-sec` (0 이외)은 `--experimental` 필요, 다른 엔티티는 거부.
+

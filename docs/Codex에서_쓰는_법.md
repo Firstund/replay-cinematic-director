@@ -72,3 +72,15 @@ Codex는 스킬 스크립트로 JSON과 `RMC1:` 공유 코드를 만듭니다. �
 - Shot Library **Delete** 는 저장된 샷 파일만 지웁니다. 이미 Place Path 한 경로는 `C` → Clear all Keyframes 로 지웁니다.
 - 대각선(“오른쪽 뒤 45도”) 추적은 모드가 지원하지 않습니다. 앞/뒤/좌/우/위 중 하나를 고르세요.
 - Orbit(회전)·Manual Path(수동 경로)는 JSON은 만들 수 있지만, 게임 화면에서 아직 확인하지 않았습니다.
+
+## 6. 리플레이 파일 복사본에 경로 넣기 (.mcpr)
+
+F7/F8 대신, 리플레이 파일의 **복사본**에 카메라 경로를 미리 넣을 수도 있습니다. 원본은 바뀌지 않습니다.
+
+```
+$replay-cinematic-director 이 리플레이에서 시작부터 6초간 플레이어를 오른쪽에서 따라가줘
+C:\Users\나\AppData\Roaming\.minecraft\replay_recordings\2026_11_29_01_59_12_1.mcpr
+```
+
+Codex가 `output\replay_copies\` 에 새 파일을 만들고 경로를 알려 줍니다. 그 **복사본만** `replay_recordings` 폴더에 넣고 Replay Viewer 에서 여세요. 원본은 덮어쓰지 마세요.
+게임에서 확인된 것은 "녹화한 플레이어, 0초부터, 오른쪽" 입니다. 자세한 내용과 지원 안 되는 것: [리플레이에_경로_넣기.md](리플레이에_경로_넣기.md)

@@ -11,9 +11,12 @@
 
 **Codex에서 쓰는 법만 보려면** → [`docs/Codex에서_쓰는_법.md`](docs/Codex에서_쓰는_법.md)
 
+**새 기능: 리플레이(.mcpr) 복사본에 경로 넣기** → [`docs/리플레이에_경로_넣기.md`](docs/리플레이에_경로_넣기.md)
+리플레이 파일을 주고 "시작부터 6초간 플레이어를 오른쪽에서 따라가" 라고 하면, 원본은 그대로 두고 **복사본**에 카메라 경로를 넣어 줍니다. 2026-11-30 게임에서 확인: 녹화한 플레이어 sune5 를 0~6초 실제 오른쪽에서 따라감. 그 밖의 경우(0초가 아닌 시작, 다른 쪽/거리)는 게임 확인 전이고, 다른 엔티티·중간 차원 이동은 지원하지 않습니다.
+
 - 표준 라이브러리만 쓰는 Python 3 CLI (설치할 패키지 없음, Windows/한글 경로 지원)
 - 몹/플레이어는 **이름으로 등록**해 두고 `--entity 글링` 으로 사용 (게임에서 저장한 Follow 샷/Copy Code 에서 UUID 를 그대로 가져옴)
-- 원본을 **절대 덮어쓰지 않음** (모든 결과는 `output/` 의 새 파일), `.mcpr` 는 건드리지 않음
+- 원본을 **절대 덮어쓰지 않음** (모든 결과는 `output/` 의 새 파일). 원본 `.mcpr` 에는 절대 쓰지 않음 — `replay_path.py` 만 `.mcpr` 을 읽고, 먼저 복제한 뒤 **복사본**에만 경로를 넣음
 - 좌표/몹 UUID 를 **절대 추측하지 않음** (모르면 빈칸 템플릿을 만들고 물어봄)
 - 모드팩 폴더에는 직접 쓰지 않음 (복사는 dry-run → 백업 → `--apply` 순서)
 
@@ -24,7 +27,7 @@ README.md
 replay-cinematic-director/     ← Codex 에 설치하는 스킬 폴더 (이것만 복사하면 됨)
   SKILL.md                     Codex 가 읽는 지침
   agents/openai.yaml           Codex 표시 이름/기본 프롬프트
-  scripts/                     inspect_shots / generate_shot / validate_shot / entities / backup_shots / install_shots
+  scripts/                     inspect_shots / generate_shot / validate_shot / entities / backup_shots / install_shots / replay_path(.mcpr 복사본)
   references/                  verified_schema.md(검증된 구조), camera_guide.md, examples.md, in_game_sample_guide_ko.md
   samples/real/                게임에서 실제로 저장한 Follow 샷 + 예제 엔티티 등록부(글링=sune5)
   samples/                     모드 자신의 인코더로 만든 합성 샘플 3종 (GUI 저장본 아님)
@@ -137,7 +140,7 @@ REM 5) 문제가 있으면: 이 도구가 추가한 파일만 rolled-back-<시�
 python scripts\install_shots.py --rollback output\backups\install-manifest-<시각>.json
 ```
 - 게임: 리플레이 열기 → `F7 → Shot Library` → 목록에서 선택 → **Load** → 리플레이 시간 맞추기 → `F8 → Place Path`. 깨끗한 시험은 **Start: Cursor** (After Last 는 이전 경로 뒤에 이어 붙임). Shot Library **Delete** 는 저장된 JSON 만 지웁니다. 타임라인 경로는 `C` → **Clear all Keyframes**. 배치 직후이고 히스토리가 유효하면 Undo Placement / `Ctrl+Z`.
-- `.mcpr` 는 어떤 스크립트도 읽거나 쓰지 않습니다 (경로로 넘기면 거부).
+- 샷 스크립트는 `.mcpr` 을 거부합니다. `.mcpr` 은 `replay_path.py` 만 다루며, 원본은 읽기만 하고 복사본에만 씁니다 ([`docs/리플레이에_경로_넣기.md`](docs/리플레이에_경로_넣기.md)).
 
 ## 4. 검증된 것 / 미검증 / 앞으로
 
@@ -151,7 +154,8 @@ python scripts\install_shots.py --rollback output\backups\install-manifest-<시�
 - 생성기가 만든 모든 샷은 진짜 `ShotCodec.fromJson` 이 수락하고 다시 저장해도 같음
 - **게임에서 실제로 저장한 Follow 샷과의 대조 (§13)**: 필드 집합·키 순서·없는 키(`manualPath`/`timing`/`look`)·`targets: []`·float→double 표기·플레이어 대상(`BODY_YAW`)이 코드 해석과 일치. 진짜 `ShotCodec` 으로 다시 저장해도 동일. 이 대조로 `maxTurnDegreesPerSecond` 기본값(게임은 120 저장)·엔티티 키 순서·`--base` 낡은 키 문제를 찾아 고침
 - **Follow 좌/우, 게임에서 확인 (2026-11-29, sune5 / 글링)**: 말한 오른쪽 → enum `LEFT`(실제 오른쪽), 말한 왼쪽 → enum `RIGHT`(왼손). `--view` 는 enum 이름을 그대로 통과. Paste Code 는 글 상자가 없고, 기존 샷이면 Replace? 를 한 번 더 눌러야 하며, 타임라인 경로는 Shot Library Delete 로 안 지워집니다 (`C` → Clear all Keyframes, Place Path 는 Start: Cursor)
-- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 113개, jar 가 없으면 실시간 오라클 2개 생략). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
+- **리플레이 복사본 경로, 게임에서 확인 (2026-11-30, ReplayMod 1.21-2.6.28)**: `replay_path.py` 로 실제 리플레이 복사본의 `timelines.json` 만 바꾼 파일이 열렸고, 카메라가 sune5 를 0~6초 실제 오른쪽 8칸에서 따라감. 스키마: [`verified_schema.md` §16](replay-cinematic-director/references/verified_schema.md)
+- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 139개, jar 가 없으면 실시간 오라클 2개 생략, 진짜 리플레이 회귀 1개는 `RMC_REAL_MCPR` 가 있을 때만 — 임시 복사본으로 돌림). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
 
 ### ❓ 미검증 (사용자 확인 필요)
 1. 게임 GUI 에서 생성 파일 불러오기 / 경로 미리보기 / Place Path 결과
@@ -161,7 +165,7 @@ python scripts\install_shots.py --rollback output\backups\install-manifest-<시�
 5. Dungeon Heroes 의 커스텀 몹(글링 등)이 Follow 대상으로 잡히는지 (플레이어 `sune5` 는 잡혀서 저장된 것이 확인됨)
 6. 1.1.4 외 다른 버전의 스키마
 7. 실제 Windows 에서의 실행 (테스트는 Linux / Python 3.13 에서만 돌렸음)
-8. `.mcpr` 안의 `timelines.json` 구조 (일부러 읽지 않음)
+8. 리플레이 복사본 경로: 0초가 아닌 시작(`--experimental`), 왼쪽/앞/뒤·다른 거리, 녹화가 1.21.1 이 아닌 경우. 다른 엔티티·구간 중 차원 이동은 지원하지 않음. 녹화엔 머리 방향만 있어 급회전 때 게임 경로와 차이 날 수 있음
 
 ### Phase 3: 게임 안 수동 확인 체크리스트
 - [x] ~~Follow 샘플~~ 받음 (`samples/real/sample_follow.json`, 플레이어 sune5). 남은 샘플: Orbit, Manual, 실제 글링 몹 Follow — [`게임에서_샘플_저장하기.md`](docs/게임에서_샘플_저장하기.md)
