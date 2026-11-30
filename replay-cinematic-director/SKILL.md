@@ -1,6 +1,6 @@
 ---
 name: replay-cinematic-director
-description: ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric) 카메라 샷 JSON을 분석·생성·검증·백업하는 스킬. 리플레이 영상 촬영용 Orbit(회전)/Follow(추적)/Manual Path(경로) 샷을 만들거나, "글링을 중심으로 8초 반 바퀴", "던전 입구 천천히 확대", "보스 로우앵글" 같은 한국어 연출 요청을 샷 파일로 바꿀 때, 또는 shot JSON/RMC1 공유 코드를 검사·검증할 때 사용. 리플레이 파일(.mcpr)을 주고 "시작부터 6초간 플레이어를 오른쪽에서 따라가" 처럼 요청하면, 원본은 그대로 두고 복사본의 timelines.json 에 플레이어 추적 카메라 경로를 넣는다. 좌표나 엔티티 UUID를 추측하지 않고, 기존 파일을 덮어쓰지 않으며, 원본 .mcpr 에는 절대 쓰지 않는다.
+description: ReplayModCinematics 1.1.4 (Minecraft 1.21.1 Fabric) 카메라 샷 JSON을 분석·생성·검증·백업하는 스킬. 리플레이 영상 촬영용 Orbit(회전)/Follow(추적)/Manual Path(경로) 샷을 만들거나, "글링을 중심으로 8초 반 바퀴", "던전 입구 천천히 확대", "보스 로우앵글" 같은 한국어 연출 요청을 샷 파일로 바꿀 때, 또는 shot JSON/RMC1 공유 코드를 검사·검증할 때 사용. 리플레이 파일(.mcpr)을 주고 "시작부터 6초간 플레이어를 오른쪽에서 따라가" 처럼 요청하면, 원본은 그대로 두고 복사본의 timelines.json 에 플레이어 추적 카메라 경로를 넣는다. "이 구간을 할리우드 영화처럼 무빙해줘" 같은 추상적인 요청은 정해진 움직임 어휘로 구간별 계획을 만들어 보여 주고, 사용자가 확인한 뒤에만 복사본에 적용한다. 좌표나 엔티티 UUID를 추측하지 않고, 기존 파일을 덮어쓰지 않으며, 원본 .mcpr 에는 절대 쓰지 않는다.
 ---
 
 # Replay Cinematic Director
@@ -59,6 +59,7 @@ JSON `follow.view` 는 게임 enum 만 쓴다: `FRONT` `BACK` `LEFT` `RIGHT` `BI
 | `scripts/entities.py` | 촬영 대상 등록부: `register 이름 <파일\|RMC1코드\|JSON>`, `list`, `show 이름` |
 | `scripts/backup_shots.py` | 샷 폴더 백업(`output/backups/shots-<시각>/`), `--detect`, `--list`, `--restore` |
 | `scripts/install_shots.py` | 안전 복사: dry-run 기본, `--apply`, `--create-dir`, `--rollback` |
+| `scripts/replay_plan.py` | 카메라 계획서(자체 형식): `moves`, `suggest`(고정 조합 3개), `preview`(읽기 전용 검사), `apply --confirmed [--experimental]`(복사본에 적용) |
 | `scripts/replay_path.py` | 리플레이(.mcpr) **복사본**에 플레이어 추적 경로 넣기: `inspect`(읽기 전용), `follow --request "..."` / `--side --duration-sec --distance` |
 
 ## 리플레이 복사본에 경로 넣기 (.mcpr) — "이 리플레이에서 시작부터 6초간 오른쪽에서 따라가"
@@ -73,8 +74,24 @@ JSON `follow.view` 는 게임 enum 만 쓴다: `FRONT` `BACK` `LEFT` `RIGHT` `BI
 - **지원 안 함 (거부됨)**: 녹화한 플레이어 외의 엔티티(몹, 다른 플레이어 — `--player` 로 다른 이름이면 거부), 구간 중 차원 이동/죽음/리스폰, BIRDS_EYE·대각선·고도, Minecraft 1.21.1(protocol 767) 외의 녹화, 리플레이 길이를 넘는 구간. 이런 요청엔 게임 안 `F7` 샷(위 흐름)이나 지원되는 구간을 제안한다.
 - **한계**: 녹화에는 머리 방향만 있고 게임 Follow 는 몸통 방향을 쓴다 → 급회전 순간엔 게임에서 만든 경로와 조금 다를 수 있다 (샘플에서 최대 약 4.7칸). 몸통 방향을 추측해 꾸며 넣지 않는다.
 - 대상은 "플레이어/나/내 캐릭터" 또는 녹화한 플레이어 이름일 때만. 요청이 몹을 가리키면 이 흐름을 쓰지 말 것 (스크립트는 문장 속 대상 이름을 모두 알아내지 못하므로, 대상이 녹화한 플레이어가 맞는지 Codex 가 먼저 확인한다).
-- "할리우드 영화처럼" 같은 추상적인 연출 요청은 이 스크립트의 기능이 아니다. 지원되는 값(쪽, 거리, 길이)으로 바꿔 제안하고, 그 해석을 사용자에게 말한 뒤 진행한다. 지원 안 되는 움직임을 되는 것처럼 말하지 않는다.
+- 구간 요청 "3~8초 플레이어를 왼쪽에서 바라보며 따라가" 도 `--request` 로 읽는다 (3초 시작 = 실험 → 사용자에게 실험이라고 말하고 동의하면 `--experimental`).
 - 사용자용 한국어 안내: `references/리플레이에_경로_넣기.md`.
+
+## 리플레이 카메라 계획서 — 추상적인 요청 ("이 구간을 할리우드 영화처럼 무빙해줘")
+**구체적인 요청**(구간·쪽·거리가 분명, 한 구간 follow)은 위 `replay_path.py follow` 로 바로 복사본을 만든다 (경고/`--experimental` 규칙 그대로).
+**추상적인 요청**(할리우드처럼, 멋있게, 영화처럼, 역동적으로 …)이나 여러 움직임이 섞인 요청은 반드시 이 순서를 따른다:
+1. 구간(몇 초~몇 초)과 리플레이 파일을 확인한다. 없으면 묻는다. 대상은 녹화한 플레이어만.
+2. `python scripts/replay_plan.py suggest --request "<문장>" [--start-sec S --end-sec E] [--side right]` → 고정 조합 A/B/C 계획서 3개(`output/plans/*.plan.json`)와 한국어 설명. 사용자 문장에 맞게 고쳐야 하면 같은 형식의 계획서를 새 파일로 쓴다 (아래 어휘만 사용).
+3. `python scripts/replay_plan.py preview <계획.json> --replay "<원본.mcpr>"` (읽기 전용) → 구간/경계 튐/속도 검사. 오류면 계획을 고친다.
+4. **한국어 계획(구간별 시작–끝 초, 움직임, 쪽, 거리, 높이, ✅/⚠️/🧪 상태)을 사용자에게 보여 주고 기다린다.** "A 로 해줘 / 좋아" 같은 확인이 오기 전에는 절대 적용하지 않는다. 사용자가 고치면 2~3번을 다시 한다.
+5. 확인 받은 뒤에만: `python scripts/replay_plan.py apply <계획.json> "<원본.mcpr>" --confirmed --experimental` → 출력의 복사본 경로·원본 sha256·구간별 게임 확인 항목을 그대로 전한다.
+- 움직임 어휘 (이것 밖의 움직임을 약속하지 않는다): `follow`(따라가기), `push_in`(다가가기), `pull_back`(물러나기), `crane`(높이 바꾸기), `arc`(돌아 나오기, 예 뒤→오른쪽), `hold`(멈춰서 바라보기). 파라미터: side(right/left/front/back = 캐릭터 기준), distance(블록), height(초점 위 블록), *_from/*_to, ease(smooth/linear). 자세한 건 `python scripts/replay_plan.py moves`.
+- 상태: ✅ `follow` 오른쪽·높이 0·0초부터 한 구간만 게임 확인. ⚠️ 왼쪽/앞/뒤는 확인 전. 🧪 나머지 move 전부, 여러 구간 이어 붙이기, 0초가 아닌 시작, 높이 ≠ 0 은 실험 → `--experimental` 없으면 거부. 사용자에게 말할 때도 "실험, 게임 확인 전"이라고 한다.
+- 모든 move 는 이미 확인된 `timelines.json` 모양(`camera:position`/`camera:rotation` 키프레임 + `timestamp` 시간 경로)으로만 쓴다. ReplayMod 필드를 새로 만들지 않는다. 카메라는 항상 플레이어를 바라본다. 줌(FOV), 화면 흔들기, 컷(순간 이동), 다른 엔티티, 대각선 고정 각도는 지원 안 함 → 가까운 어휘로 바꿔 제안.
+- **계획서는 이 저장소의 자체 형식**(`"format": "replay-cinematic-director.replay-plan"`)이다. ReplayMod/RMC 파일이 아니며 게임 폴더에 넣지 않는다. RMC 샷 JSON 과 섞지 않는다.
+- 안전은 `replay_path.py` 와 같다 (같은 복사 함수): 원본 읽기 전용 → 복제 → 임시 파일 → 검증 → 새 이름(덮어쓰기 없음) → 원본 해시 재확인. `apply` 는 `--confirmed` 없으면 종료코드 2.
+- 구간 경계에서 카메라가 0.75칸 넘게 튀면 거부된다 → 다음 구간의 쪽/거리/높이를 생략해 이어받게 하거나 사이에 `arc`/`crane` 구간을 넣는다.
+- 실험을 하나씩 게임에서 확인하는 순서: `references/실험_게임_확인_체크리스트.md` (시험 1: 3초 시작 한 구간, 시험 2: 두 구간). 사용자가 확인해 준 것만 문서에서 ✅ 로 바꾼다.
 
 ## 대상(엔티티) 등록부 — "글링 따라가" 처리 흐름
 Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없다. 게임에서 저장한 Follow 샷에서만 얻는다.
@@ -116,7 +133,9 @@ Follow 샷에는 대상의 UUID 가 꼭 필요하고 UUID 는 추측할 수 없�
 
 ## 참고 문서
 - `references/verified_schema.md` — 검증된 필드/제약/좌표계/증거(CFR 줄 번호), 미확인 항목, §16 `.mcpr` 안 `timelines.json`
-- `references/리플레이에_경로_넣기.md` — 리플레이 복사본에 경로 넣기 한국어 안내 (안전 규칙, 확인된 범위, 게임 확인법)
+- `references/리플레이에_경로_넣기.md` — 리플레이 복사본에 경로 넣기 한국어 안내 (안전 규칙, 확인된 범위, 게임 확인법, 추상 요청/계획서)
+- `references/실험_게임_확인_체크리스트.md` — 실험 기능을 하나씩 게임에서 확인하는 순서
+- `samples/plans/example_follow_then_pullback_rise.plan.json` — 계획서 예제 (자체 형식)
 - `references/camera_guide.md` — 연출 기본값, 요청 변환표, 좌표 얻는 법
 - `references/examples.md` — 명령어 예제
 - `references/in_game_sample_guide_ko.md` — 게임에서 샘플 샷 3종 저장하는 한국어 안내

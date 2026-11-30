@@ -282,3 +282,4 @@
 - `time` 은 경로 시간(ms, 0부터), `timestamp` 는 리플레이 시간(ms). 카메라 `y` 는 카메라 위치(초점 y − 1.62).
 - 게임 확인: `scripts/replay_path.py` 가 만든 복사본(이 `timelines.json` 만 바뀜, `samples/real/timelines.right6s_verified.json`)을 ReplayMod 가 열었고, 카메라가 sune5 를 0~6초 실제 오른쪽에서 따라감 (2026-11-30). S=0 만 확인. S≠0 은 같은 스키마지만 게임 확인 전.
 - 녹화(`recording.tmcpr`): `[int32 BE 시각 ms][int32 BE 길이][패킷]` 반복. 플레이어는 login Login Success(UUID, 이름) → play Spawn Entity(0x01, 같은 UUID) 의 entity id 로 찾고, 위치는 Spawn/Teleport(0x70, 절대)·Move(0x2E/0x2F, 1/4096 상대), 방향은 Set Head Rotation(0x48). 몸통 yaw 는 녹화에 없음.
+- 카메라 계획서(`scripts/replay_plan.py`)는 이 저장소의 **자체 형식**(`"format": "replay-cinematic-director.replay-plan"`)이며 ReplayMod/RMC 스키마가 아닙니다. 계획서의 모든 움직임은 위 두 경로(시간 + 카메라)와 같은 키만 가진 키프레임으로 바뀝니다. 새 필드 없음. 여러 구간·0초가 아닌 시작·높이 ≠ 0(pitch ≠ 0)·follow 외 움직임은 게임 확인 전(실험)입니다. 펼친(unwrap) yaw 값(예 −368°)은 게임이 직접 저장한 경로에도 있어 확인된 표현입니다.

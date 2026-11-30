@@ -452,14 +452,25 @@ def parse_request(text: str) -> Dict[str, Any]:
     if not text:
         return out
     s = str(text)
-    if re.search(r"(시작|처음|맨\s*앞)\s*(부터|에서)", s):
+    rng = (re.search(rf"(?<![\d.]){_NUM}\s*초?\s*(?:~|–|-)\s*{_NUM}\s*초", s)
+           or re.search(rf"(?<![\d.]){_NUM}\s*초\s*(?:부터|에서)\s*{_NUM}\s*초\s*까지", s))
+    if rng and re.search(r"분\s*$", s[:rng.start()]):
+        rng = None  # "1분 2초..." 는 아래 일반 규칙으로
+    if rng and float(rng.group(2)) > float(rng.group(1)):
+        out["start_ms"] = int(round(float(rng.group(1)) * 1000))
+        out["duration_ms"] = int(round(float(rng.group(2)) * 1000)) - out["start_ms"]
+    else:
+        rng = None
+    if rng is None and re.search(r"(시작|처음|맨\s*앞)\s*(부터|에서)", s):
         out["start_ms"] = 0
-    m = re.search(rf"(?:{_NUM}\s*분\s*)?(?:{_NUM}\s*초)?\s*부터", s)
+    m = None if rng else re.search(rf"(?:{_NUM}\s*분\s*)?(?:{_NUM}\s*초)?\s*부터", s)
     if m and (m.group(1) or m.group(2)):
         out["start_ms"] = int(round(_secs(m.group(1), m.group(2)) * 1000))
-    m = re.search(rf"(?:{_NUM}\s*분\s*)?{_NUM}\s*초\s*(?:간|동안|정도|만큼)", s) or \
-        re.search(rf"{_NUM}\s*초\s*(?:짜리|길이)", s)
-    if m:
+    m = None if rng else (re.search(rf"(?:{_NUM}\s*분\s*)?{_NUM}\s*초\s*(?:간|동안|정도|만큼)", s) or
+                          re.search(rf"{_NUM}\s*초\s*(?:짜리|길이)", s))
+    if rng:
+        pass
+    elif m:
         groups = m.groups()
         out["duration_ms"] = int(round(_secs(groups[0] if len(groups) > 1 else None, groups[-1]) * 1000))
     else:
@@ -545,32 +556,39 @@ def default_output_name(source: Path, view: str, start_ms: int, duration_ms: int
     return f"{source.stem}.{tag}.mcpr"
 
 
-def make_follow_copy(source: Path, out_dir: Path, *, view: str, duration_ms: int, start_ms: int = 0,
-                     distance: float = DEFAULT_DISTANCE, player: Optional[str] = None,
-                     experimental: bool = False, out_name: Optional[str] = None) -> Result:
-    """원본을 복제 → 복제본에서 플레이어 기록 추출 → 새 timelines.json 을 넣은 새 .mcpr 을 만듭니다."""
+def check_player(track: PlayerTrack, player: Optional[str]) -> None:
+    if player and player.strip().lower() not in ("player", "플레이어", "나", "내 캐릭터", track.name.lower()):
+        raise Unsupported(f"'{player}' 는 녹화한 플레이어({track.name})가 아닙니다. "
+                          "지금은 녹화한 플레이어만 따라갈 수 있습니다(다른 엔티티는 미지원).")
+
+
+@dataclass
+class CopyResult:
+    source: Path
+    output: Path
+    source_sha256: str
+    output_sha256: str
+    player: str
+    player_uuid: str
+    replay_duration_ms: Optional[int]
+    replaced_existing_path: bool
+    timeline: Dict[str, Any]
+
+
+def write_timeline_copy(source: Path, out_dir: Path, out_name: str, build) -> CopyResult:
+    """안전한 복사본 쓰기 (모든 .mcpr 쓰기는 여기만 지나감).
+
+    build(track, replay_ms) → timelines.json 의 {"": [시간 경로, 카메라 경로]}.
+    원본: 읽기 전용 복제 1회 → 복제본에서만 읽음 → 임시 zip → 검증 → 새 이름으로 (덮어쓰기 없음) → 원본 해시 재확인.
+    """
     source = Path(source)
     out_dir = Path(out_dir)
-    warnings: List[str] = []
     if not source.is_file():
         raise McprError(f"리플레이 파일이 없습니다: {source}")
     if source.suffix.lower() != ".mcpr":
         raise McprError("ReplayMod 녹화 파일(.mcpr)만 받습니다.")
-    if view not in ("LEFT", "RIGHT", "FRONT", "BACK"):
-        raise Unsupported(f"follow.view {view} 는 이 기능에서 지원하지 않습니다 (LEFT/RIGHT/FRONT/BACK 만).")
-    if start_ms != 0 and not experimental:
-        raise Unsupported("0초가 아닌 시작은 아직 게임에서 확인하지 않았습니다. "
-                          "그래도 시험해 보려면 --experimental 을 붙이세요(결과는 미확인).")
-    if start_ms < 0:
-        raise McprError("시작 시각은 0 이상이어야 합니다.")
-    if start_ms != 0:
-        warnings.append("실험 기능: 0초가 아닌 시작은 게임에서 확인하지 않았습니다.")
-    if view not in VERIFIED_VIEWS:
-        warnings.append(f"follow.view {view}({SIDE_WORDS.get(view, view)}) 쪽 경로는 게임에서 아직 확인하지 않았습니다 "
-                        "(확인된 것은 실제 오른쪽 = enum LEFT 뿐).")
-
     out_dir.mkdir(parents=True, exist_ok=True)
-    final = unique_path(out_dir / (out_name or default_output_name(source, view, start_ms, duration_ms)))
+    final = unique_path(out_dir / out_name)
     if same_file(source, final):
         raise McprError("출력 파일이 원본과 같습니다. 원본에는 절대 쓰지 않습니다.")
 
@@ -613,12 +631,7 @@ def make_follow_copy(source: Path, out_dir: Path, *, view: str, duration_ms: int
                     raise McprError("기존 timelines.json 모양이 예상과 다릅니다. 안전을 위해 중단합니다.")
                 replaced = bool(old_tl.get(""))
             track = extract_player_track(zi.read("recording.tmcpr"))
-            if player and player.strip().lower() not in ("player", "플레이어", "나", "내 캐릭터", track.name.lower()):
-                raise Unsupported(f"'{player}' 는 녹화한 플레이어({track.name})가 아닙니다. "
-                                  "지금은 녹화한 플레이어만 따라갈 수 있습니다(다른 엔티티는 미지원).")
-            check_window(track, start_ms, duration_ms, replay_ms)
-            new_tl_root = build_follow_timeline(track, view=view, start_ms=start_ms,
-                                                duration_ms=duration_ms, distance=distance)
+            new_tl_root = build(track, replay_ms)
             errs = validate_timelines(new_tl_root)
             if errs:
                 raise McprError("만든 경로가 검증을 통과하지 못했습니다: " + "; ".join(errs))
@@ -656,12 +669,44 @@ def make_follow_copy(source: Path, out_dir: Path, *, view: str, duration_ms: int
     after = sha256_file(source)
     if after != src_hash:  # 일어나면 안 됨. 원본에 쓰는 코드가 없음.
         raise McprError(f"경고: 원본 sha256 이 바뀌었습니다! 전 {src_hash} 후 {after}")
-    kf0 = new_tl_root[""][1]["keyframes"][0]["properties"]["camera:rotation"][0]
-    return Result(source=source, output=final, source_sha256=src_hash, output_sha256=sha256_file(final),
-                  player=track.name, player_uuid=track.uuid, view=view, start_ms=start_ms,
+    return CopyResult(source=source, output=final, source_sha256=src_hash, output_sha256=sha256_file(final),
+                      player=track.name, player_uuid=track.uuid, replay_duration_ms=replay_ms,
+                      replaced_existing_path=replaced, timeline=new_tl_root)
+
+
+def make_follow_copy(source: Path, out_dir: Path, *, view: str, duration_ms: int, start_ms: int = 0,
+                     distance: float = DEFAULT_DISTANCE, player: Optional[str] = None,
+                     experimental: bool = False, out_name: Optional[str] = None) -> Result:
+    """원본을 복제 → 복제본에서 플레이어 기록 추출 → 새 timelines.json 을 넣은 새 .mcpr 을 만듭니다."""
+    source = Path(source)
+    warnings: List[str] = []
+    if view not in ("LEFT", "RIGHT", "FRONT", "BACK"):
+        raise Unsupported(f"follow.view {view} 는 이 기능에서 지원하지 않습니다 (LEFT/RIGHT/FRONT/BACK 만).")
+    if start_ms != 0 and not experimental:
+        raise Unsupported("0초가 아닌 시작은 아직 게임에서 확인하지 않았습니다. "
+                          "그래도 시험해 보려면 --experimental 을 붙이세요(결과는 미확인).")
+    if start_ms < 0:
+        raise McprError("시작 시각은 0 이상이어야 합니다.")
+    if start_ms != 0:
+        warnings.append("실험 기능: 0초가 아닌 시작은 게임에서 확인하지 않았습니다.")
+    if view not in VERIFIED_VIEWS:
+        warnings.append(f"follow.view {view}({SIDE_WORDS.get(view, view)}) 쪽 경로는 게임에서 아직 확인하지 않았습니다 "
+                        "(확인된 것은 실제 오른쪽 = enum LEFT 뿐).")
+
+    def build(track: PlayerTrack, replay_ms: Optional[int]) -> Dict[str, Any]:
+        check_player(track, player)
+        check_window(track, start_ms, duration_ms, replay_ms)
+        return build_follow_timeline(track, view=view, start_ms=start_ms, duration_ms=duration_ms, distance=distance)
+
+    name = out_name or default_output_name(source, view, start_ms, duration_ms)
+    r = write_timeline_copy(source, out_dir, name, build)
+    kf0 = r.timeline[""][1]["keyframes"][0]["properties"]["camera:rotation"][0]
+    return Result(source=r.source, output=r.output, source_sha256=r.source_sha256, output_sha256=r.output_sha256,
+                  player=r.player, player_uuid=r.player_uuid, view=view, start_ms=start_ms,
                   duration_ms=duration_ms, distance=distance,
-                  keyframes=len(new_tl_root[""][1]["keyframes"]), first_yaw=kf0,
-                  replay_duration_ms=replay_ms, replaced_existing_path=replaced, warnings=warnings)
+                  keyframes=len(r.timeline[""][1]["keyframes"]), first_yaw=kf0,
+                  replay_duration_ms=r.replay_duration_ms, replaced_existing_path=r.replaced_existing_path,
+                  warnings=warnings)
 
 
 def verify_copy(path: Path, src_crcs: Dict[str, Tuple[int, int]], src_names: List[str]) -> None:

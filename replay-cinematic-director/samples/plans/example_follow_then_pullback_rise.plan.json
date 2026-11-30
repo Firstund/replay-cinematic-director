@@ -1,0 +1,13 @@
+{
+  "format": "replay-cinematic-director.replay-plan",
+  "format_note": "이 파일은 replay-cinematic-director 의 자체 계획서 형식입니다. ReplayMod/ReplayModCinematics 파일 형식이 아니므로 게임 폴더에 넣지 마세요.",
+  "version": 1,
+  "title": "실험 2: 오른쪽 추적 0~3초 → 물러나며 상승 3~6초",
+  "request": "이 구간을 할리우드 영화처럼 무빙해줘 (고정 조합 A)",
+  "kind": "abstract",
+  "target": "player",
+  "segments": [
+    {"start_sec": 0, "end_sec": 3, "move": "follow", "side": "right", "distance": 8, "height": 0},
+    {"start_sec": 3, "end_sec": 6, "move": "pull_back", "distance_to": 14, "height_from": 0, "height_to": 4}
+  ]
+}

@@ -13,6 +13,7 @@
 
 **새 기능: 리플레이(.mcpr) 복사본에 경로 넣기** → [`docs/리플레이에_경로_넣기.md`](docs/리플레이에_경로_넣기.md)
 리플레이 파일을 주고 "시작부터 6초간 플레이어를 오른쪽에서 따라가" 라고 하면, 원본은 그대로 두고 **복사본**에 카메라 경로를 넣어 줍니다. 2026-11-30 게임에서 확인: 녹화한 플레이어 sune5 를 0~6초 실제 오른쪽에서 따라감. 그 밖의 경우(0초가 아닌 시작, 다른 쪽/거리)는 게임 확인 전이고, 다른 엔티티·중간 차원 이동은 지원하지 않습니다.
+"이 구간을 할리우드 영화처럼 무빙해줘" 같은 **추상적인 요청**은 정해진 움직임 어휘(따라가기/다가가기/물러나기/높이 바꾸기/돌아 나오기/멈춰서 바라보기)로 구간별 계획을 보여 주고, **확인을 받은 뒤에만** 복사본에 적용합니다 (`scripts/replay_plan.py`, 따라가기 외는 🧪 실험). 하나씩 확인하는 순서: [`docs/실험_게임_확인_체크리스트.md`](docs/실험_게임_확인_체크리스트.md)
 
 - 표준 라이브러리만 쓰는 Python 3 CLI (설치할 패키지 없음, Windows/한글 경로 지원)
 - 몹/플레이어는 **이름으로 등록**해 두고 `--entity 글링` 으로 사용 (게임에서 저장한 Follow 샷/Copy Code 에서 UUID 를 그대로 가져옴)
@@ -27,7 +28,7 @@ README.md
 replay-cinematic-director/     ← Codex 에 설치하는 스킬 폴더 (이것만 복사하면 됨)
   SKILL.md                     Codex 가 읽는 지침
   agents/openai.yaml           Codex 표시 이름/기본 프롬프트
-  scripts/                     inspect_shots / generate_shot / validate_shot / entities / backup_shots / install_shots / replay_path(.mcpr 복사본)
+  scripts/                     inspect_shots / generate_shot / validate_shot / entities / backup_shots / install_shots / replay_path / replay_plan(.mcpr 복사본)
   references/                  verified_schema.md(검증된 구조), camera_guide.md, examples.md, in_game_sample_guide_ko.md
   samples/real/                게임에서 실제로 저장한 Follow 샷 + 예제 엔티티 등록부(글링=sune5)
   samples/                     모드 자신의 인코더로 만든 합성 샘플 3종 (GUI 저장본 아님)
@@ -155,7 +156,7 @@ python scripts\install_shots.py --rollback output\backups\install-manifest-<시�
 - **게임에서 실제로 저장한 Follow 샷과의 대조 (§13)**: 필드 집합·키 순서·없는 키(`manualPath`/`timing`/`look`)·`targets: []`·float→double 표기·플레이어 대상(`BODY_YAW`)이 코드 해석과 일치. 진짜 `ShotCodec` 으로 다시 저장해도 동일. 이 대조로 `maxTurnDegreesPerSecond` 기본값(게임은 120 저장)·엔티티 키 순서·`--base` 낡은 키 문제를 찾아 고침
 - **Follow 좌/우, 게임에서 확인 (2026-11-29, sune5 / 글링)**: 말한 오른쪽 → enum `LEFT`(실제 오른쪽), 말한 왼쪽 → enum `RIGHT`(왼손). `--view` 는 enum 이름을 그대로 통과. Paste Code 는 글 상자가 없고, 기존 샷이면 Replace? 를 한 번 더 눌러야 하며, 타임라인 경로는 Shot Library Delete 로 안 지워집니다 (`C` → Clear all Keyframes, Place Path 는 Start: Cursor)
 - **리플레이 복사본 경로, 게임에서 확인 (2026-11-30, ReplayMod 1.21-2.6.28)**: `replay_path.py` 로 실제 리플레이 복사본의 `timelines.json` 만 바꾼 파일이 열렸고, 카메라가 sune5 를 0~6초 실제 오른쪽 8칸에서 따라감. 스키마: [`verified_schema.md` §16](replay-cinematic-director/references/verified_schema.md)
-- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 139개, jar 가 없으면 실시간 오라클 2개 생략, 진짜 리플레이 회귀 1개는 `RMC_REAL_MCPR` 가 있을 때만 — 임시 복사본으로 돌림). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
+- 테스트: `python -m unittest discover -s tests` (스킬 폴더에서, 164개, jar 가 없으면 실시간 오라클 2개 생략, 진짜 리플레이 회귀 1개는 `RMC_REAL_MCPR` 가 있을 때만 — 임시 복사본으로 돌림). 실제 jar 와의 대조 168건 기록(`tests/fixtures/oracle_verdicts.json`) — 거짓 통과 0
 
 ### ❓ 미검증 (사용자 확인 필요)
 1. 게임 GUI 에서 생성 파일 불러오기 / 경로 미리보기 / Place Path 결과
